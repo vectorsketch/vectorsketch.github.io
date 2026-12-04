@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vector Sketch beta · Tester guide</title>
+<meta name="description" content="Thanks for testing Vector Sketch, a vector drawing and storyboard tool for the browser and After Effects.">
+<meta property="og:title" content="Vector Sketch beta · Tester guide"><meta property="og:description" content="Draw, storyboard and send it to After Effects. Here's how to try it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2323374A'/%3E%3Cpath d='M8 22c4-9 8-12 16-13' stroke='%23F5CE58' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='22' r='2.4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400..900&display=swap">
+<style>
+:root{--ink:#23374A;--soft:#5B6B7A;--bg:#F6F3EC;--card:#FFFFFF;--line:#E4DED2;--acc:#F5CE58;--acc2:#E8553B;--link:#2563EB}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#EEF1F4;--soft:#A5B0BB;--bg:#141B22;--card:#1D2731;--line:#2C3946;--acc:#F5CE58;--acc2:#F07A5F;--link:#8DB4FF}}
+:root[data-theme="dark"]{--ink:#EEF1F4;--soft:#A5B0BB;--bg:#141B22;--card:#1D2731;--line:#2C3946;--link:#8DB4FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 'Red Hat Display',system-ui,sans-serif}
+a{color:var(--link)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 80px}
+header{padding:56px 0 24px}
+.tag{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:var(--acc);color:#23374A;border-radius:999px;padding:4px 10px}
+h1{font-weight:900;font-size:clamp(40px,9vw,72px);line-height:.95;letter-spacing:-.02em;margin:16px 0 14px}
+h1 svg{display:block;width:min(340px,70%);height:auto;margin-top:6px}
+.lede{font-size:19px;color:var(--soft);max-width:36em;margin:0}
+h2{font-weight:900;font-size:26px;margin:48px 0 12px;letter-spacing:-.01em}
+h3{font-weight:800;font-size:18px;margin:0 0 6px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:620px){.cards{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card p{margin:0 0 12px;color:var(--soft);font-size:15.5px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;text-decoration:none;border-radius:999px;padding:11px 18px;background:var(--ink);color:var(--bg)}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.small{font-size:13.5px;color:var(--soft)}
+ol,ul{padding-left:1.3em;margin:8px 0}li{margin:5px 0}
+.steps li::marker{font-weight:800}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:800}
+.check{list-style:none;padding:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.check li{margin:0;border-top:1px solid var(--line)}.check li:first-child{border-top:0}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;cursor:pointer}
+.check input{appearance:none;flex:none;width:22px;height:22px;border:2px solid var(--ink);border-radius:7px;margin:2px 0 0;display:grid;place-items:center;cursor:pointer}
+.check input:checked{background:var(--acc);border-color:var(--acc)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid #23374A;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check b{display:block;font-weight:800}.check span{color:var(--soft);font-size:15px}
+.check li:has(input:checked) b{text-decoration:line-through;text-decoration-thickness:2px;opacity:.6}
+.note{border-left:4px solid var(--acc);background:var(--card);border-radius:0 12px 12px 0;padding:12px 16px;margin:12px 0}
+.note.warn{border-color:var(--acc2)}
+kbd{font:700 13px/1 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;background:var(--card)}
+footer{margin-top:56px;color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+</style></head><body><div class="wrap">
+<header>
+  <span class="tag">Beta 0.9.144</span>
+  <h1>Vector Sketch
+    <svg viewBox="0 0 340 40" aria-hidden="true"><path d="M4 30c40-24 70-26 110-12s70 16 110-4 70-10 110 6" fill="none" stroke="#F5CE58" stroke-width="7" stroke-linecap="round"/></svg></h1>
+  <p class="lede">Thanks for trying it. It's a vector drawing and storyboard tool that works in your browser and inside After Effects, and sends drawings and animatics straight into a comp as shape layers.</p>
+</header>
+
+<h2>1. Pick how to use it</h2>
+<div class="cards">
+  <div class="card"><h3>In your browser</h3>
+    <p>Nothing to install. Chrome or Edge work best. A pen tablet or an iPad with Apple Pencil gives you pressure.</p>
+    <a class="btn" href="/">Open Vector Sketch</a></div>
+  <div class="card"><h3>Inside After Effects</h3>
+    <p>A dockable panel for After Effects 2019 or newer, on Windows or Mac.</p>
+    <a class="btn alt" href="/download/Vector-Sketch-beta.zip" download>Download the panel (.zip)</a>
+    <p class="small" style="margin:10px 0 0">Version 0.9.144 · the zip holds the installer file and a one-page read-me.</p></div>
+</div>
+
+<details><summary>How to install the After Effects panel</summary>
+<ol class="steps">
+  <li>Quit After Effects.</li>
+  <li>Get the free <b>ZXP/UXP Installer</b> from aescripts: <a href="https://aescripts.com/learn/zxp-installer/" target="_blank" rel="noopener">aescripts.com/learn/zxp-installer</a>.</li>
+  <li>Unzip the download, then drag the <b>.zxp</b> file onto the installer window. Wait for “installed successfully”.</li>
+  <li>Open After Effects and choose <b>Window ▸ Extensions ▸ AE Vector Sketch</b>. Dock it wherever you like.</li>
+  <li>One setting: <b>Edit ▸ Preferences ▸ Scripting &amp; Expressions</b> (Mac: <i>After Effects ▸ Settings</i>) and tick <b>Allow Scripts to Write Files and Access Network</b>.</li>
+</ol>
+<p class="small">Updating later: install the newer .zxp the same way. Your drawings stay put.</p>
+</details>
+
+<h2>2. Things to try</h2>
+<p class="small" style="margin-top:-4px">Tick them off as you go (they're saved on this device). Anything that feels clunky is worth telling me about.</p>
+<ul class="check" id="todo">
+  <li><label><input type="checkbox" data-k="draw"><div><b>Draw with pressure</b><span>Try the brush, marker and highlighter. Pressure can change size, opacity or both (in the brush settings).</span></div></label></li>
+  <li><label><input type="checkbox" data-k="blob"><div><b>Blob brush and fill</b><span>Paint solid shapes, then fill closed areas with the bucket.</span></div></label></li>
+  <li><label><input type="checkbox" data-k="pen"><div><b>Pen tool and point editing</b><span>Draw a path with points and curves, then reshape it with Direct Selection.</span></div></label></li>
+  <li><label><input type="checkbox" data-k="layers"><div><b>Layers</b><span>Add, hide, solo and reorder layers. Give one a label color.</span></div></label></li>
+  <li><label><input type="checkbox" data-k="color"><div><b>Color</b><span>Pick from the wheel and Families, build a palette, open its shades, and try a gradient (drag its handles right on the shape).</span></div></label></li>
+  <li><label><input type="checkbox" data-k="panels"><div><b>Move the panels around</b><span>Float, dock and stack panels. Click a docked panel's title to fold it.</span></div></label></li>
+  <li><label><input type="checkbox" data-k="board"><div><b>Make a storyboard</b><span>+ New ▸ Storyboard. Draw a few panels, add timing, play it.</span></div></label></li>
+  <li><label><input type="checkbox" data-k="ae"><div><b>Send it to After Effects</b><span>Export ▸ Send to After Effects. In the panel it goes straight in; in the browser it downloads a script you run in AE (File ▸ Scripts ▸ Run Script File).</span></div></label></li>
+  <li><label><input type="checkbox" data-k="export"><div><b>Export a PDF or SVG</b><span>Check it opens and looks right in Illustrator or a browser.</span></div></label></li>
+  <li><label><input type="checkbox" data-k="undo"><div><b>Undo and History</b><span><kbd>Ctrl</kbd>+<kbd>Z</kbd>, or open the History panel and jump back a few steps.</span></div></label></li>
+</ul>
+<p class="small">All keyboard shortcuts are listed, and can be changed, under <b>••• ▸ Keyboard shortcuts</b>. Hold <kbd>Space</kbd> to pan.</p>
+
+<h2>3. Keep your drawings safe</h2>
+<div class="note"><b>In the browser, drawings live only in that browser</b> on that device. Nothing is uploaded. Use the <b>Back up</b> button (bottom left of the drawings screen) now and then; it saves one file with everything. To bring it back, use <b>+ New ▸ Backup ▸ Restore from a backup file</b>.</div>
+<div class="note">In After Effects, drawings save automatically as files in <b>Documents/AE Vector Sketch/data</b>.</div>
+<div class="note warn"><b>Safari and iPad:</b> Safari can clear a site's saved data if you don't open it for about a week. Back up before a break.</div>
+
+<h2>4. Tell me what you think</h2>
+<p>The quickest way is the <b>Feedback</b> button at the bottom left of the drawings screen. It attaches the version, your browser and any recent errors, so I can track bugs down. Or email <a href="mailto:scott@berglundstudio.com?subject=Vector%20Sketch%20beta%20feedback">scott@berglundstudio.com</a>.</p>
+<p>Most useful: what you were doing when something went wrong, anything that confused you, and what you'd want before using it on a real job. Screenshots help.</p>
+
+<h2>Known rough edges</h2>
+<ul>
+  <li>The opacity pressure brush looks right on screen, but its fade doesn't carry into After Effects, SVG or PDF yet.</li>
+  <li>The After Effects panel is built and tested on Windows. Mac should work; please tell me if it doesn't.</li>
+  <li>No accounts or syncing yet. Moving work between devices is by backup file or <b>Export ▸ Drawing file</b>.</li>
+</ul>
+
+<footer>Vector Sketch is a beta from Berglund Studio. Please don't share the link around yet. Thank you for testing!</footer>
+</div>
+<script>
+(function(){var K='vskGuideTodo',s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+document.querySelectorAll('#todo input').forEach(function(i){i.checked=!!s[i.dataset.k];i.addEventListener('change',function(){s[i.dataset.k]=i.checked;try{localStorage.setItem(K,JSON.stringify(s));}catch(e){}});});})();
+</script>
+</body></html>

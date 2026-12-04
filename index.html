@@ -1184,8 +1184,8 @@ html:not(.bright):not(.warm) .sklabel,html:not(.bright):not(.warm) .sklabsw{filt
 /* Vector Sketch (beta) extras */
 .vskbadge{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sheet,#fff);color:var(--ink,#23374A);box-shadow:0 2px 10px rgba(0,0,0,.12);font:600 12px/1 'Red Hat Display',system-ui,sans-serif}
 .vskbadge .vskb{padding:0 8px;opacity:.6;font-weight:800;letter-spacing:.02em}
-.vskbadge button{border:0;background:transparent;color:inherit;font:inherit;padding:7px 10px;border-radius:999px;cursor:pointer}
-.vskbadge button:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.vskbadge button,.vskbadge a{text-decoration:none;border:0;background:transparent;color:inherit;font:inherit;padding:7px 10px;border-radius:999px;cursor:pointer}
+.vskbadge button:hover,.vskbadge a:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 body:has(#app .skeditor) .vskbadge{display:none}
 .vskfb{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:16px}
 .vskfbbox{width:min(520px,100%);background:var(--sheet,#fff);color:var(--ink,#23374A);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.3);font-family:'Red Hat Display',system-ui,sans-serif}
@@ -1196,7 +1196,7 @@ body:has(#app .skeditor) .vskbadge{display:none}
 .vskfbb{display:flex;justify-content:flex-end;gap:6px}
 .vskbtn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;background:color-mix(in srgb,currentColor 8%,transparent);color:inherit}
 .vskbtn.vskpri{background:var(--ink,#23374A);color:var(--sheet,#fff)}
-html.vsk .monthhead .wkh1{font-size:min(10.5vw,124px)!important;white-space:nowrap;line-height:1}
+html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:nowrap;line-height:1}
 
 </style></head><body>
 <div id="app"></div>
@@ -1272,7 +1272,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261204103512',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261204141141',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -5981,7 +5981,7 @@ window.AEPHOST={render:()=>renderSoon(),flash:m=>flash(m),openId:()=>SKW?SKW.id:
   window.VSKFEEDBACK=feedback;
   /* the badge: bottom left, in the gallery only (never over a drawing) */
   var badge=h('div',{class:'vskbadge'},[h('span',{class:'vskb',text:'Beta '+VER}),h('button',{text:'Feedback',title:'Tell Scott what works and what doesn’t',onclick:feedback}),
-    h('button',{text:'Back up',title:'Save a file with all your drawings (keep it somewhere safe)',onclick:function(){VSKBACKUP.save();}})]);
+    h('a',{href:'/beta/',target:'_blank',rel:'noopener',text:'Guide',title:'Tester guide: install, things to try, backups'}),h('button',{text:'Back up',title:'Save a file with all your drawings (keep it somewhere safe)',onclick:function(){VSKBACKUP.save();}})]);
   document.body.appendChild(badge);
   /* reminder: drawings live only in this browser, so nudge for a backup about once a week */
   setTimeout(function(){var n=0;try{n=VSKBACKUP.count();}catch(e){}var last=+localStorage.getItem('vskBackedUp')||0,seen=+localStorage.getItem('vskNudged')||0,wk=7*864e5;
