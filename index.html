@@ -1202,7 +1202,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.144";
+window.VSKVER="0.9.145";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1272,7 +1272,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261204141141',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261204161750',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -1287,6 +1287,199 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
   setInterval(function(){if(newer)tryReload(false);else if(document.visibilityState==='visible')check(false);},180000);
   setInterval(function(){tryReload(false);},15000);
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check(true);});
+})();
+
+/* Vector Sketch Cloud: its own Firebase project (vector-sketch-cloud), separate from the planner. These values are public by design; the security rules protect the data. */
+window.VSK_FB_CONFIG={apiKey:"AIzaSyCUpNMJmjRFq6-5qWVQY8k8J5xYiKMdo-E",authDomain:"vector-sketch-cloud.firebaseapp.com",projectId:"vector-sketch-cloud",storageBucket:"vector-sketch-cloud.firebasestorage.app",messagingSenderId:"607306654176",appId:"1:607306654176:web:8cdefa607e35a8c7440b85"};
+
+window.VSK_SITE='https://vectorsketch.github.io/';
+/* ---- AE Vector Sketch: sync with Vector Sketch Cloud (Firebase; the planner at scottberglund.github.io/planner reads the same account) ----
+   Storyboards (drawings that are storyboards or panels of a board, plus the board list) sync on their own, both ways, newer edit wins.
+   Loose drawings move only on request: cloud icons in the top bars (and the panel menu ≡).
+   The panel keeps saving to its folder as before; the cloud is an extra copy. Cloud records are {j: JSON text, u: time} under users/<uid>/… */
+(function(){
+  var CFG=window.VSK_FB_CONFIG||window.FB_CONFIG;if(!CFG)return;
+  var VER='10.12.2',SITE=window.VSK_SITE||'https://scottberglund.github.io/planner/',WEB=!!window.VSK,HERE=WEB?'this browser':'the panel';
+  var load=function(u){return new Promise(function(res,rej){var s=document.createElement('script');s.src=u;s.onload=res;s.onerror=function(){rej(new Error('offline'));};document.head.appendChild(s);});};
+  var CL={state:'off',email:'',err:''};window.AEPCLOUD=CL;
+  var auth=null,fs=null,base=null,LDB=null,R={sk:new Map(),boards:null},offs=[],ready={sk:false,pt:false,set:false};
+  var SY={};try{SY=JSON.parse(localStorage.getItem('aepSynced')||'{}')||{};}catch(e){}
+  /* per drawing: 'auto' (kept the same both ways) or 'manual' (moves only on a click); set once a drawing is shared */
+  var MODE={};try{MODE=JSON.parse(localStorage.getItem('aepMode')||'{}')||{};}catch(e){}
+  var saveSY=function(){try{localStorage.setItem('aepSynced',JSON.stringify(SY));localStorage.setItem('aepMode',JSON.stringify(MODE));}catch(e){}};
+  var link=function(id,u){SY[id]=u;if(!MODE[id])MODE[id]='auto';saveSY();};
+  var enc=function(d){return {j:JSON.stringify(d),u:Date.now()};},dec=function(s){var v=s.data();if(!v)return null;try{return JSON.parse(v.j);}catch(e){return null;}};
+  var say=function(m){try{window.AEPHOST&&AEPHOST.flash(m);}catch(e){}};
+  var upd=function(d){return String(d&&d.updated||'');};
+  /* storyboard scratch tracks: stored as pieces that never change (a new recording gets a new id), so each one is copied across once */
+  var AUD={};try{AUD=JSON.parse(localStorage.getItem('aepAud')||'{}')||{};}catch(e){}
+  function syncAudio(boards,draws){var ms={};boards.forEach(function(b){if(b&&b.audio&&b.audio.id)ms[b.audio.id]=b.audio;});(draws||[]).forEach(function(d){if(d&&d.aud&&d.aud.id)ms[d.aud.id]=d.aud;});
+    return Promise.all(Object.keys(ms).filter(function(id){return !AUD[id];}).map(function(id){var n=ms[id].n||1,last=id+'~'+(n-1);
+      return Promise.all([lget('skaudio',last),rget('skaudio',last)]).then(function(r){var jobs=[],i;
+        if(r[0]&&!r[1])for(i=0;i<n;i++)(function(i){jobs.push(lget('skaudio',id+'~'+i).then(function(p){if(!p)throw new Error('missing piece');return base.collection('skaudio').doc(id+'~'+i).set(enc(p));}));})(i);
+        else if(!r[0]&&r[1])for(i=0;i<n;i++)(function(i){jobs.push(rget('skaudio',id+'~'+i).then(function(p){if(!p)throw new Error('missing piece');return L('skaudio').doc(id+'~'+i).set(p);}));})(i);
+        else if(!r[0])return;
+        return Promise.all(jobs).then(function(){AUD[id]=1;try{localStorage.setItem('aepAud',JSON.stringify(AUD));}catch(e){}});}).catch(function(){});}));}
+  function boot(){return load('https://www.gstatic.com/firebasejs/'+VER+'/firebase-app-compat.js').then(function(){return load('https://www.gstatic.com/firebasejs/'+VER+'/firebase-auth-compat.js');})
+    .then(function(){return load('https://www.gstatic.com/firebasejs/'+VER+'/firebase-firestore-compat.js');})
+    .then(function(){firebase.initializeApp(CFG);auth=firebase.auth();fs=firebase.firestore();
+      return auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(function(){});})
+    .then(function(){if(WEB)return landing();}).then(function(){auth.onAuthStateChanged(function(u){if(u){CL.state='on';CL.email=u.email||'';start(u.uid);}else{CL.state='out';stop();}menuSoon();});});}
+  /* ---- local side: the panel's own folder database ---- */
+  function L(n){return LDB.collection(n);}
+  function lget(n,id){return L(n).doc(id).get().then(function(s){return s.exists?s.data():null;});}
+  function lall(n){return L(n).get().then(function(q){var m=new Map();q.docs.forEach(function(d){m.set(d.id,d.data());});return m;});}
+  /* ---- cloud listeners ---- */
+  function start(uid){stop();base=fs.collection('users').doc(uid);
+    var watch=function(n,map,key){offs.push(base.collection(n).onSnapshot(function(q){map.clear();q.docs.forEach(function(d){var v=dec(d);if(v)map.set(d.id,v);});ready[key]=true;refreshCounts();soon();},function(e){CL.err=e.message;}));};
+    watch('sketches',R.sk,'sk');ready.pt=true;
+    offs.push(base.collection('settings').doc('skboards').onSnapshot(function(s){R.boards=s.exists?dec(s):null;ready.set=true;soon();},function(){}));}
+  function stop(){offs.forEach(function(f){try{f();}catch(e){}});offs=[];ready={sk:false,pt:false,set:false};}
+  /* ---- moving one drawing ---- */
+  function push(id){return lget('sketches',id).then(function(m){if(!m)return;var n=m.parts||0,jobs=[];
+      for(var i=0;i<n;i++)(function(i){jobs.push(lget('skparts',id+'~'+i).then(function(p){if(p)return base.collection('skparts').doc(id+'~'+i).set(enc(p));}));})(i);
+      (m.guides||[]).forEach(function(g){if(g&&g.id)jobs.push(lget('skguides',g.id).then(function(x){if(x)return base.collection('skguides').doc(g.id).set(enc(x));}));});
+      return Promise.all(jobs).then(function(){return base.collection('sketches').doc(id).set(enc(m));}).then(function(){
+        var rm=R.sk.get(id),old=rm&&rm.parts||0;for(var i=n;i<old;i++)base.collection('skparts').doc(id+'~'+i).delete();return m;});});}
+  /* only the drawing list is watched; a drawing's lines and guide images are fetched when it's pulled */
+  function rget(n,id){return base.collection(n).doc(id).get().then(function(s){return s.exists?dec(s):null;});}
+  function pull(id){var m=R.sk.get(id);if(!m)return Promise.resolve();var n=m.parts||0,got=[];
+    for(var i=0;i<n;i++)got.push(rget('skparts',id+'~'+i));
+    var gs=(m.guides||[]).filter(function(g){return g&&g.id;});gs.forEach(function(g){got.push(rget('skguides',g.id));});
+    return Promise.all(got).then(function(v){for(var i=0;i<n;i++)if(!v[i])throw new Error('missing part');
+      var jobs=[];for(var i=0;i<n;i++)jobs.push(L('skparts').doc(id+'~'+i).set(v[i]));
+      gs.forEach(function(g,k){if(v[n+k])jobs.push(L('skguides').doc(g.id).set(v[n+k]));});return Promise.all(jobs);}).then(function(){return lget('sketches',id);}).then(function(lm){var old=lm&&lm.parts||0;
+      return L('sketches').doc(id).set(m).then(function(){for(var i=n;i<old;i++)L('skparts').doc(id+'~'+i).delete();});});}
+  function dropLocal(id){return lget('sketches',id).then(function(m){if(!m)return;var n=m.parts||0;for(var i=0;i<n;i++)L('skparts').doc(id+'~'+i).delete();return L('sketches').doc(id).delete();});}
+  function dropRemote(id){var m=R.sk.get(id),n=m&&m.parts||0;for(var i=0;i<n;i++)base.collection('skparts').doc(id+'~'+i).delete();return base.collection('sketches').doc(id).delete();}
+  /* ---- storyboards: keep both sides the same ---- */
+  var T=0,busy=false,again=false;
+  function soon(){clearTimeout(T);T=setTimeout(reconcile,1200);}
+  function isOpen(id){return !!(window.AEPHOST&&AEPHOST.openId()===id);}
+  function reconcile(){if(CL.state!=='on'||!LDB||!ready.sk||!ready.pt||!ready.set)return;if(busy){again=true;return;}busy=true;CL.busy=true;menuSoon();
+    Promise.all([lall('sketches'),lget('settings','skboards')]).then(function(r){var LM=r[0],LB=r[1],jobs=[];
+      /* the board list itself */
+      var lb=upd(LB),rb=upd(R.boards);
+      if(LB&&lb>rb)jobs.push(base.collection('settings').doc('skboards').set(enc(LB)));
+      else if(R.boards&&rb>lb)jobs.push(L('settings').doc('skboards').set(R.boards));
+      var boards=[].concat((LB&&LB.boards)||[],(R.boards&&R.boards.boards)||[]),auto=new Set();jobs.push(syncAudio(boards,[].concat(Array.from(LM.values()),Array.from(R.sk.values()))));
+      boards.forEach(function(b){(b&&b.panels||[]).forEach(function(p){if(p&&p.sk)auto.add(p.sk);});});
+      LM.forEach(function(m,id){if(m&&m.sb)auto.add(id);});R.sk.forEach(function(m,id){if(m&&m.sb)auto.add(id);});
+      Object.keys(SY).forEach(function(id){if(MODE[id]!=='manual')auto.add(id);});Object.keys(MODE).forEach(function(id){if(MODE[id]==='auto')auto.add(id);});
+      auto.forEach(function(id){var lm=LM.get(id),rm=R.sk.get(id),s=SY[id],lu=upd(lm),ru=upd(rm);
+        if(lm&&rm){if(lu>ru)jobs.push(push(id).then(function(){SY[id]=lu;}));else if(ru>lu){if(!isOpen(id)||!AEPHOST.dirty())jobs.push(pull(id).then(function(){SY[id]=ru;}).catch(function(){}));}else SY[id]=lu;}
+        else if(lm&&!rm){if(s&&lu<=s){jobs.push(dropLocal(id));delete SY[id];delete MODE[id];}else jobs.push(push(id).then(function(){SY[id]=lu;}));}
+        else if(!lm&&rm){if(s&&ru<=s){jobs.push(dropRemote(id));delete SY[id];delete MODE[id];}else jobs.push(pull(id).then(function(){SY[id]=ru;}).catch(function(){}));}
+        else{delete SY[id];delete MODE[id];}});
+      return Promise.all(jobs);}).catch(function(e){CL.err=e.message;}).then(function(){saveSY();busy=false;CL.busy=false;CL.last=Date.now();refreshCounts();menuSoon();if(again){again=false;soon();}});}
+  /* ---- by hand ---- */
+  function sendOpen(){if(CL.state!=='on')return say('Sign in to Vector Sketch Cloud first (cloud icon, top right).');
+    var id=window.AEPHOST&&AEPHOST.openId();if(!id)return say('Open a drawing first, then send it.');
+    try{AEPHOST.saveNow();}catch(e){}setTimeout(function(){push(id).then(function(m){if(m)link(id,upd(m));refreshCounts();say('Sent “'+((m&&m.name)||'Untitled')+'” to Vector Sketch Cloud.');},function(){say('That didn’t send. Check your connection.');});},700);}
+  function getOpen(){var id=window.AEPHOST&&AEPHOST.openId(),m=id&&R.sk.get(id);if(!m)return;
+    pull(id).then(function(){link(id,upd(m));refreshCounts();say('Updated from Vector Sketch Cloud.');},function(){say('That didn’t update. Check your connection.');});}
+  function toggleMode(){var id=window.AEPHOST&&AEPHOST.openId();if(!id)return;MODE[id]=MODE[id]==='manual'?'auto':'manual';saveSY();
+    say(MODE[id]==='auto'?'Auto sync on: this drawing stays the same in '+HERE+' and the cloud.':'Manual sync: use the up and down clouds to move changes.');menuSoon();if(MODE[id]==='auto')soon();}
+  function getList(){if(CL.state!=='on')return say('Sign in to Vector Sketch Cloud first (cloud icon, top right).');
+    lall('sketches').then(function(LM){var rows=[];R.sk.forEach(function(m,id){var lm=LM.get(id);if(!lm||upd(m)>upd(lm))rows.push({id:id,m:m,has:!!lm});});
+      rows.sort(function(a,b){return upd(b.m)<upd(a.m)?-1:1;});
+      overlay(function(box){box.appendChild(el('h2',null,'Get drawings from Vector Sketch Cloud'));
+        if(!rows.length){box.appendChild(el('p',null,'Nothing new: '+HERE+' has every drawing in the cloud.'));return;}
+        var list=el('div',{class:'cllist'});rows.forEach(function(r){var b=el('button',{class:'clrow'});
+          if(r.m.thumb){var im=document.createElement('img');im.src=r.m.thumb;b.appendChild(im);}else b.appendChild(el('span',{class:'clnoth'}));
+          b.appendChild(el('span',{class:'clnm'},(r.m.name||'Untitled')+(r.has?' · newer copy':'')));
+          b.appendChild(el('small',null,new Date(r.m.updated||0).toLocaleString()));
+          b.onclick=function(){b.disabled=true;pull(r.id).then(function(){link(r.id,upd(r.m));b.remove();refreshCounts();say('Got “'+(r.m.name||'Untitled')+'”.');},function(){b.disabled=false;say('Still downloading. Try again in a moment.');});};list.appendChild(b);});
+        box.appendChild(list);});});}
+  /* ---- sign in: email link, opened in the browser, then pasted back here ---- */
+  function signIn(){if(!auth)return say('No internet connection, so sync can’t start. Reopen the panel when you’re online.');overlay(function(box,close){
+    box.appendChild(el('h2',null,'Sign in to Vector Sketch Cloud'));
+    box.appendChild(el('p',null,'Your storyboards sync on their own once you’re in. Loose drawings go up or down when you click the cloud icons.'));
+    var em=el('input',{type:'email',placeholder:'you@example.com'});em.value=localStorage.getItem('aepEmail')||'';box.appendChild(em);
+    var b1=el('button',{class:'clgo'},'Email me a link');box.appendChild(b1);
+    var st=el('p',{class:'clmsg'});box.appendChild(st);
+    if(WEB){b1.onclick=function(){var e=em.value.trim();if(!e)return em.focus();st.textContent='Sending…';try{localStorage.setItem('aepEmail',e);}catch(_){}
+        auth.sendSignInLinkToEmail(e,{url:SITE,handleCodeInApp:true}).then(function(){st.textContent='Sent. Open the email on this device and tap the link: it opens Vector Sketch and signs you in. (Check spam if it’s not there in a minute.)';},function(err){st.textContent='Couldn’t send it: '+err.message;});};return;}
+    var step2=el('div',{style:'display:none'});
+    step2.appendChild(el('p',null,'Open the email and click the link. Your browser shows a “Copy sign-in link” button: click it, then paste here.'));
+    var ln=el('input',{type:'text',placeholder:'Paste the sign-in link'});step2.appendChild(ln);var b2=el('button',{class:'clgo'},'Sign in');step2.appendChild(b2);box.appendChild(step2);
+    b1.onclick=function(){var e=em.value.trim();if(!e)return em.focus();st.textContent='Sending…';localStorage.setItem('aepEmail',e);
+      auth.sendSignInLinkToEmail(e,{url:SITE+'?panel=1',handleCodeInApp:true}).then(function(){st.textContent='Sent. Check your email.';step2.style.display='';ln.focus();},function(err){st.textContent='Couldn’t send it: '+err.message;});};
+    b2.onclick=function(){var link=ln.value.trim();if(!auth.isSignInWithEmailLink(link)){st.textContent='That isn’t a sign-in link. Copy it again from the browser.';return;}
+      st.textContent='Signing in…';auth.signInWithEmailLink(em.value.trim(),link).then(function(){close();say('Signed in to Vector Sketch Cloud. Storyboards now sync on their own.');},function(err){st.textContent='That link didn’t work: '+err.message;});};});}
+  function signOut(){auth.signOut();say('Signed out of Vector Sketch Cloud. Drawings stay in '+HERE+'.');}
+  /* ---- small dialog ---- */
+  function el(t,a,txt){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
+  function overlay(fill){var o=el('div',{id:'aepcloud'}),box=el('div',{class:'clbox'}),x=el('button',{class:'clx','aria-label':'Close',title:'Close'},'×');
+    var close=function(){o.remove();};x.onclick=close;o.onclick=function(e){if(e.target===o)close();};box.appendChild(x);o.appendChild(box);fill(box,close);document.body.appendChild(o);
+    var f=box.querySelector('input');if(f)f.focus();}
+  var css=document.createElement('style');css.textContent='.skcloud{position:relative}.skcloud.skcdim{opacity:.4}.skcloud.skcnew{color:var(--accent,#2196F3)}.skcloud.skcon{color:var(--accent,#2196F3)}.skcbusy svg{animation:skcp 1.2s ease-in-out infinite}@keyframes skcp{50%{opacity:.35}}'+
+    '.skcbadge{position:absolute;top:0;right:0;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:var(--accent,#2196F3);color:#fff;font:600 10px/15px system-ui;text-align:center;pointer-events:none}.skcloudg{display:inline-flex;gap:4px;margin-left:auto}'+
+    '#aepcloud{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);display:grid;place-items:center;font:13px system-ui,sans-serif}'+
+    '#aepcloud .clbox{position:relative;background:var(--sheet,#fff);color:var(--ink,#111);border-radius:12px;padding:18px;width:min(380px,calc(100vw - 24px));max-height:85vh;overflow:auto;display:grid;gap:8px;box-shadow:0 8px 30px rgba(0,0,0,.3)}'+
+    '#aepcloud h2{margin:0;font-size:15px}#aepcloud p{margin:0;color:var(--graphite,#666)}#aepcloud input{font:inherit;padding:8px;border:1px solid var(--rule,#ccc);border-radius:8px;background:transparent;color:inherit}'+
+    '#aepcloud .clgo{font:inherit;font-weight:600;padding:8px;border:0;border-radius:8px;background:var(--ink,#111);color:var(--sheet,#fff);cursor:pointer}'+
+    '#aepcloud .clalt{background:transparent;color:inherit;border:1px solid var(--rule,#ccc)}#aepcloud .clx{position:absolute;top:6px;right:8px;border:0;background:none;color:inherit;font-size:20px;cursor:pointer}'+
+    '#aepcloud .cllist{display:grid;gap:6px}#aepcloud .clrow{display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:left;padding:6px;border:1px solid var(--rule,#ccc);border-radius:8px;background:transparent;color:inherit;cursor:pointer;font:inherit}'+
+    '#aepcloud .clrow img,#aepcloud .clnoth{grid-row:span 2;width:56px;height:42px;object-fit:contain;background:#fff;border-radius:4px}#aepcloud .clrow small{color:var(--graphite,#666)}';
+  document.head.appendChild(css);
+
+  /* ---- cloud icons in the top bars (AEPCLOUDUI is called by the drawing engine) ---- */
+  var LMcache=new Map(),newCount=0;
+  var openSig='';
+  function refreshCounts(){if(!LDB)return;lall('sketches').then(function(LM){LMcache=LM;var n=0;R.sk.forEach(function(m,id){var l=LM.get(id);if(!l||upd(m)>upd(l))n++;});
+    var oid=window.AEPHOST&&AEPHOST.openId(),sig=oid?oid+'|'+upd(LM.get(oid))+'|'+upd(R.sk.get(oid))+'|'+MODE[oid]:'';
+    if(n!==newCount||sig!==openSig){newCount=n;openSig=sig;menuSoon();}});}
+  var P={cloud:'M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.5 4.5 0 0 0 7 18z'};
+  function ico(extra,title,label,on,cls){var b=document.createElement('button');b.className='sktool skib skcloud'+(cls?' '+cls:'');b.title=title;b.setAttribute('aria-label',label||title);
+    b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><title>'+(label||title).replace(/</g,'&lt;')+'</title><path d="'+P.cloud+'"/>'+extra+'</svg>';
+    b.onclick=function(e){e.stopPropagation();on();};return b;}
+  var G={check:'<path d="M9.3 13.4l2 2 3.6-3.8"/>',off:'<path d="M4 4l16 16"/>',up:'<path d="M12 16.5v-6M9.5 12.5l2.5-2.5 2.5 2.5"/>',down:'<path d="M12 10v6M9.5 13.5l2.5 2.5 2.5-2.5"/>',
+    auto:'<path d="M9.4 13.6a2.6 2.6 0 0 1 4.6-1.6M14.6 13.4a2.6 2.6 0 0 1-4.6 1.6"/><path d="M14.2 10.8v1.4h-1.4M9.8 16.2v-1.4h1.4"/>',
+    manual:'<path d="M10.6 11.6v3.6M13.4 11.6v3.6"/>',
+    busy:'<circle cx="9" cy="14" r=".9" fill="currentColor"/><circle cx="12" cy="14" r=".9" fill="currentColor"/><circle cx="15" cy="14" r=".9" fill="currentColor"/>'};
+  function statusIco(){if(CL.state==='off')return ico(G.busy,'Vector Sketch Cloud: connecting…',null,function(){});
+    if(CL.state!=='on')return ico(G.off,'Vector Sketch Cloud: not signed in. Click to sign in','Sign in to Vector Sketch Cloud',signIn);
+    if(CL.busy)return ico(G.busy,'Vector Sketch Cloud: syncing…',null,function(){},'skcbusy');
+    return ico(G.check,'Vector Sketch Cloud: storyboards synced ('+CL.email+')','Vector Sketch Cloud account',account);}
+  function account(){overlay(function(box,close){box.appendChild(el('h2',null,'Vector Sketch Cloud'));
+    box.appendChild(el('p',null,'Signed in as '+CL.email+'. Storyboards sync on their own; single drawings sync once you send them (cloud icon in the drawing’s top bar).'));
+    if(CL.last)box.appendChild(el('p',{class:'clmsg'},'Last synced '+new Date(CL.last).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})));
+    var b=function(t,f,alt){var x=el('button',{class:'clgo'+(alt?' clalt':'')},t);x.onclick=function(){close();f();};box.appendChild(x);};
+    b('Sync now',function(){soon();say('Syncing…');});b('Get drawings from the cloud…',getList);b('Sign out',signOut,true);});}
+  /* web: the email link opens the site. In this browser: finish signing in. Opened for After Effects (?panel=1): show the link to copy into the panel */
+  function landing(){var href=location.href;if(!auth.isSignInWithEmailLink(href))return;history.replaceState(null,'',location.pathname);
+    if(/[?&]panel=1/.test(href)){overlay(function(box,close){box.appendChild(el('h2',null,'Vector Sketch Cloud'));box.appendChild(el('p',null,'Copy this sign-in link, then paste it into the sign-in box in the After Effects panel.'));
+      var c=el('button',{class:'clgo'},'Copy sign-in link');c.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(href):Promise.reject()).then(function(){c.textContent='Copied. Paste it in After Effects.';},function(){var t=el('input',{type:'text'});t.value=href;box.appendChild(t);t.select();c.textContent='Copy the link below';});};box.appendChild(c);});return;}
+    var em='';try{em=localStorage.getItem('aepEmail')||'';}catch(_){}
+    var go=function(e){return auth.signInWithEmailLink(e,href).then(function(){say('Signed in to Vector Sketch Cloud. Storyboards now sync on their own.');},function(err){say('That sign-in link didn’t work ('+err.code+'). Try sending a new one.');});};
+    if(em)return go(em);
+    overlay(function(box,close){box.appendChild(el('h2',null,'Finish signing in'));box.appendChild(el('p',null,'Confirm the email address the link was sent to.'));
+      var i=el('input',{type:'email',placeholder:'you@example.com'});box.appendChild(i);var k=el('button',{class:'clgo'},'Sign in');box.appendChild(k);
+      k.onclick=function(){var e=i.value.trim();if(!e)return i.focus();try{localStorage.setItem('aepEmail',e);}catch(_){}close();go(e);};});}
+  function isAuto(id){var m=LMcache.get(id);if(m&&m.sb)return true;try{return AEPHOST.boards().some(function(b){return (b.panels||[]).some(function(p){return p&&p.sk===id;});});}catch(e){return false;}}
+  window.AEPCLOUDUI=function(ctx){var out=[statusIco()];if(CL.state!=='on')return out;
+    if(ctx.kind==='sketch'&&ctx.id&&!isAuto(ctx.id)){var id=ctx.id,rm=R.sk.get(id),lm=LMcache.get(id),same=rm&&lm&&upd(rm)===upd(lm),newer=rm&&lm&&upd(rm)>upd(lm),md=MODE[id];
+      if(!md){out.push(ico(G.up,'Send this drawing to Vector Sketch Cloud (it then stays in sync)','Send this drawing to Vector Sketch Cloud',sendOpen));}
+      else{var t=ico(md==='auto'?G.auto:G.manual,md==='auto'?'Sync: Auto. This drawing stays the same in '+HERE+' and the cloud. Click for Manual':'Sync: Manual. Changes move only when you click the arrows. Click for Auto',md==='auto'?'Sync mode: Auto':'Sync mode: Manual',toggleMode,md==='auto'?'skcon':'');
+        t.setAttribute('aria-pressed',String(md==='auto'));out.push(t);
+        if(md==='manual'){out.push(ico(G.up,same?'Up to date in Vector Sketch Cloud':'Send changes to Vector Sketch Cloud','Send changes to Vector Sketch Cloud',sendOpen,same||newer?'skcdim':''));
+          out.push(ico(G.down,newer?'Newer version in Vector Sketch Cloud. Click to update this drawing':'No newer version in Vector Sketch Cloud','Get the newer version from Vector Sketch Cloud',function(){if(newer)getOpen();},newer?'skcnew':'skcdim'));}}}
+    if(ctx.kind==='gallery'){var b=ico(G.down,newCount?'Get drawings from Vector Sketch Cloud ('+newCount+' new)':'Get drawings from Vector Sketch Cloud','Get drawings from Vector Sketch Cloud',getList);
+      if(newCount){var badge=document.createElement('span');badge.className='skcbadge';badge.textContent=String(newCount);b.appendChild(badge);}out.push(b);}
+    return out;};
+  /* ---- panel menu (≡) items, added to the panel's own menu ---- */
+  var mT=0;function menuSoon(){clearTimeout(mT);mT=setTimeout(function(){try{window.AEPMENU_REFRESH&&AEPMENU_REFRESH();}catch(e){}try{window.AEPHOST&&AEPHOST.render();}catch(e){}},50);}
+  window.AEPMENU_ITEMS=function(){if(CL.state==='off')return [['x','Sync: connecting…',false]];
+    if(CL.state!=='on')return [['clsignin','Sign in to Vector Sketch Cloud…',true]];
+    return [['x','Vector Sketch Cloud: '+CL.email,false],['clsend','Send this drawing to the cloud',true],['clget','Get drawings from the cloud…',true],['clout','Sign out of Vector Sketch Cloud',true]];};
+  window.AEPMENU_CLICK=function(id){if(id==='clsignin')signIn();else if(id==='clsend')sendOpen();else if(id==='clget')getList();else if(id==='clout')signOut();};
+  /* ---- start once the panel's database is up ---- */
+  var lu=window.claude&&window.claude.use;
+  Promise.resolve(lu?lu('db'):null).then(function(db){LDB=db;if(!db)return;
+    db.collection('sketches').onSnapshot(function(){refreshCounts();soon();});db.doc('settings/skboards').onSnapshot(function(){soon();});
+    return boot();}).catch(function(e){CL.state='out';CL.err='offline';menuSoon();});
+  menuSoon();
 })();
 
 </script>
