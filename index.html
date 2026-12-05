@@ -1232,7 +1232,7 @@ html.skdark .sknamecv .skname{color:#e8ecef}
 .sknewb.sknewplus{font-size:1.6rem;font-weight:800;line-height:1;padding:0 .35rem}
 /* the two piles */
 #app .skpiles{display:grid;grid-template-columns:minmax(0,440px);gap:var(--s3,1rem);align-items:start;margin-top:var(--s2)}
-@media (orientation:landscape) and (min-width:560px){#app .skpiles{grid-template-columns:repeat(2,minmax(0,min(440px,62vh)))}#app .skpiles>.skbdfold{margin-top:7%!important}}
+@media (orientation:landscape) and (min-width:560px){#app .skpiles{grid-template-columns:repeat(2,minmax(0,min(440px,62vh)))}#app .skpiles>.skbkstack{width:87%;justify-self:center}#app .skpiles{--skz:0deg}}
 #app .skpiles>.skcard{margin:0}
 
 /* Vector Sketch (beta) extras */
@@ -1256,7 +1256,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.158";
+window.VSKVER="0.9.159";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1326,7 +1326,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261205131149',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261205153521',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -5689,9 +5689,23 @@ function skBookFit(el){const box=h('span',{class:'skbkbox'},el);
 /* true perspective: every book is seen from one eye at the middle of the screen, so its angle shifts as it scrolls past, like a real object */
 let SKPAR=0;
 function skParallaxSoon(){if(!SKPAR)SKPAR=requestAnimationFrame(skParallax);}
-function skParallax(){SKPAR=0;const vw=innerWidth,vh=innerHeight;
+const SKSIDE=matchMedia('(orientation:landscape) and (min-width:560px)');
+function skParallax(){SKPAR=0;const vw=innerWidth,vh=innerHeight,side=SKSIDE.matches;
   for(const box of document.querySelectorAll('#app .skbkbox')){const r=box.getBoundingClientRect();if(!r.width||r.bottom<-vh*.5||r.top>vh*1.5)continue;
-    const st=box.firstChild,s=r.width/(+st.dataset.w||440);st.style.perspective=(vh*1.6/s)+'px';st.style.perspectiveOrigin=`${(vw/2-r.left)/s}px ${(vh/2-r.top)/s}px`;}}
+    /* side by side, each pile is seen square-on from its own middle (no sideways lean), so their top edges run level */
+    const st=box.firstChild,s=r.width/(+st.dataset.w||440),sq=side&&box.closest('.skpiles'),ox=sq?(+st.dataset.w||440)/2:(vw/2-r.left)/s;
+    st.style.perspective=(vh*1.6/s)+'px';st.style.perspectiveOrigin=`${ox}px ${(vh/2-r.top)/s}px`;}
+  skPileAlign();}
+/* side by side: line up the top edge of the top storyboard sheet with the top edge of the top sketchbook (not the titles) */
+let SKPALIGN=false;
+function skPileAlign(){if(SKPALIGN)return;const pl=document.querySelector('#app .skpiles');if(!pl)return;
+  const bd=pl.querySelector('.skbdfold'),bk=pl.querySelector('.skbkstack');if(!bd||!bk)return;
+  if(!SKSIDE.matches){bd.style.marginTop='';bk.style.marginTop='';return;}
+  const sheet=bd.querySelector('.skbd6'),covers=[...bk.querySelectorAll('.b3front')];if(!sheet||!covers.length)return;
+  SKPALIGN=true;const m0=parseFloat(bd.style.marginTop)||0,k0=parseFloat(bk.style.marginTop)||0;
+  const d=Math.min(...covers.map(c=>c.getBoundingClientRect().top))-sheet.getBoundingClientRect().top+m0-k0;
+  if(Math.abs((d>0?d:0)-m0)>1||Math.abs((d<0?-d:0)-k0)>1){bd.style.marginTop=(d>0?d:0)+'px';bk.style.marginTop=(d<0?-d:0)+'px';}
+  requestAnimationFrame(()=>{SKPALIGN=false;});}
 addEventListener('scroll',skParallaxSoon,{passive:true,capture:true});addEventListener('resize',skParallaxSoon);
 /* ---------- sketchbooks: optional folders for drawings that belong together. A drawing is loose or in one sketchbook ---------- */
 const skBookList=()=>Array.isArray(S.skBooks)?S.skBooks:[];
