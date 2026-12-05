@@ -1231,8 +1231,8 @@ html.skdark .sknamecv .skname{color:#e8ecef}
 /* + only */
 .sknewb.sknewplus{font-size:1.6rem;font-weight:800;line-height:1;padding:0 .35rem}
 /* the two piles */
-#app .skpiles{display:grid;grid-template-columns:minmax(0,440px);gap:var(--s3,1rem);align-items:end;margin-top:var(--s2)}
-@media (orientation:landscape) and (min-width:560px){#app .skpiles{grid-template-columns:repeat(2,minmax(0,min(440px,62vh)))}}
+#app .skpiles{display:grid;grid-template-columns:minmax(0,440px);gap:var(--s3,1rem);align-items:start;margin-top:var(--s2)}
+@media (orientation:landscape) and (min-width:560px){#app .skpiles{grid-template-columns:repeat(2,minmax(0,min(440px,62vh)))}#app .skpiles>.skbdfold{margin-top:7%!important}}
 #app .skpiles>.skcard{margin:0}
 
 /* Vector Sketch (beta) extras */
@@ -1256,7 +1256,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.157";
+window.VSKVER="0.9.158";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1326,7 +1326,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261205130534',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261205131149',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -3738,7 +3738,8 @@ const skBoardCoverId=()=>{const L=skBoards(),c=L.find(b=>b.cover);return c?c.id:
 /* the folder: the cover board as the top page of a small stack, titled STORYBOARDS */
 function skBoardFolderArt(){const L=skBoards(),cid=skBoardCoverId(),B=L.find(b=>b.id===cid);if(B)skBoardNorm(B);
   /* same stage, camera and parallax as the sketchbooks (skBook3D's view), so the pile sits on the same table */
-  const pile=h('span',{class:'skbdpile'},h('span',{class:'skbdtsh'}),h('span',{class:'skbdunder u2'}),h('span',{class:'skbdunder u1'}),
+  /* one sheet per storyboard, up to three */
+  const pile=h('span',{class:'skbdpile'},h('span',{class:'skbdtsh'}),L.length>2?h('span',{class:'skbdunder u2'}):null,L.length>1?h('span',{class:'skbdunder u1'}):null,
     B?skBoardSheet6(B,140,'Storyboards'):h('span',{class:'skbd6'},h('span',{class:'skbd6t'},'Storyboards'),h('span',{class:'skbookempty'},'Empty')));
   return skBookFit(h('span',{class:'b3stage b3turn skbdstage',style:'width:440px;height:440px;perspective:960px;perspective-origin:50% 85%'},
     h('span',{class:'b3book skbdcam',style:'width:440px;height:440px;left:0;top:0;transform:rotateX(38deg) rotateZ(var(--skz,-10deg))'},pile)));}
