@@ -1237,6 +1237,7 @@ html.skdark .sknamecv .skname{color:#e8ecef}
 /* STORYBOARDS above its pile, flat on the table */
 .skbdpile .skbdwall{bottom:calc(100% + 34px);left:4px;transform:translateZ(0)}
 #app .sknewrow{position:relative;z-index:6}
+@media (orientation:landscape) and (min-width:560px){#app .skpiles>.skbkstack .b3wall{font-size:56px}}
 
 /* Vector Sketch (beta) extras */
 .vskbadge{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sheet,#fff);color:var(--ink,#23374A);box-shadow:0 2px 10px rgba(0,0,0,.12);font:600 12px/1 'Red Hat Display',system-ui,sans-serif}
@@ -1259,7 +1260,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.160";
+window.VSKVER="0.9.161";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1329,7 +1330,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261205154343',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261205154755',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -5647,7 +5648,7 @@ function sketchView(){const head=h('div',{class:'monthhead'},h('div',{class:'big
     h('h2',{class:'skvh'},'Sketchbooks'),addBook(),
     /* the two piles: one above the other on a phone held upright, side by side when the screen is wider than tall */
     h('div',{class:'skpiles'},boards.length?boardFold():null,books.length?bookStack():null),
-    all.length?null:h('p',{class:'calnote'},'No sketches yet. Pick a page shape above to start drawing with a pen, your finger or the mouse.')];}
+    all.length?null:h('p',{class:'calnote'},'No sketches yet. Open the sketchbook to start drawing with a pen, your finger or the mouse.')];}
 function skBook3D(front,W,H,T,view){W=W||200;H=H||244;T=T||12;const k=W/200,rc=5*k,b=2.5*k,o=3*k,x0=-W/2,f=[];
   const face=(w,hh,tr,cls,kids,st)=>f.push(h('span',{class:'b3f '+cls,style:`width:${w}px;height:${hh}px;left:${(W-w)/2}px;top:${(H-hh)/2}px;transform:${tr};${st||''}`},kids||null));
   const bw=W-rc+1.2,bx=rc/2-.6;/* a hair wider so the cover tucks into the spine with no seam */
