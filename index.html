@@ -1250,7 +1250,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.153";
+window.VSKVER="0.9.154";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1320,7 +1320,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261205100336',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261205100509',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -5594,13 +5594,12 @@ function sketchView(){const head=h('div',{class:'monthhead'},h('div',{class:'big
   const custom=S.skNewCustom?h('div',{class:'sknewcustom'},skSizeForm((w,hh)=>{S.skNewCustom=false;const o=S.skSBNew;if(o&&o.on){const L=skSBLayout(w,hh,o.n,o.cols);if(L.w>16000||L.h>16000){flash('That storyboard is too big. Use fewer or smaller panels.');S.skNewCustom=true;return;}skNew('custom',L.w,L.h,{pw:w,ph:hh,n:L.n,cols:L.cols,texts:[],dur:2});}else skNew('custom',w,hh);},1920,1080,'Create')):null;
   if(bf){const boards=skBoards();
     return [head,h('div',{class:'skbookbar'},h('button',{class:'tlink',onclick:()=>{S.skBook=null;S.skBoardNew=false;saveUI();render();}},triT('l'),'All sketches'),
-        h('span',{class:'skbookname skbdfoldname'},'Storyboards'),h('span',{class:'skd'},boards.length+(boards.length===1?' storyboard':' storyboards'))),
+        h('span',{class:'skbookname skbdfoldname'},'Storyboards')),
       newRow,S.skBoardNew?skBoardNewForm():null,
       boards.length?h('div',{class:'skgal skbdgal0'},boards.map(skBoardCard)):h('p',{class:'calnote'},'No storyboards yet. + New storyboard starts one.')];}
   if(ob){const list=all.filter(([id,d])=>inB(id,d).has(ob.id));
     return [head,h('div',{class:'skbookbar'},h('button',{class:'tlink',onclick:()=>{S.skBook=null;S.skMoveFor=null;saveUI();render();}},triT('l'),'All sketches'),
         h('input',{class:'skbookname','data-keep':'1',value:ob.name,maxlength:'60','aria-label':'Sketchbook name',onchange:e=>{const v=e.target.value.trim();if(v&&v!==ob.name){ob.name=v;skBooksSave();}},onkeydown:e=>{if(e.key==='Enter')e.target.blur();}}),
-        h('span',{class:'skd'},list.length+(list.length===1?' drawing':' drawings')),
         ob.def?h('span',{class:'skd skdefb',title:'New drawings, and drawings with no other sketchbook, go here'},'Default sketchbook'):h('button',{class:'tlink',title:'New drawings, and drawings with no other sketchbook, go here',onclick:()=>{S.skBooks=skBookList().map(b=>Object.assign({},b,{def:b.id===ob.id||undefined}));skBooksSave();render();flash('“'+ob.name+'” is the default sketchbook now');}},'Make default'),
         ob.def||ob.auto?null:h('button',{class:'tlink',title:'Its drawings stay in their other sketchbooks, or go to the default one',onclick:()=>{if(S.confirm!=='skbdel')return armConfirm('skbdel');S.confirm=null;S.skBooks=skBookList().filter(b=>b.id!==ob.id);S.skBook=null;skBooksSave();render();flash('Sketchbook deleted. Its drawings are in the default sketchbook (or their other ones).');}},S.confirm==='skbdel'?'Tap again to delete the sketchbook':'Delete sketchbook')),
       newRow,custom,
@@ -5610,8 +5609,7 @@ function sketchView(){const head=h('div',{class:'monthhead'},h('div',{class:'big
   /* a sketchbook looks like a black hardcover: the latest drawing in a window, the name on a label, the pages and strap showing at the bottom */
   const bookCard=(b,bi)=>{const its=all.filter(([id,d])=>inB(id,d).has(b.id)),top=its.find(([id])=>id===b.cover)||its[0];
     return h('div',{class:'skcard skbook'},h('button',{class:'skbk','aria-label':'Open sketchbook '+b.name,onclick:()=>{S.skBook=b.id;S.skMoveFor=null;saveUI();render();window.scrollTo(0,0);}},
-        skBookFit(skBook3D([h('span',{class:'skbkwin'},top?skThumbEl(top[0],top[1]):h('span',{class:'skbookempty'},'Empty')),h('span',{class:'skbklab'},b.name)],312,380,24,{box:440,p:960,tr:'rotateX(38deg) rotateZ(var(--skz,-10deg))',wall:bi===0?'Sketchbooks':null}))),
-      h('div',{class:'skd skbkn'},its.length+(its.length===1?' drawing':' drawings')));};
+        skBookFit(skBook3D([h('span',{class:'skbkwin'},top?skThumbEl(top[0],top[1]):h('span',{class:'skbookempty'},'Empty')),h('span',{class:'skbklab'},b.name)],312,380,24,{box:440,p:960,tr:'rotateX(38deg) rotateZ(var(--skz,-10deg))',wall:bi===0?'Sketchbooks':null}))));};
   const addBook=()=>S.skBookNew&&!S.skMoveFor?skBookNameInput(null):null;
   const boards=skBoards(),boardSec=S.skBoardNew?skBoardNewForm():null;
   /* every storyboard lives in one Storyboards folder, shown like a sketchbook with the newest board's first panel in the window */
