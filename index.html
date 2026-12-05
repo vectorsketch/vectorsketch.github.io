@@ -1278,7 +1278,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
           cur.onerror=function(){done();};}catch(e){done();}};}
     catch(e){useLS=true;loadLS();done();}});
   function loadLS(){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k||k.indexOf('vsk:')!==0)continue;try{mem[k.slice(4)]=JSON.parse(localStorage.getItem(k)||'{}');}catch(e){}}}
-  function saveFail(){if(Date.now()-saveErrShown<20000)return;saveErrShown=Date.now();try{vskSay('Couldn’t save to this browser. Save a backup file now (+ New ▸ Backup).');}catch(e){}}
+  function saveFail(){if(Date.now()-saveErrShown<20000)return;saveErrShown=Date.now();try{vskSay('Couldn’t save to this browser. Save a backup file now (+ ▸ Save a backup of everything).');}catch(e){}}
   function loadCol(n){return mem[n]||(mem[n]={});}
   function persist(n,id){var m=loadCol(n);
     if(useLS||!IDB){try{localStorage.setItem('vsk:'+n,JSON.stringify(m));}catch(e){saveFail();}return;}
@@ -1316,7 +1316,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
         try{localStorage.setItem('vskBackedUp',String(Date.now()));}catch(e){}try{vskSay('Backup saved to your downloads');}catch(e){}},300);});},
     open:function(){var inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.style.display='none';document.body.appendChild(inp);
       inp.onchange=function(){var f=inp.files&&inp.files[0];inp.remove();if(!f)return;f.text().then(function(t){var o=null;try{o=JSON.parse(t);}catch(e){}
-        if(!o||o.kind!=='vector-sketch-backup'||!o.data){try{vskSay('That isn’t a Vector Sketch backup file. (Single drawing files go in + New ▸ Import.)');}catch(e){}return;}
+        if(!o||o.kind!=='vector-sketch-backup'||!o.data){try{vskSay('That isn’t a Vector Sketch backup file. (Single drawing files open from + ▸ Drawing or storyboard file…)');}catch(e){}return;}
         var n=0;for(var c in o.data){var src=o.data[c]||{},m=loadCol(c);for(var id in src){var a=src[id],b=m[id];if(b===undefined||upd(a)>upd(b)){m[id]=a;persist(c,id);n++;}}}
         try{vskSay(n?'Restored '+n+' item'+(n===1?'':'s')+'. Reloading…':'Everything in that backup is already here.');}catch(e){}if(n){var t0=Date.now();(function wait(){if(PEND>0&&Date.now()-t0<15000)return setTimeout(wait,150);setTimeout(function(){location.reload();},700);})();}});};inp.click();},
     count:function(){return Object.keys(mem.sketches||{}).length;}};
@@ -1326,7 +1326,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261205130444',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261205130534',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
