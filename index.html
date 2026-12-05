@@ -1260,7 +1260,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.162";
+window.VSKVER="0.9.163";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1330,7 +1330,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261205154959',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261205155305',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -5633,7 +5633,8 @@ function sketchView(){const head=h('div',{class:'monthhead'},h('div',{class:'big
     const sub=top.map((b,i)=>{const c=coverOf(b),bot=i===top.length-1;return h('span',{class:'b3book b3sub',style:`width:312px;height:380px;left:0;top:0;transform:translate(${dx[i]}px,${dy[i]}px) translateZ(${(top.length-1-i)*25}px) rotateZ(${rot[i]}deg)`},
       skBook3D([h('span',{class:'skbkwin'},c?skThumbEl(c[0],c[1]):h('span',{class:'skbookempty'},'Empty')),h('span',{class:'skbklab'},b.name)],312,380,24,{faces:true,shadow:bot}));}).reverse();
     /* SKETCHBOOKS stands on the table behind the whole pile, square to the table (not to any one book) */
-    sub.unshift(h('span',{class:'b3wall','aria-hidden':'true',style:'bottom:calc(100% + 104px);left:-6px;transform:translateZ(-12px)'},'Sketchbooks'));
+    sub.unshift(h('span',{class:'b3wall','aria-hidden':'true',style:`bottom:calc(100% + 96px);left:-15px;transform:translateZ(-12px) rotateZ(${rot[0]}deg)`},'Sketchbooks'));
+    /* left edge lines up with the top book's left edge (same small turn as that book) */
     return h('div',{class:'skcard skbook skbkstack'},h('button',{class:'skbk','aria-label':books.length===1?'Open sketchbook '+books[0].name:'Open the Sketchbooks folder',onclick:()=>{/* with just the one sketchbook, go straight to its drawings */S.skBook=books.length===1?books[0].id:'__books';S.skMoveFor=null;saveUI();render();window.scrollTo(0,0);}},
       skBookFit(h('span',{class:'b3stage b3turn',style:'width:440px;height:440px;perspective:960px;perspective-origin:50% 85%'},
         h('span',{class:'b3book',style:'width:312px;height:380px;left:64px;top:70px;transform:rotateX(38deg) rotateZ(var(--skz,-10deg))'},sub)))));};
@@ -5708,8 +5709,9 @@ function skPileAlign(){if(SKPALIGN)return;const pl=document.querySelector('#app 
   const bd=pl.querySelector('.skbdfold'),bk=pl.querySelector('.skbkstack');if(!bd||!bk)return;
   /* the two titles always read the same size on screen, whatever each pile's scale (measured, so fonts and screens can't drift them apart) */
   const tw=bd.querySelector('.b3wall'),bw=bk.querySelector('.b3wall');
-  if(tw&&bw){const ht=tw.getBoundingClientRect().height,hb=bw.getBoundingClientRect().height;
-    if(ht>4&&hb>4&&Math.abs(ht/hb-1)>.02){const fs=parseFloat(getComputedStyle(bw).fontSize)||44;bw.style.fontSize=(fs*ht/hb).toFixed(1)+'px';}}
+  if(tw&&bw&&tw.offsetWidth&&bw.offsetWidth){/* on-screen size per type pixel = drawn width / laid-out width (works for a slightly turned title too) */
+    const kt=tw.getBoundingClientRect().width/tw.offsetWidth,kb=bw.getBoundingClientRect().width/bw.offsetWidth,ft=parseFloat(getComputedStyle(tw).fontSize)||44,fb=parseFloat(getComputedStyle(bw).fontSize)||44,want=ft*kt/kb;
+    if(Math.abs(want/fb-1)>.02)bw.style.fontSize=want.toFixed(1)+'px';}
   if(!SKSIDE.matches){bd.style.marginTop='';bk.style.marginTop='';return;}
   const sheet=bd.querySelector('.skbd6'),covers=[...bk.querySelectorAll('.b3front')];if(!sheet||!covers.length)return;
   SKPALIGN=true;const m0=parseFloat(bd.style.marginTop)||0,k0=parseFloat(bk.style.marginTop)||0;
