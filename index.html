@@ -1234,6 +1234,9 @@ html.skdark .sknamecv .skname{color:#e8ecef}
 #app .skpiles{display:grid;grid-template-columns:minmax(0,440px);gap:var(--s3,1rem);align-items:start;margin-top:var(--s2)}
 @media (orientation:landscape) and (min-width:560px){#app .skpiles{grid-template-columns:repeat(2,minmax(0,min(440px,62vh)))}#app .skpiles>.skbkstack{width:87%;justify-self:center}#app .skpiles{--skz:0deg}}
 #app .skpiles>.skcard{margin:0}
+/* STORYBOARDS above its pile, flat on the table */
+.skbdpile .skbdwall{bottom:calc(100% + 34px);left:4px;transform:translateZ(0)}
+#app .sknewrow{position:relative;z-index:6}
 
 /* Vector Sketch (beta) extras */
 .vskbadge{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sheet,#fff);color:var(--ink,#23374A);box-shadow:0 2px 10px rgba(0,0,0,.12);font:600 12px/1 'Red Hat Display',system-ui,sans-serif}
@@ -1256,7 +1259,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.159";
+window.VSKVER="0.9.160";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1326,7 +1329,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261205153521',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261205154343',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -3722,10 +3725,10 @@ function skInlineName(key,text,save){if(S.skGalEdit===key){const done=(el,ok)=>{
 function skRenameDrawing(id,name){const m=S.skMain&&S.skMain.get(id);if(!m)return;const nm=Object.assign({},m,{name,updated:new Date().toISOString()});S.skMain.set(id,nm);
   const d=S.sketches&&S.sketches.get(id);if(d){d.name=name;d.updated=nm.updated;}write(()=>col('sketches').doc(id).set(nm));}
 /* a board as a little storyboard page: its title at the top, then the first six panels in 3x2 frames, like the opened board (no notes or times) */
-function skBoardSheet6(B,W,title){const ps=skBoardPanels(B).slice(0,6),L=skBdLook(B);
+function skBoardSheet6(B,W,title,plain){const ps=skBoardPanels(B).slice(0,6),L=skBdLook(B);
   /* the board's colors and frame line; spacing is the same on every card so they all line up */
   const st=`--ar:${B.pw}/${B.ph};--arn:${B.pw/B.ph};--fw:${L.fw>0?Math.max(.8,L.fw/4):0}px;background:${L.bg};color:${L.tc}`;
-  return h('span',{class:'skbd6'+(title?'':' notitle'),style:st},h('span',{class:'skbd6in'},title?h('span',{class:'skbd6t'},title):null,
+  return h('span',{class:'skbd6'+(title||plain?'':' notitle'),style:st},h('span',{class:'skbd6in'},title?h('span',{class:'skbd6t'},title):null,
     h('span',{class:'skbd6g'},[0,1,2,3,4,5].map(i=>{const p=ps[i],d=p&&S.sketches.get(p.sk),ok=d&&!d._partial;return h('span',{class:'skbdcell',style:`border-color:${L.fc};background:${ok?'#fff':L.ec}`},ok?skPanelCv(d,B,W||140):null);}))));}
 function skBoardCard(B){skBoardNorm(B);const isCov=skBoardCoverId()===B.id,open=()=>{S.skBoardOpen=B.id;S.skBook='__boards';SKBV=null;saveUI();render();window.scrollTo(0,0);};
   return h('div',{class:'skcard skbdcard'},h('div',{class:'skbdgrid',role:'button',tabindex:'0','aria-label':'Open storyboard '+B.name,onclick:open,onkeydown:e=>{if(e.key==='Enter'&&e.target===e.currentTarget)open();}},skBoardSheet6(B,160)),
@@ -3740,7 +3743,9 @@ function skBoardFolderArt(){const L=skBoards(),cid=skBoardCoverId(),B=L.find(b=>
   /* same stage, camera and parallax as the sketchbooks (skBook3D's view), so the pile sits on the same table */
   /* one sheet per storyboard, up to three */
   const pile=h('span',{class:'skbdpile'},h('span',{class:'skbdtsh'}),L.length>2?h('span',{class:'skbdunder u2'}):null,L.length>1?h('span',{class:'skbdunder u1'}):null,
-    B?skBoardSheet6(B,140,'Storyboards'):h('span',{class:'skbd6'},h('span',{class:'skbd6t'},'Storyboards'),h('span',{class:'skbookempty'},'Empty')));
+    /* STORYBOARDS lies on the table just above the pile, like SKETCHBOOKS above the books; the sheet itself has no text, so the cells sit up top like a real page */
+    h('span',{class:'b3wall skbdwall','aria-hidden':'true'},'Storyboards'),
+    B?skBoardSheet6(B,140,null,true):h('span',{class:'skbd6'},h('span',{class:'skbookempty'},'Empty')));
   return skBookFit(h('span',{class:'b3stage b3turn skbdstage',style:'width:440px;height:440px;perspective:960px;perspective-origin:50% 85%'},
     h('span',{class:'b3book skbdcam',style:'width:440px;height:440px;left:0;top:0;transform:rotateX(38deg) rotateZ(var(--skz,-10deg))'},pile)));}
 /* duplicate a storyboard: new copies of every panel drawing (and their guide images), so the copy can change without touching the original */
@@ -5590,8 +5595,8 @@ function sketchView(){const head=h('div',{class:'monthhead'},h('div',{class:'big
       return null;})());
   /* everything you can start lives in one + New menu, so the gallery stays clear */
   const mi=(l,fn)=>h('button',{class:'skrow',role:'menuitem',onclick:()=>{S.skPop=null;fn();render();}},l);
-  const newRow=bf?h('div',{class:'sknewrow'},h('button',{class:'tlink',onclick:()=>{S.skBoardNew=!S.skBoardNew;render();}},h('span',{class:'sknewb'},S.skBoardNew?'Cancel':'+ New storyboard')),window.AEPCLOUDUI||window.aeRun?h('span',{class:'skcloudg'},window.AEPCLOUDUI?AEPCLOUDUI({kind:'gallery'}):null,skMaxBtn()):null):h('div',{class:'sknewrow'},skPopBtn('sknew',ob?'New drawing in “'+ob.name+'”':'New storyboard or sketchbook',h('span',{class:'sknewb sknewplus'},'+'),{popCls:'list',items:()=>!ob?[
-      mi('Storyboard',()=>{S.skBoardNew=true;S.skBook='__boards';saveUI();}),mi('Sketchbook',()=>{S.skBookNew=true;S.skMoveFor=null;}),
+  const newRow=kf?h('div',{class:'sknewrow'},h('button',{class:'tlink',title:S.skBookNew?'Cancel':'New sketchbook','aria-label':S.skBookNew?'Cancel':'New sketchbook',onclick:()=>{S.skBookNew=!S.skBookNew;S.skMoveFor=null;render();}},h('span',{class:'sknewb sknewplus'},S.skBookNew?'×':'+'))):bf?h('div',{class:'sknewrow'},h('button',{class:'tlink',title:S.skBoardNew?'Cancel':'New storyboard','aria-label':S.skBoardNew?'Cancel':'New storyboard',onclick:()=>{S.skBoardNew=!S.skBoardNew;render();}},h('span',{class:'sknewb sknewplus'},S.skBoardNew?'×':'+')),window.AEPCLOUDUI||window.aeRun?h('span',{class:'skcloudg'},window.AEPCLOUDUI?AEPCLOUDUI({kind:'gallery'}):null,skMaxBtn()):null):h('div',{class:'sknewrow'},skPopBtn('sknew',ob?'New drawing in “'+ob.name+'”':'New storyboard or sketchbook',h('span',{class:'sknewb sknewplus'},'+'),{popCls:'list',items:()=>!ob?[
+      mi('Storyboard',()=>{S.skBoardNew=true;}),mi('Sketchbook',()=>{S.skBookNew=true;S.skMoveFor=null;}),
       h('div',{class:'skgh'},'Import'),mi('Drawing or storyboard file…',skImportPick),
       window.VSKBACKUP?[h('div',{class:'skgh'},'Backup'),mi('Save a backup of everything',()=>VSKBACKUP.save()),mi('Restore from a backup file…',()=>VSKBACKUP.open())]:null]:[h('div',{class:'skgh'},'Sketch'),
       mi('▭  Landscape',()=>skNew('land')),mi('▯  Portrait',()=>skNew('port')),mi('□  Square',()=>skNew('square')),mi('⬚  Custom size…',()=>{S.skNewCustom=true;}),mi('∞  Infinite canvas',()=>skNew('inf')),
@@ -5711,7 +5716,7 @@ addEventListener('scroll',skParallaxSoon,{passive:true,capture:true});addEventLi
 const skBookList=()=>Array.isArray(S.skBooks)?S.skBooks:[];
 function skBooksSave(){S.skBooks=skBookList().slice();saveUI();try{write(()=>col('settings').doc('skbooks').set({books:S.skBooks,updated:new Date().toISOString()}));}catch(e){}}
 function skBookNameInput(moveId){const inp=h('input',{class:'skbookname','data-keep':'1',placeholder:'Sketchbook name',maxlength:'60','aria-label':'New sketchbook name'});
-  const ok=()=>{const v=inp.value.trim();if(!v)return;const b={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:v};S.skBooks=skBookList().concat([b]);S.skBookNew=false;skBooksSave();if(moveId)skMoveTo(moveId,b.id);else render();};
+  const ok=()=>{const v=inp.value.trim();if(!v)return;const b={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:v};S.skBooks=skBookList().concat([b]);S.skBookNew=false;skBooksSave();if(moveId)skMoveTo(moveId,b.id);else{S.skBook=b.id;saveUI();render();}};
   inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')ok();if(e.key==='Escape'){S.skBookNew=false;render();}});setTimeout(()=>inp.focus(),30);
   return h('span',{class:'skbooknew'},inp,h('button',{class:'btn sm',onclick:ok},'Create'),h('button',{class:'tlink',onclick:()=>{S.skBookNew=false;render();}},'Cancel'));}
 function skMoveTo(id,book){skSetBooks(id,book?[book]:[]);const b=skBookList().find(x=>x.id===book);flash(b?'Moved to “'+b.name+'”':'Moved');}
