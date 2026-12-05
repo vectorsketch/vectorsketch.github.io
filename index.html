@@ -108,6 +108,8 @@ form.add input,form.add select,.field,.acts input[type=date],.proj select{border
 .monthhead h1{margin-right:0}
 .bigrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s2) var(--s5);flex-basis:100%}
 .bigrow h1{margin:0}
+.detail{min-width:0;border-top:1.5px solid var(--ink);padding-top:var(--s3);margin-top:1.6rem}
+@media (max-width:1000px){.detail{margin-top:0}}
 .cell .ln.ev{font-weight:700}
 .cell .ln.ev.all{background:var(--ink);color:var(--paper);padding:0 .3rem;border-radius:4px}
 .calnote{font-size:.85rem;color:var(--graphite);padding-block:var(--s2)}
@@ -1180,6 +1182,34 @@ html:not(.bright):not(.warm) .sklabel,html:not(.bright):not(.warm) .sklabsw{filt
 .skscr{align-content:start}
 .skpenfloat .skscr,.sktlfloat .skscr,.skszbl>.skscr{justify-content:flex-start}
 .skscr>*{flex-shrink:0}
+/* ⋯ menu: icon strip on top, short sections, values on the right */
+.skmorepop{min-width:250px}
+.skmtop{display:flex;gap:4px;padding:4px 4px 2px;justify-content:space-between}
+.skmtb{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:10px;background:transparent;color:inherit;cursor:pointer}
+.skmtb:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.skmtb.on{background:color-mix(in srgb,currentColor 16%,transparent)}
+.skmtb:disabled{opacity:.35;cursor:default}
+.skmspent{font-size:.72rem;opacity:.6;padding:0 10px 6px}
+.skrow .skrowv{margin-left:auto;opacity:.6;font-size:.85em;white-space:nowrap}
+.skrow .skcar2{opacity:.5;font-size:.7em;margin-left:6px}
+.skcanv{margin:0 0 4px 14px;border-left:1.5px solid color-mix(in srgb,currentColor 15%,transparent);padding-left:4px}
+.skrowseg{cursor:default}.skrowseg .skseg{margin-left:auto;display:flex;gap:2px}.skrowseg .skmtb{width:32px;height:32px}
+.skswitch{margin-left:auto;flex:none;width:30px;height:18px;border-radius:9px;background:color-mix(in srgb,currentColor 22%,transparent);position:relative;transition:background .15s}
+.skswitch::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--sheet,#fff);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
+.skswitch.on{background:var(--accent,#2563EB)}.skswitch.on::after{left:14px}
+/* Idea Generator: a lightbulb next to + New */
+.skideak .skideab{padding:6px}
+.skideapop{width:min(300px,calc(100vw - 24px));padding:12px;display:flex;flex-direction:column;gap:8px}
+.skideahd{display:flex;justify-content:space-between;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.skideatx{font-size:1.35rem;font-weight:800;line-height:1.2}
+.skideaacts{display:flex;align-items:center;gap:4px}
+.skideago{display:inline-flex;align-items:center;gap:6px;margin-right:auto;border:0;border-radius:999px;padding:8px 14px 8px 10px;font:inherit;font-weight:700;background:var(--ink,#23374A);color:var(--sheet,#fff);cursor:pointer}
+.skideago svg{width:18px;height:18px}
+.skideakinds{flex-wrap:wrap;gap:4px}
+.skideapast{display:flex;gap:6px;overflow-x:auto;padding-top:2px}
+.skideap{flex:none;width:52px;height:38px;padding:0;border:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:6px;overflow:hidden;background:#fff;cursor:pointer}
+.skideap img{width:100%;height:100%;object-fit:contain;display:block}
+.skmorepop .skrow{width:100%;box-sizing:border-box}
 
 /* Vector Sketch (beta) extras */
 .vskbadge{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sheet,#fff);color:var(--ink,#23374A);box-shadow:0 2px 10px rgba(0,0,0,.12);font:600 12px/1 'Red Hat Display',system-ui,sans-serif}
@@ -1202,7 +1232,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.145";
+window.VSKVER="0.9.146";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1272,7 +1302,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261204161750',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261204223318',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -5339,33 +5369,43 @@ function skToolbar(){try{skSelColorSync();}catch(e){}const fl=!!S.skFloat,t=skTo
       ib('zoomout','Zoom out',()=>SKW.zoomBy&&SKW.zoomBy(1/1.25)),ib('zoomin','Zoom in',()=>SKW.zoomBy&&SKW.zoomBy(1.25)),ib('fit',doc.inf?'Fit: show everything':'Fit the page',()=>{SKW.fit&&SKW.fit();S.skPop=null;render();})]}),
     h('div',{class:'skgrp skacts'},
       window.AEPCLOUDUI?AEPCLOUDUI({kind:'sketch',id:SKW.id}):null,
-      skPopBtn('more','More settings',skIcoL('more'),{popCls:'list',items:()=>skSecs('dm',[
-        h('div',{class:'skgh'},'Drawing'),
-        h('div',{class:'sktspent',title:'Counts while this drawing is open and you’re working on it (it pauses after a minute without a touch or key)'},skIcoL('clock'),'Time on this drawing: '+skDur(doc.tspent)),
-        h('button',{class:'skrow','aria-expanded':String(!!S.skTimerPick),onclick:()=>{S.skTimerPick=!S.skTimerPick;render();}},skIcoL('clock'),S.skTimer?'Timer running · change':'Timer…'),
+      skPopBtn('more','More settings',skIcoL('more'),{popCls:'list skmorepop',items:()=>{
+        /* top: the everyday actions as one row of icons (names on hover); then two short sections; Clear everything on its own at the bottom */
+        const tb=(ic,l,fn,on)=>h('button',{class:'skmtb'+(on?' on':''),title:l,'aria-label':l,'aria-pressed':on==null?null:String(!!on),onclick:fn},skIcoL(ic));
+        const bgs=[['blank','Blank'],['grid','Grid'],['dots','Dots']],bgName=(bgs.find(x=>x[0]===(doc.bg||'blank'))||bgs[0])[1];
+        return [
+        h('div',{class:'skmtop'},
+          tb('rename','Rename',()=>{S.skPop=null;S.skNameEdit='open';render();}),
+          tb('clock',S.skTimer?'Timer running · change it':'Timer',()=>{S.skTimerPick=!S.skTimerPick;render();},!!(S.skTimerPick||S.skTimer)),
+          tb('history',S.skHistOpen?'Hide History':'History',skPick(()=>{S.skHistOpen=!S.skHistOpen;saveUI();}),!!S.skHistOpen),
+          tb('keys','Keyboard shortcuts',skPick(()=>{S.skKeys=true;})),
+          tb('moon','Dark mode (menus and panels)',()=>{S.skDark=!S.skDark;saveUI();render();skDarkSync();},!!S.skDark)),
+        h('div',{class:'skmspent',title:'Counts while this drawing is open and you’re working on it (it pauses after a minute without a touch or key)'},'Time on this drawing: '+skDur(doc.tspent)),
         S.skTimerPick?h('div',{class:'chips sktimerchips'},SK_TIMERS.map(([v,l])=>h('button',{class:'chip',onclick:()=>{S.skTimerPick=false;skTimerStart(v);}},l)),
           h('form',{class:'sktimerc',onsubmit:e=>{e.preventDefault();const inp=e.currentTarget.querySelector('input'),sec=skTimerParse(inp.value);if(!(sec>0)){flash('Type a time like 3, 2:30 or 45s');return;}if(sec>6*3600){flash('Six hours at most');return;}S.skTimerPick=false;skTimerStart(sec);}},
             h('input',{id:'sk-timer-in',type:'text',inputmode:'text',placeholder:'Your time: 3, 2:30, 45s','aria-label':'Custom time',autocomplete:'off',onkeydown:e=>e.stopPropagation()}),h('button',{class:'chip',type:'submit'},'Start'))):null,
-        h('button',{class:'skrow',onclick:()=>{S.skPop=null;S.skNameEdit='open';render();}},skIcoL('rename'),'Rename'),
+        skSecs('dm',[
+        h('div',{class:'skgh'},'Drawing'),
         SKW&&SKW.id?skPlaceRows(SKW.id):null,
         window.aeRun?h('button',{class:'skrow',title:'Copy the shape layers selected in the comp into this drawing as new layers (paths at the current frame)',onclick:()=>{S.skPop=null;render();skAEImport();}},skIcoL('import'),'Bring in shape layers from AE'):null,
         skHasFrames(doc)?null:h('button',{class:'skrow',title:'Turn this sketch into frames for rough animation',onclick:()=>{S.skPop=null;skFramesOn();flash('Frames on: add frames from the strip at the bottom left');}},skIcoL('frames'),'Animation frames'),
-        h('button',{class:'skrow','aria-expanded':String(!!S.skSizeEdit),onclick:()=>{S.skSizeEdit=!S.skSizeEdit;render();}},skIcoL('canvas'),doc.inf?'Canvas size: Infinite':'Canvas size: '+doc.w+' × '+doc.h),
-        S.skSizeEdit?(doc.inf?[doc.page?h('button',{class:'skrow',onclick:()=>skMakeFixed(doc.page.w,doc.page.h,true)},skIcoL('canvas'),'Back to '+doc.page.w+' × '+doc.page.h):null,
-            skSizeForm((w,hh)=>skMakeFixed(w,hh),doc.page?doc.page.w:1920,doc.page?doc.page.h:1080,'Set size')]
-          :[skSizeForm((w,hh)=>{S.skSizeEdit=false;S.skPop=null;skResize(w,hh);},doc.w,doc.h,'Apply'),
-            h('button',{class:'skrow',onclick:skMakeInf},skIcoL('infinite'),'Make it infinite')]):null,
-        doc.inf?null:h('button',{class:'skrow','aria-pressed':String(S.skBox!==false),onclick:()=>{S.skBox=S.skBox===false;saveUI();render();}},skIcoL('outline'),'Canvas outline '+(S.skBox!==false?'on':'off')),
-        h('button',{class:'skrow',onclick:()=>{doc.bg=doc.bg==='grid'?'dots':doc.bg==='dots'?'blank':'grid';S.skBg=doc.bg;saveUI();skSave();render();}},skIcoL('bg_'+(doc.bg||'blank')),'Background: '+(doc.bg==='grid'?'grid':doc.bg==='dots'?'dots':'blank')),
+        h('button',{class:'skrow','aria-expanded':String(!!S.skCanvOpen),onclick:()=>{S.skCanvOpen=!S.skCanvOpen;if(!S.skCanvOpen)S.skSizeEdit=false;render();}},skIcoL('canvas'),'Canvas',
+          h('span',{class:'skrowv'},(doc.inf?'Infinite':doc.w+' × '+doc.h)+' · '+bgName.toLowerCase()),h('span',{class:'skcar2','aria-hidden':'true'},S.skCanvOpen?'▾':'▸')),
+        S.skCanvOpen?h('div',{class:'skcanv'},
+          h('button',{class:'skrow','aria-expanded':String(!!S.skSizeEdit),onclick:()=>{S.skSizeEdit=!S.skSizeEdit;render();}},'Size',h('span',{class:'skrowv'},doc.inf?'Infinite':doc.w+' × '+doc.h)),
+          S.skSizeEdit?(doc.inf?[doc.page?h('button',{class:'skrow',onclick:()=>skMakeFixed(doc.page.w,doc.page.h,true)},skIcoL('canvas'),'Back to '+doc.page.w+' × '+doc.page.h):null,
+              skSizeForm((w,hh)=>skMakeFixed(w,hh),doc.page?doc.page.w:1920,doc.page?doc.page.h:1080,'Set size')]
+            :[skSizeForm((w,hh)=>{S.skSizeEdit=false;S.skPop=null;skResize(w,hh);},doc.w,doc.h,'Apply'),
+              h('button',{class:'skrow',onclick:skMakeInf},skIcoL('infinite'),'Make it infinite')]):null,
+          h('div',{class:'skrow skrowseg'},'Background',h('span',{class:'skseg'},bgs.map(([v,l])=>h('button',{class:'skmtb'+((doc.bg||'blank')===v?' on':''),title:l,'aria-label':'Background: '+l,'aria-pressed':String((doc.bg||'blank')===v),
+            onclick:()=>{doc.bg=v;S.skBg=v;saveUI();skSave();render();}},skIcoL('bg_'+v))))),
+          doc.inf?null:h('button',{class:'skrow','aria-pressed':String(S.skBox!==false),onclick:()=>{S.skBox=S.skBox===false;saveUI();render();}},'Outline',h('span',{class:'skswitch'+(S.skBox!==false?' on':'')}))):null,
         h('div',{class:'skgh'},'Interface'),
-        h('button',{class:'skrow','aria-pressed':String(!!S.skDark),title:'Dark menus and panels while you draw or work on a storyboard (the drawing keeps its own background)',onclick:()=>{S.skDark=!S.skDark;saveUI();render();skDarkSync();}},h('span',{class:'skchk'},S.skDark?'✓':''),'Dark mode'),
-        h('div',{class:'skuisz'},h('span',null,'Interface size'),h('div',{class:'skuiszb'},SK_UI.map(([v,l])=>h('button',{class:'skpb'+(skUI()===v?' on':''),'aria-pressed':String(skUI()===v),title:l,onclick:()=>skUISet(v)},l[0]==='E'?'XL':l[0])))),
-        h('button',{class:'skrow',onclick:skPick(()=>{S.skFloat=!fl;})},skIcoL(fl?'dock':'float'),fl?'Dock the toolbar':'Float the toolbar'),
-        fl?h('button',{class:'skrow',onclick:skPick(()=>{S.skVert=!vert;})},skIcoL(vert?'horiz':'vert'),vert?'Make the toolbar horizontal':'Make the toolbar vertical'):null,
-        h('button',{class:'skrow',onclick:skPick(()=>{S.skHistOpen=!S.skHistOpen;saveUI();})},skIcoL('clock'),S.skHistOpen?'Hide History':'History'),
-        h('button',{class:'skrow',onclick:skPick(()=>{S.skKeys=true;})},skIcoL('keys'),'Keyboard shortcuts'),
+        h('div',{class:'skuisz'},h('span',null,'Size'),h('div',{class:'skuiszb'},SK_UI.map(([v,l])=>h('button',{class:'skpb'+(skUI()===v?' on':''),'aria-pressed':String(skUI()===v),title:l,onclick:()=>skUISet(v)},l[0]==='E'?'XL':l[0])))),
+        h('button',{class:'skrow','aria-pressed':String(!!fl),onclick:skPick(()=>{S.skFloat=!fl;})},'Floating toolbar',h('span',{class:'skswitch'+(fl?' on':'')})),
+        fl?h('button',{class:'skrow','aria-pressed':String(!!vert),onclick:skPick(()=>{S.skVert=!vert;})},'Vertical toolbar',h('span',{class:'skswitch'+(vert?' on':'')})):null]),
         h('hr',{class:'sksecend'}),
-        h('button',{class:'skrow skclear'+(S.confirm==='skclr'?' skarm':''),disabled:!doc.strokes.length,onclick:skClear},skIcoL('clear'),S.confirm==='skclr'?'Tap again to clear everything':'Clear everything')])}),
+        h('button',{class:'skrow skclear'+(S.confirm==='skclr'?' skarm':''),disabled:!doc.strokes.length,onclick:skClear},skIcoL('clear'),S.confirm==='skclr'?'Tap again to clear everything':'Clear everything')];}}),
       skPopBtn('export',S.skBusy?'Exporting…':'Export',skIcoL('export'),{cls:'skexpk',disabled:!doc.strokes.length||!!S.skBusy,popCls:'list',items:()=>skExpMenu()}),
       fl?ib('collapse','Hide the toolbar',()=>{S.skMini=true;S.skPop=null;saveUI();render();}):null,skMaxBtn())));}
 /* Export menu: one row per destination; After Effects, PDF and SVG open to their choices. In the panel, "Send to After Effects" goes straight
@@ -5448,7 +5488,7 @@ addEventListener('pointerdown',e=>{if(!S.skPop||!skActive()||S.skPickBg||S.skPic
 addEventListener('keydown',e=>{if(e.key==='Escape'&&S.skPop&&skActive()){S.skPop=null;render();}});
 /* icon buttons for the sketch toolbar (label shows as a tooltip and to screen readers) */
 function ib(icon,label,fn,o){o=o||{};const a={class:'sktool skib'+(o.cls?' '+o.cls:''),title:label,'aria-label':label,onclick:fn};if(o.disabled)a.disabled=true;if(o.pressed!=null)a['aria-pressed']=String(!!o.pressed);if(o.expanded!=null)a['aria-expanded']=String(o.expanded);return h('button',a,skIcoL(icon));}
-const SKIL={shades:'<rect x="8" y="2.5" width="8" height="6" rx="1.5" fill="currentColor" fill-opacity=".15"/><rect x="8" y="9" width="8" height="6" rx="1.5" fill="currentColor" fill-opacity=".5"/><rect x="8" y="15.5" width="8" height="6" rx="1.5" fill="currentColor"/>',pin:'<path d="M9 3.5h6M10 3.5v6L6.5 14h11L14 9.5v-6M12 14v6.5"/>',swatchplus:'<rect x="2.5" y="2.5" width="14" height="14" rx="3" fill="currentColor" fill-opacity=".25"/><circle cx="17" cy="17" r="5.2" fill="var(--sheet,#fff)"/><path d="M17 14.2v5.6M14.2 17h5.6"/>',swatchminus:'<rect x="2.5" y="2.5" width="14" height="14" rx="3" fill="currentColor" fill-opacity=".25"/><circle cx="17" cy="17" r="5.2" fill="var(--sheet,#fff)"/><path d="M14.2 17h5.6"/>',palplus:'<rect x="3" y="4" width="5" height="5" rx="1"/><rect x="10" y="4" width="5" height="5" rx="1"/><rect x="3" y="11" width="5" height="5" rx="1"/><path d="M18.5 12v8M14.5 16h8"/>',reset:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.5v4h4"/>',framenew:'<rect x="2.5" y="5" width="12" height="14" rx="1.5"/><path d="M19 9v7M15.5 12.5h7"/>',framecopy:'<rect x="2.5" y="7.5" width="10" height="12" rx="1.5"/><path d="M6 4h7.5A1.5 1.5 0 0 1 15 5.5V8"/><path d="M5.5 15.5c1.3-2.2 2.7-2.2 4 0"/><path d="M19 11.5v7M15.5 15h7"/>',dupnew:'<rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/><path d="M14.5 11.5v6M11.5 14.5h6"/>',layerplus:'<path d="M11 4l8 4-8 4-8-4z"/><path d="M3 12l8 4 2.5-1.25"/><path d="M19 14v7M15.5 17.5h7"/>',pageplus:'<path d="M13 3H6v18h7"/><path d="M13 3l5 5v5"/><path d="M13 3v5h5"/><path d="M18.5 15v7M15 18.5h7"/>',deselect:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/>',unlink:'<rect x="3" y="5" width="11" height="14" rx="1.5"/><path d="M12 12h9M18 9l3 3-3 3"/>',maximize:'<path d="M4 14v6h6M20 10V4h-6M4 20l6.5-6.5M20 4l-6.5 6.5"/>',minimize:'<path d="M10 4v6H4M14 20v-6h6M10 10L3.5 3.5M14 14l6.5 6.5"/>',rename:'<path d="M3 7h10M8 7v11"/><path d="M17 4v16M15 4h4M15 20h4"/>',center:'<circle cx="12" cy="12" r="6"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',infinite:'<path d="M7 9a3 3 0 1 0 0 6c2.5 0 7.5-6 10-6a3 3 0 1 1 0 6c-2.5 0-7.5-6-10-6z"/>',outline:'<rect x="4" y="5" width="16" height="14" rx="1" stroke-dasharray="3 2.6"/>',header:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 8h16M7 5.5h6"/>',speaker:'<path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',speakeroff:'<path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',fnew:'<rect x="3.5" y="6.5" width="11" height="11" rx="1.5"/><path d="M7.5 3.5h11a2 2 0 0 1 2 2v11"/><path d="M9 9.5v5M6.5 12h5"/>',tlrows:'<path d="M10 6h11M10 12h11M10 18h11"/><circle cx="5" cy="6" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="5" cy="18" r="1.8"/>',allframes:'<rect x="3" y="6" width="12" height="12" rx="1.5"/><path d="M18 8v10.5a1.5 1.5 0 0 1-1.5 1.5H8M21 10v9.5a2.5 2.5 0 0 1-2.5 2.5H10"/>',copyf:'<rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>',pastef:'<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3.5h6v1M12 9v7M8.5 12.5h7"/>',onelayer:'<path d="M12 4 3 8.5l9 4.5 9-4.5z"/><path d="M5 13l7 3.5 7-3.5" opacity=".35"/>',fstrip:'<rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M8.5 6v12M15.5 6v12M2.5 9h1.5M2.5 15h1.5M20 9h1.5M20 15h1.5"/>',eyedrop:'<path d="M14.5 4.5l5 5M17 2.8a2.3 2.3 0 0 1 3.2 3.2L17.6 8.6l-2.2-2.2z"/><path d="M15.4 6.4 5.6 16.2 5 19l2.8-.6 9.8-9.8"/>',popout:'<rect x="3" y="9" width="12" height="12" rx="2"/><path d="M13 3h8v8M21 3l-9 9"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',import:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',fmovel:'<rect x="11" y="6" width="9" height="12" rx="1.5"/><path d="M8 9l-3 3 3 3M5 12h4"/>',fmover:'<rect x="4" y="6" width="9" height="12" rx="1.5"/><path d="M16 9l3 3-3 3M19 12h-4"/>',copy:'<rect x="8" y="3" width="12" height="15" rx="2"/><path d="M5 7v12a2 2 0 0 0 2 2h9M11.5 8h5M11.5 11.5h5"/>',cut:'<circle cx="6.5" cy="17.5" r="2.8"/><circle cx="17.5" cy="17.5" r="2.8"/><path d="M8.5 15.5 18 4M15.5 15.5 6 4"/>',paste:'<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3.5h6v1M9 11h6M9 15h4"/>',pastemid:'<rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="2.5 2.5"/><rect x="9" y="9" width="6" height="6" rx="1"/>',tween:'<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M9.5 12h1M13.5 12h1"/>',sh_rect:'<rect x="4" y="6" width="16" height="12" rx="1"/>',sh_ellipse:'<ellipse cx="12" cy="12" rx="8.5" ry="6.5"/>',sh_line:'<path d="M5 19 19 5"/>',sh_poly:'<path d="M12 3.5 20 9.3l-3 9.2H7L4 9.3z"/>',sh_star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',sym:'<path d="M12 3v18" stroke-dasharray="2 2.5"/><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/>',star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',closepath:'<path d="M7 19 4.5 9 12 4.5 19.5 9 17 19"/><path d="M7.5 19h9" stroke-dasharray="1.5 2.6"/>',zoomout:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/>',zoomin:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6M10.5 7.5v6"/>',
+const SKIL={moon:'<path d="M19.5 14.2A7.6 7.6 0 0 1 9.8 4.5a7.6 7.6 0 1 0 9.7 9.7z"/>',history:'<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/><path d="M12 8v4.5l3 1.8"/>',bulb:'<path d="M9 17.5h6M9.8 20.5h4.4"/><path d="M12 3.5a5.8 5.8 0 0 0-3.4 10.5c.6.5.9 1.1.9 1.8v.2h5v-.2c0-.7.3-1.3.9-1.8A5.8 5.8 0 0 0 12 3.5z"/>',shuffle:'<path d="M4 7h3.5c2 0 3.2 1 4.3 2.6l1.4 2.2c1 1.6 2.3 2.7 4.3 2.7H20"/><path d="M4 17h3.5c1.4 0 2.4-.5 3.2-1.4M13.3 8.4c.8-.9 1.8-1.4 3.2-1.4H20"/><path d="M17.5 4.5 20 7l-2.5 2.5M17.5 12 20 14.5 17.5 17"/>',shades:'<rect x="8" y="2.5" width="8" height="6" rx="1.5" fill="currentColor" fill-opacity=".15"/><rect x="8" y="9" width="8" height="6" rx="1.5" fill="currentColor" fill-opacity=".5"/><rect x="8" y="15.5" width="8" height="6" rx="1.5" fill="currentColor"/>',pin:'<path d="M9 3.5h6M10 3.5v6L6.5 14h11L14 9.5v-6M12 14v6.5"/>',swatchplus:'<rect x="2.5" y="2.5" width="14" height="14" rx="3" fill="currentColor" fill-opacity=".25"/><circle cx="17" cy="17" r="5.2" fill="var(--sheet,#fff)"/><path d="M17 14.2v5.6M14.2 17h5.6"/>',swatchminus:'<rect x="2.5" y="2.5" width="14" height="14" rx="3" fill="currentColor" fill-opacity=".25"/><circle cx="17" cy="17" r="5.2" fill="var(--sheet,#fff)"/><path d="M14.2 17h5.6"/>',palplus:'<rect x="3" y="4" width="5" height="5" rx="1"/><rect x="10" y="4" width="5" height="5" rx="1"/><rect x="3" y="11" width="5" height="5" rx="1"/><path d="M18.5 12v8M14.5 16h8"/>',reset:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 3.5v4h4"/>',framenew:'<rect x="2.5" y="5" width="12" height="14" rx="1.5"/><path d="M19 9v7M15.5 12.5h7"/>',framecopy:'<rect x="2.5" y="7.5" width="10" height="12" rx="1.5"/><path d="M6 4h7.5A1.5 1.5 0 0 1 15 5.5V8"/><path d="M5.5 15.5c1.3-2.2 2.7-2.2 4 0"/><path d="M19 11.5v7M15.5 15h7"/>',dupnew:'<rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/><path d="M14.5 11.5v6M11.5 14.5h6"/>',layerplus:'<path d="M11 4l8 4-8 4-8-4z"/><path d="M3 12l8 4 2.5-1.25"/><path d="M19 14v7M15.5 17.5h7"/>',pageplus:'<path d="M13 3H6v18h7"/><path d="M13 3l5 5v5"/><path d="M13 3v5h5"/><path d="M18.5 15v7M15 18.5h7"/>',deselect:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/>',unlink:'<rect x="3" y="5" width="11" height="14" rx="1.5"/><path d="M12 12h9M18 9l3 3-3 3"/>',maximize:'<path d="M4 14v6h6M20 10V4h-6M4 20l6.5-6.5M20 4l-6.5 6.5"/>',minimize:'<path d="M10 4v6H4M14 20v-6h6M10 10L3.5 3.5M14 14l6.5 6.5"/>',rename:'<path d="M3 7h10M8 7v11"/><path d="M17 4v16M15 4h4M15 20h4"/>',center:'<circle cx="12" cy="12" r="6"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',infinite:'<path d="M7 9a3 3 0 1 0 0 6c2.5 0 7.5-6 10-6a3 3 0 1 1 0 6c-2.5 0-7.5-6-10-6z"/>',outline:'<rect x="4" y="5" width="16" height="14" rx="1" stroke-dasharray="3 2.6"/>',header:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 8h16M7 5.5h6"/>',speaker:'<path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',speakeroff:'<path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',fnew:'<rect x="3.5" y="6.5" width="11" height="11" rx="1.5"/><path d="M7.5 3.5h11a2 2 0 0 1 2 2v11"/><path d="M9 9.5v5M6.5 12h5"/>',tlrows:'<path d="M10 6h11M10 12h11M10 18h11"/><circle cx="5" cy="6" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="5" cy="18" r="1.8"/>',allframes:'<rect x="3" y="6" width="12" height="12" rx="1.5"/><path d="M18 8v10.5a1.5 1.5 0 0 1-1.5 1.5H8M21 10v9.5a2.5 2.5 0 0 1-2.5 2.5H10"/>',copyf:'<rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>',pastef:'<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3.5h6v1M12 9v7M8.5 12.5h7"/>',onelayer:'<path d="M12 4 3 8.5l9 4.5 9-4.5z"/><path d="M5 13l7 3.5 7-3.5" opacity=".35"/>',fstrip:'<rect x="2.5" y="6" width="19" height="12" rx="1.5"/><path d="M8.5 6v12M15.5 6v12M2.5 9h1.5M2.5 15h1.5M20 9h1.5M20 15h1.5"/>',eyedrop:'<path d="M14.5 4.5l5 5M17 2.8a2.3 2.3 0 0 1 3.2 3.2L17.6 8.6l-2.2-2.2z"/><path d="M15.4 6.4 5.6 16.2 5 19l2.8-.6 9.8-9.8"/>',popout:'<rect x="3" y="9" width="12" height="12" rx="2"/><path d="M13 3h8v8M21 3l-9 9"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',import:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',fmovel:'<rect x="11" y="6" width="9" height="12" rx="1.5"/><path d="M8 9l-3 3 3 3M5 12h4"/>',fmover:'<rect x="4" y="6" width="9" height="12" rx="1.5"/><path d="M16 9l3 3-3 3M19 12h-4"/>',copy:'<rect x="8" y="3" width="12" height="15" rx="2"/><path d="M5 7v12a2 2 0 0 0 2 2h9M11.5 8h5M11.5 11.5h5"/>',cut:'<circle cx="6.5" cy="17.5" r="2.8"/><circle cx="17.5" cy="17.5" r="2.8"/><path d="M8.5 15.5 18 4M15.5 15.5 6 4"/>',paste:'<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3.5h6v1M9 11h6M9 15h4"/>',pastemid:'<rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="2.5 2.5"/><rect x="9" y="9" width="6" height="6" rx="1"/>',tween:'<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M9.5 12h1M13.5 12h1"/>',sh_rect:'<rect x="4" y="6" width="16" height="12" rx="1"/>',sh_ellipse:'<ellipse cx="12" cy="12" rx="8.5" ry="6.5"/>',sh_line:'<path d="M5 19 19 5"/>',sh_poly:'<path d="M12 3.5 20 9.3l-3 9.2H7L4 9.3z"/>',sh_star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',sym:'<path d="M12 3v18" stroke-dasharray="2 2.5"/><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/>',star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',closepath:'<path d="M7 19 4.5 9 12 4.5 19.5 9 17 19"/><path d="M7.5 19h9" stroke-dasharray="1.5 2.6"/>',zoomout:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/>',zoomin:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6M10.5 7.5v6"/>',
   fit:'<circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/><path d="M6.8 11.6c1.1-2.6 2.2-2.6 3.2-.6s2.2 2 3.3-.7" stroke-width="1.7"/>',
   pressure:'<path d="M3 17c3-1 4-5 7-5s3 5 6 5 3-3 5-4" stroke-width="1.4"/><path d="M3 21c3-1.5 4-7 7-7s3 7 6 7 3-4 5-5" stroke-width="3"/><path d="M14.5 3.5l3 3-6 6H8.5v-3z" fill="currentColor" stroke="none"/>',
   undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',redo:'<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
@@ -5530,6 +5570,7 @@ function sketchView(){const head=h('div',{class:'monthhead'},h('div',{class:'big
       ob?null:h('div',{class:'skgh'},'Collections'),ob?null:mi('Storyboard…',()=>{S.skBoardNew=true;S.skBook='__boards';saveUI();}),ob?null:mi('Sketchbook…',()=>{S.skBookNew=true;S.skMoveFor=null;}),
       h('div',{class:'skgh'},'Import'),mi('Drawing or storyboard file…',skImportPick),
       window.VSKBACKUP?[h('div',{class:'skgh'},'Backup'),mi('Save a backup of everything',()=>VSKBACKUP.save()),mi('Restore from a backup file…',()=>VSKBACKUP.open())]:null]}),
+    ob?skIdeaBtn():null,
     S.skNewCustom?h('button',{class:'tlink',onclick:()=>{S.skNewCustom=false;render();}},'Cancel custom size'):null,
     window.AEPCLOUDUI||window.aeRun?h('span',{class:'skcloudg'},window.AEPCLOUDUI?AEPCLOUDUI({kind:'gallery'}):null,skMaxBtn()):null);
   const custom=S.skNewCustom?h('div',{class:'sknewcustom'},skSizeForm((w,hh)=>{S.skNewCustom=false;const o=S.skSBNew;if(o&&o.on){const L=skSBLayout(w,hh,o.n,o.cols);if(L.w>16000||L.h>16000){flash('That storyboard is too big. Use fewer or smaller panels.');S.skNewCustom=true;return;}skNew('custom',L.w,L.h,{pw:w,ph:hh,n:L.n,cols:L.cols,texts:[],dur:2});}else skNew('custom',w,hh);},1920,1080,'Create')):null;
@@ -5544,7 +5585,7 @@ function sketchView(){const head=h('div',{class:'monthhead'},h('div',{class:'big
         h('span',{class:'skd'},list.length+(list.length===1?' drawing':' drawings')),
         ob.def?h('span',{class:'skd skdefb',title:'New drawings, and drawings with no other sketchbook, go here'},'Default sketchbook'):h('button',{class:'tlink',title:'New drawings, and drawings with no other sketchbook, go here',onclick:()=>{S.skBooks=skBookList().map(b=>Object.assign({},b,{def:b.id===ob.id||undefined}));skBooksSave();render();flash('“'+ob.name+'” is the default sketchbook now');}},'Make default'),
         ob.def||ob.auto?null:h('button',{class:'tlink',title:'Its drawings stay in their other sketchbooks, or go to the default one',onclick:()=>{if(S.confirm!=='skbdel')return armConfirm('skbdel');S.confirm=null;S.skBooks=skBookList().filter(b=>b.id!==ob.id);S.skBook=null;skBooksSave();render();flash('Sketchbook deleted. Its drawings are in the default sketchbook (or their other ones).');}},S.confirm==='skbdel'?'Tap again to delete the sketchbook':'Delete sketchbook')),
-      typeof sotdCard==='function'?sotdCard():null,newRow,custom,
+      newRow,custom,
       list.length?h('div',{class:'skgal'},list.map(card)):h('p',{class:'calnote'},'This sketchbook is empty. Start a sketch above, or use Move on a drawing to put it here.')];}
   /* drawings that sit in a storyboard live there, not in Loose drawings (they come back here if taken out of every storyboard) */
   const inBoard=new Set();for(const b of skBoards())for(const p of (b.panels||[]))if(p&&p.sk)inBoard.add(p.sk);
@@ -5614,6 +5655,68 @@ function skMoveTo(id,book){skSetBooks(id,book?[book]:[]);const b=skBookList().fi
 /* a drawing's sketchbooks, written to it (books: every sketchbook it's in; book: the first, for older copies) */
 function skSetBooks(id,arr){const d=S.sketches&&S.sketches.get(id);if(!d)return;const at=Date.now(),books=[...new Set(arr)],book=books[0]||null;d.books=books;d.book=book;d.bookAt=at;S.skMoveFor=null;S.skDelFor=null;S.skBookNew=false;
   const m=S.skMain&&S.skMain.get(id);if(m){const nm=Object.assign({},m,{books,book,bookAt:at});S.skMain.set(id,nm);write(()=>col('sketches').doc(id).set(nm));}render();}
+/* ---------- Idea Generator: a lightbulb inside each sketchbook. One drawing prompt a day (Claude writes it when the planner runs in claude.ai; otherwise the built-in list) ---------- */
+const skIdeaDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const skIdeaBack=k=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+/* the panel and the browser app load it on first use; the planner keeps it live itself */
+function sotdEnsure(){if(S.sotdLoaded||S.sotdLoading)return;S.sotdLoading=true;try{col('settings').doc('sotd').get().then(sn=>{S.sotdLoaded=true;if(sn&&sn.exists&&S.sotd==null)S.sotd=sn.data();render();},()=>{S.sotdLoaded=true;render();});}catch(e){S.sotdLoaded=true;}}
+const SOTD_KINDS=[['word','Word'],['word2','Two words'],['mash','Mash-up'],['rule','Constraint'],['motion','Motion']];
+const SOTD_LIST={
+  word:['fog','umbrella','heron','teapot','kite','cactus','lantern','bicycle','owl','mailbox','guitar','snail','typewriter','turntable','whale','bonsai','moth','fox','tugboat','sneakers','harmonica','jellyfish','ladder','crow','tent','mushroom','camera','anchor','skateboard','bee','headphones','toaster','windmill','octopus','pretzel','scarecrow','volcano','submarine','walrus','castle','trombone','pinecone','raccoon','tractor','hammock','iguana','rainbow','bagel','flamingo','pizza','robot','backpack','dinosaur','lamp','sandwich','rocket','teddy','sock','balloon'],
+  word2:['rusty bicycle','sleepy dog','broken umbrella','old radio','fire escape','pocket watch','water tower','paper boat','window seat','record store','rocking chair','subway car','rain boots','fountain pen','swing set','bodega cat','tired giant','lost mitten','haunted toaster','tiny castle','melting snowman','grumpy cloud','ferris wheel','night bus','empty pool','wobbly table','brave mouse','dusty piano'],
+  mash:['octopus + subway','robot + garden','cat + rocket','lighthouse + teacup','whale + city skyline','turntable + tree','snail + race car','owl + library','fox + umbrella','cactus + disco ball','piano + waterfall','dragon + bodega','bicycle + clouds','jellyfish + lamp','crow + crown','moon + vinyl record','elephant + balloon','toaster + sunrise','bee + skyscraper','frog + tuxedo'],
+  rule:['only straight lines','one continuous line, no lifting the pen','draw it in 3 minutes','only three shapes','use your other hand','silhouette only, no detail','draw it from directly above','only 20 strokes','draw it tiny, then huge','no outlines, only fills','from memory, no references','draw it as if it were melting'],
+  motion:['a 6-frame loop of something breathing','a bounce with personality','a 4-frame blink','a flag in the wind, 8 frames','a ball that changes its mind mid-air','a walk cycle in 8 frames','something growing in 6 frames','a squash and stretch in 5 frames','a flickering candle loop','a door slam with anticipation','a tail wag, ping-pong','smoke rising in a loop']};
+/* which kind the next prompt is: one kind, or 'any' (a random kind each time) */
+function sotdMode(){const m=S.sotd&&S.sotd.mode;return m&&(m==='any'||SOTD_LIST[m])?m:'any';}
+function sotdKinds(){const m=sotdMode();return m==='any'?SOTD_KINDS.map(k=>k[0]):[m];}
+function sotdToday(){return S.sotd&&S.sotd.days&&S.sotd.days[skIdeaDay()];}
+function sotdSave(patch){const cur=Object.assign({mode:sotdMode(),days:{},seen:[]},S.sotd||{});const days=Object.assign({},cur.days,patch.days||{});
+  /* keep the last 90 days */
+  const keys=Object.keys(days).sort();while(keys.length>90)delete days[keys.shift()];
+  S.sotd=Object.assign({},cur,patch,{days});render();write(()=>col('settings').doc('sotd').set(S.sotd));}
+function sotdPick(kind,avoid){const L=SOTD_LIST[kind].filter(x=>!avoid.has(x));const pool=L.length?L:SOTD_LIST[kind];return pool[Math.floor(Math.random()*pool.length)];}
+/* a random nudge so Claude doesn't keep landing on the same few ideas */
+const SOTD_THEMES=['the kitchen','the weather','the ocean floor','a city at night','the 1970s','insects','the post office','a construction site','a garden shed','the subway','a diner','music gear','winter','a laundromat','the desert','a toy box','a museum','the circus','birds','a bakery','outer space','a hardware store','tools','a forest at dawn','a train station','sports','a toolbox','a farm','a rainy street','the moon','a library','folk tales','robots','a pet shop','sea creatures','old technology','a playground','a market stall','mountains','a bathroom shelf','a camping trip','a swimming pool','the dentist','an airport','a junk drawer','a thrift store','a rooftop','a parade'];
+const SOTD_OVERUSED=['lighthouse','paper crane','teacup','origami','hot air balloon'];
+function sotdOk(kind,t){const x=t.toLowerCase().trim();if(SOTD_OVERUSED.some(w=>x.includes(w)))return false;if(kind==='mash')return x.includes('+');if(kind==='motion')return /frame|loop|cycle|bounce|blink|walk|squash|anticipation/.test(x);
+  const plain=/^[a-z][a-z'-]*$/;const ws=x.split(/\s+/);if(kind==='word')return ws.length===1&&plain.test(ws[0])&&ws[0].length<=11;if(kind==='word2')return ws.length===2&&ws.every(w=>plain.test(w)&&w.length<=11);return true;}
+let SOTDBUSY=false;
+async function sotdNew(force){if(SOTDBUSY)return;const cur=sotdToday();if(cur&&!force)return;SOTDBUSY=true;render();
+  const kinds=sotdKinds(),kind=kinds[Math.floor(Math.random()*kinds.length)];
+  const seen=((S.sotd&&S.sotd.seen)||[]).concat(Object.values((S.sotd&&S.sotd.days)||{}).map(x=>x.text)),avoid=new Set(seen.map(x=>String(x).toLowerCase()));
+  let text=null;
+  if(S.sample){try{const desc={word:'exactly ONE word: a single concrete noun to draw (e.g. "walrus", "umbrella", "volcano"). One word only, no adjectives, no commas, no phrases',word2:'exactly TWO words: a describing word plus a noun, or a two-word thing (e.g. "rusty bicycle", "fire escape", "grumpy cloud"). Two words only, no commas',mash:'two unrelated things joined with " + " to draw together in one picture (e.g. "octopus + subway")',rule:'a drawing constraint or challenge that can apply to any subject (e.g. "only straight lines", "draw it in 3 minutes")',motion:'a short animation exercise for an animator, with a frame count (e.g. "a 6-frame loop of something breathing")'}[kind];
+    const theme=SOTD_THEMES[Math.floor(Math.random()*SOTD_THEMES.length)];
+    const r=await S.sample.json(`Daily sketch prompts for an illustrator and motion designer. Kind: ${desc}. For variety, take loose inspiration from ${theme} (as a source of subjects only). Use common, everyday words anyone would know — the kind a ten-year-old would recognise and could picture straight away. No rare, technical, fancy or old-fashioned words. Fresh combinations are good; obscure vocabulary is not. Never use: ${SOTD_OVERUSED.join(', ')}. Don't repeat or closely echo any of these: ${seen.slice(-40).join('; ')||'none'}. Reply as JSON: {"options":["...", "...", "...", "...", "..."]} — five different prompts of that kind, each under 70 characters, lowercase unless a proper noun.`,{modelTier:'quick',cache:false});
+    const opts=(r&&Array.isArray(r.options)?r.options:r&&r.text?[r.text]:[]).map(x=>String(x||'').trim().slice(0,90)).filter(x=>x&&!avoid.has(x.toLowerCase())&&sotdOk(kind,x));
+    if(opts.length)text=opts[Math.floor(Math.random()*opts.length)];}catch(e){}}
+  if(!text)text=sotdPick(kind,avoid);
+  const seen2=((S.sotd&&S.sotd.seen)||[]).concat([text]).slice(-80);
+  SOTDBUSY=false;const prev=(cur&&cur.prev||[]).concat(cur&&cur.sk?[{text:cur.text,kind:cur.kind,sk:cur.sk}]:[]);sotdSave({seen:seen2,days:{[skIdeaDay()]:{text,kind,sk:null,prev}}});}
+function sotdStart(){const t=sotdToday();if(!t)return;if(t.sk&&S.sketches&&S.sketches.has(t.sk)){skOpen(t.sk);return;}
+  const id=skNew('land');const nm=t.text.charAt(0).toUpperCase()+t.text.slice(1)+' · '+shortDate(skIdeaDay()).slice(4);S.skPop=null;
+  try{const d=S.sketches.get(id);if(d){d.name=nm;d.sotd=skIdeaDay();}if(SKW&&SKW.id===id){SKW.doc.name=nm;SKW.doc.sotd=skIdeaDay();skSave();}}catch(e){}
+  sotdSave({days:{[skIdeaDay()]:Object.assign({},t,{sk:id})}});}
+function sotdStreak(){const days=(S.sotd&&S.sotd.days)||{};let n=0,k=skIdeaDay();if(!(days[k]&&days[k].sk))k=skIdeaBack(k);while(days[k]&&days[k].sk&&S.sketches&&S.sketches.has(days[k].sk)){n++;k=skIdeaBack(k);}return n;}
+function skIdeaBtn(){sotdEnsure();if(!S.sotdLoaded&&!S.sotd)return null;
+  const t=sotdToday(),kindLab=k=>(SOTD_KINDS.find(x=>x[0]===k)||[,''])[1],open=S.skPop==='skidea';
+  if(open)skPopPlace();
+  if(open&&!t&&!SOTDBUSY)setTimeout(()=>sotdNew(false),0);
+  const past=[];for(const [k,v] of Object.entries((S.sotd&&S.sotd.days)||{})){for(const x of (v.prev||[]))past.push([k,x]);if(k<skIdeaDay()&&v.sk)past.push([k,v]);}
+  const pastL=past.filter(([,v])=>v.sk&&S.sketches&&S.sketches.has(v.sk)).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,6);
+  const started=t&&t.sk&&S.sketches&&S.sketches.has(t.sk),streak=sotdStreak();
+  return h('div',{class:'skpk skideak'},
+    h('button',{class:'sktool skpb skideab'+(open?' open':''),title:'Idea Generator: a drawing prompt','aria-label':'Idea Generator','aria-expanded':String(open),onclick:()=>{S.skPop=open?null:'skidea';render();}},skIcoL('bulb')),
+    open?h('div',{class:'skpop skideapop',role:'dialog','aria-label':'Idea Generator'},
+      h('div',{class:'skideahd'},h('span',null,t?kindLab(t.kind):'Idea'),streak>1?h('span',{title:'Days in a row you drew the idea'},streak+' days in a row'):null),
+      h('div',{class:'skideatx'},SOTDBUSY&&!t?'Thinking of one…':t?t.text:''),
+      h('div',{class:'skideaacts'},
+        t?h('button',{class:'skideago',onclick:sotdStart},started?'Open the drawing':'Draw it'):null,
+        h('button',{class:'skmtb',disabled:SOTDBUSY,title:'Another idea (a drawing you started stays saved)','aria-label':'Another idea',onclick:()=>sotdNew(true)},skIcoL('shuffle')),
+        h('button',{class:'skmtb'+(S.skIdeaKinds?' on':''),title:'Kind of idea','aria-label':'Kind of idea','aria-pressed':String(!!S.skIdeaKinds),onclick:()=>{S.skIdeaKinds=!S.skIdeaKinds;render();}},skIcoL('more'))),
+      S.skIdeaKinds?h('div',{class:'chips skideakinds',role:'radiogroup','aria-label':'Kind of idea'},[['any','Any']].concat(SOTD_KINDS).map(([k,l])=>{const on=sotdMode()===k;return h('button',{class:'chip',role:'radio','aria-checked':String(on),'aria-pressed':String(on),onclick:()=>{if(on)return;S.sotd=Object.assign({},S.sotd||{},{mode:k});sotdNew(true);}},l);})):null,
+      pastL.length?h('div',{class:'skideapast'},pastL.map(([k,v])=>h('button',{class:'skideap',title:v.text+' · '+shortDate(k),onclick:()=>{S.skPop=null;skOpen(v.sk);}},skThumbEl(v.sk,S.sketches.get(v.sk))))):null):null);}
 /* ---------- sketchbooks: every drawing is in at least one ----------
    One sketchbook is the default (yours: Scott's Drawings; anyone new: "Sketchbook"). A drawing with no sketchbook of its own shows in the default,
    unless it's in a storyboard (then it lives there, until you put it in a sketchbook yourself). The Idea Generator lives inside each sketchbook (not on the main page);
