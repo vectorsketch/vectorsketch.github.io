@@ -1217,6 +1217,12 @@ html:not(.bright):not(.warm) .sklabel,html:not(.bright):not(.warm) .sklabsw{filt
 .sknamecv .skname:hover{opacity:1}
 .sknamecv input.skname{opacity:1;min-width:160px;padding:2px 6px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet,#fff)}
 html.skdark .sknamecv .skname{color:#e8ecef}
+/* gallery: one type voice — the heavy capitals of the page title — and no doubled labels */
+#app .sksech .sksec{font-size:1.15rem!important;font-weight:900!important;font-stretch:100%!important;letter-spacing:.04em!important;text-transform:uppercase!important;color:var(--ink);opacity:.85}
+#app .sksech{margin:var(--s5,2rem) 0 var(--s2)}
+#app .skbkn{text-transform:uppercase!important;font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--graphite,#888);margin-top:.5rem}
+#app .skbdrow{margin-top:var(--s3)}
+#app .skbdfold .skbkbox{margin:-30% 0 -26%}
 
 /* Vector Sketch (beta) extras */
 .vskbadge{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sheet,#fff);color:var(--ink,#23374A);box-shadow:0 2px 10px rgba(0,0,0,.12);font:600 12px/1 'Red Hat Display',system-ui,sans-serif}
@@ -1239,7 +1245,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.148";
+window.VSKVER="0.9.149";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1309,7 +1315,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261204231516',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261205093456',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -5607,7 +5613,8 @@ function sketchView(){const head=h('div',{class:'monthhead'},h('div',{class:'big
   const boardFold=()=>h('div',{class:'skcard skbook skbdfold'},h('button',{class:'skbk','aria-label':'Open the Storyboards folder',onclick:()=>{S.skBook='__boards';S.skMoveFor=null;saveUI();render();window.scrollTo(0,0);}},skBoardFolderArt()),
       h('div',{class:'skd skbkn'},boards.length+(boards.length===1?' storyboard':' storyboards')));
   return [head,newRow,custom,boardSec,
-    boards.length?[h('div',{class:'sksech'},h('h2',{class:'sksec'},'Storyboards')),h('div',{class:'skgal skbooks'},[boardFold()])]:null,
+    /* the folder art already says STORYBOARDS, so no heading above it */
+    boards.length?h('div',{class:'skgal skbooks skbdrow'},[boardFold()]):null,
     [h('div',{class:'sksech'},h('h2',{class:'sksec'},'Sketchbooks'),addBook()),books.length?h('div',{class:'skgal skbooks'},books.map(bookCard)):null],
     all.length?null:h('p',{class:'calnote'},'No sketches yet. Pick a page shape above to start drawing with a pen, your finger or the mouse.')];}
 function skBook3D(front,W,H,T,view){W=W||200;H=H||244;T=T||12;const k=W/200,rc=5*k,b=2.5*k,o=3*k,x0=-W/2,f=[];
