@@ -1250,7 +1250,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.152";
+window.VSKVER="0.9.153";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1320,7 +1320,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261205095651',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261205100336',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -5615,8 +5615,7 @@ function sketchView(){const head=h('div',{class:'monthhead'},h('div',{class:'big
   const addBook=()=>S.skBookNew&&!S.skMoveFor?skBookNameInput(null):null;
   const boards=skBoards(),boardSec=S.skBoardNew?skBoardNewForm():null;
   /* every storyboard lives in one Storyboards folder, shown like a sketchbook with the newest board's first panel in the window */
-  const boardFold=()=>h('div',{class:'skcard skbook skbdfold'},h('button',{class:'skbk','aria-label':'Open the Storyboards folder',onclick:()=>{S.skBook='__boards';S.skMoveFor=null;saveUI();render();window.scrollTo(0,0);}},skBoardFolderArt()),
-      h('div',{class:'skd skbkn'},boards.length+(boards.length===1?' storyboard':' storyboards')));
+  const boardFold=()=>h('div',{class:'skcard skbook skbdfold'},h('button',{class:'skbk','aria-label':'Open the Storyboards folder',onclick:()=>{S.skBook='__boards';S.skMoveFor=null;saveUI();render();window.scrollTo(0,0);}},skBoardFolderArt()));
   return [head,newRow,custom,boardSec,
     /* the folder art already says STORYBOARDS, so no heading above it */
     boards.length?h('div',{class:'skgal skbooks skbdrow'},[boardFold()]):null,
