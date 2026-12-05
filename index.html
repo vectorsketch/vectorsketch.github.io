@@ -1210,11 +1210,10 @@ html:not(.bright):not(.warm) .sklabel,html:not(.bright):not(.warm) .sklabsw{filt
 .skideap{flex:none;width:52px;height:38px;padding:0;border:1px solid color-mix(in srgb,currentColor 15%,transparent);border-radius:6px;overflow:hidden;background:#fff;cursor:pointer}
 .skideap img{width:100%;height:100%;object-fit:contain;display:block}
 .skmorepop .skrow{width:100%;box-sizing:border-box}
-/* the drawing's name above the page, type only */
-.sknamecv{position:absolute;left:0;top:0;transform-origin:0 0;z-index:3;pointer-events:none;white-space:nowrap}
-.sknamecv>*{pointer-events:auto}
-.sknamecv.inf{left:16px;top:12px;transform:none!important}
-.sknamecv .skname{font:600 13px/1.2 inherit;font-family:inherit;color:var(--ink);opacity:.7;padding:2px 0;cursor:text;background:none;border:0}
+/* the drawing's name: type only, just under the top bar's left end; stays put while you zoom and move */
+.sknav,.skcorner{position:relative}
+.sknamecv{position:absolute;left:8px;top:calc(100% + 8px);z-index:3;white-space:nowrap}
+.sknamecv .skname{font:600 13px/1.2 inherit;font-family:inherit;color:var(--ink);opacity:.7;padding:2px 0;cursor:text;background:none;border:0;max-width:60vw;overflow:hidden;text-overflow:ellipsis;display:block}
 .sknamecv .skname:hover{opacity:1}
 .sknamecv input.skname{opacity:1;min-width:160px;padding:2px 6px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet,#fff)}
 html.skdark .sknamecv .skname{color:#e8ecef}
@@ -1240,7 +1239,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.147";
+window.VSKVER="0.9.148";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1310,7 +1309,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261204230834',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261204231516',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -2317,8 +2316,6 @@ function skEditor(){const doc=SKW.doc,inf=!!doc.inf,W=doc.w,H=doc.h,bgc=doc.bg==
   /* a fixed page is a sheet on the desk you can zoom and move around, like the infinite canvas */
   const paper=inf?null:h('div',{class:'skpaper'+bgc+(doc.bgt?' sktrans':''),style:doc.bgc?`background-color:${doc.bgc}`:null});if(doc.bgt)stage.classList.add('sktransst');/* a background color fills the whole canvas area, not just the page; the page's border still shows */if(doc.bgc&&!S.skDark)stage.style.setProperty('background',doc.bgc,'important');
   const base=h('canvas',{class:'skcv'}),live=h('canvas',{class:'skcv sklive','aria-label':'Drawing area'});if(paper)stage.append(paper);if(bgd)stage.append(bgd);stage.append(base,live);
-  /* the drawing's name sits just above the top-left corner of the page (type only; double-click to rename), and moves, zooms and turns with it */
-  const nmEl=h('div',{class:'sknamecv'+(inf?' inf':'')},skNameView(doc));stage.append(nmEl);
   if(!SKW.view)SKW.view=Object.assign({x:0,y:0,z:1},inf&&doc.view||{});
   const V=SKW.view,clip=ctx=>{const c=SKW.playing&&skPlayRect(doc);if(c){ctx.beginPath();ctx.rect(c.x,c.y,c.w,c.h);ctx.clip();}};/* a sized canvas is an artboard: you can draw past its edges */
   /* the view can be turned (two-finger twist, R tool, compass). Screen = the unturned view rotated about the screen center */
@@ -2330,7 +2327,6 @@ function skEditor(){const doc=SKW.doc,inf=!!doc.inf,W=doc.w,H=doc.h,bgc=doc.bg==
     ctx.setTransform(dpr,0,0,dpr,0,0);if(rot()){const [cx,cy]=cxy();ctx.translate(cx,cy);ctx.rotate(rot());ctx.translate(-cx,-cy);}ctx.transform(V.z,0,0,V.z,-V.x*V.z,-V.y*V.z);clip(ctx);if(list===doc.strokes){skGuidePaint(ctx);skOnionPaint(ctx);SKISOPAINT=true;try{skPaintDoc(ctx,doc,1);}finally{SKISOPAINT=false;}skSBPaint(ctx,doc);skBoardCropPaint(ctx,doc);}else for(const st of skOrder(list))skPaint(ctx,st,1);ctx.restore();if(list===doc.strokes&&SKW.playing){const c=skPlayRect(doc);if(c){ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);if(rot()){const [cx,cy]=cxy();ctx.translate(cx,cy);ctx.rotate(rot());ctx.translate(-cx,-cy);}ctx.transform(V.z,0,0,V.z,-V.x*V.z,-V.y*V.z);ctx.fillStyle='#ebebed';ctx.beginPath();ctx.rect(c.x-1e5,c.y-1e5,c.w+2e5,c.h+2e5);ctx.rect(c.x,c.y,c.w,c.h);ctx.fill('evenodd');ctx.restore();}}};
   const bgSync=()=>{const [cx,cy]=cxy(),deg=rot()*180/Math.PI;
     if(paper){const st=paper.style;st.width=W*V.z+'px';st.height=H*V.z+'px';st.transform=`translate(${cx}px,${cy}px) rotate(${deg}deg) translate(${-cx+((doc.ox||0)-V.x)*V.z}px,${-cy+((doc.oy||0)-V.y)*V.z}px)`;st.setProperty('--sk',V.z);}
-    if(paper&&nmEl)nmEl.style.transform=`translate(${cx}px,${cy}px) rotate(${deg}deg) translate(${-cx+((doc.ox||0)-V.x)*V.z}px,${-cy+((doc.oy||0)-V.y)*V.z}px) translateY(calc(-100% - 6px))`;
     if(bgd){const D=Math.ceil(Math.hypot(cx*2,cy*2))+4,ox=cx-D/2,oy=cy-D/2,st=bgd.style;st.left=ox+'px';st.top=oy+'px';st.width=st.height=D+'px';st.transform=`rotate(${deg}deg)`;
       st.backgroundSize=`${40*V.z}px ${40*V.z}px`;st.backgroundPosition=`${-V.x*V.z-ox}px ${-V.y*V.z-oy}px`;}
     const nd=document.querySelector('#app .skcomp .needle');if(nd)nd.setAttribute('transform',`rotate(${deg} 20 20)`);const cb=document.querySelector('#app .skcomp');if(cb)cb.title='View turned '+Math.round(((deg%360)+360)%360)+'°. Tap to straighten to the nearest quarter turn, double-tap for 0°';stage.style.setProperty('--sk',V.z);stage.style.setProperty('--bx',(-V.x*V.z)+'px');stage.style.setProperty('--by',(-V.y*V.z)+'px');const zl=document.querySelector('#app .skzl');if(zl)zl.textContent=Math.round(V.z*100)+'%';};
@@ -5355,7 +5351,7 @@ function skToolbar(){try{skSelColorSync();}catch(e){}const fl=!!S.skFloat,t=skTo
     return h('button',{class:'skmini',style:`left:${pos.x}px;top:${pos.y}px;--c:${c}`,title:'Show the toolbar (drag to move)','aria-label':'Show the toolbar',onpointerdown:skMiniDown},ico);}
   return skBarRow(h('div',{class:'skbar'+(fl?' float':' dock')+(vert?' vert':''),style:fl?`left:${pos.x}px;top:${pos.y}px`:null},
     fl?h('div',{class:'skgrip',title:'Drag to move the toolbar','aria-label':'Move toolbar',onpointerdown:skBarDrag},vert?'⠒':'⠿'):null,
-    fl?null:h('div',{class:'skgrp sknav'},skBackBtn()),
+    fl?null:h('div',{class:'skgrp sknav'},skBackBtn(),h('div',{class:'sknamecv'},skNameView(doc))),
     h('div',{class:'skgrp'},
       skToolGroups(),
       t==='shape'&&['poly','star'].includes(S.skShape)?skPopBtn('shapes',(S.skShape==='star'?'Star points: ':'Polygon sides: ')+(S.skPolyN||5),h('span',{class:'skzl'},String(S.skPolyN||5)),{popCls:'list',items:()=>[].concat([
@@ -5486,7 +5482,7 @@ function skBgColorRow(doc,noHead){const cur=doc.bgt?'T':(doc.bgc||'#FFFFFF').toU
     h('button',{class:'skcol skcustom','aria-pressed':String(!!S.skBgWheel),title:'Any color (color wheel)','aria-label':'Pick any background color',onclick:()=>{S.skBgWheel=!S.skBgWheel;render();}}),
     h('button',{class:'skbgpick',title:window.EyeDropper&&!window.AEP?'Pick the background color from anywhere on screen':'Pick the background color: tap any swatch or a spot in the drawing','aria-label':'Eyedropper for the background color',onclick:e=>{e.stopPropagation();skBgPick();}},skIcoL('eyedrop'))),
     S.skBgWheel&&!noHead?skWheelPanel({get:()=>(doc.bgc||'#FFFFFF'),live:c=>{const st=document.querySelector('#app .skstage');if(st)st.style.background=c;},commit:c=>set(c)}):null);}
-function skCorner(){return h('div',{class:'skcorner'},skBackBtn());}
+function skCorner(){return h('div',{class:'skcorner'},skBackBtn(),h('div',{class:'sknamecv'},skNameView(SKW.doc)));}
 function skCornerOld(){const doc=SKW.doc;return h('div',{class:'skcorner'},h('button',{class:'tlink skback',title:'Back to all sketches','aria-label':'Back to all sketches',onclick:skClose},tri('l')),
   h('input',{id:'skname',class:'skname','data-keep':'1',value:doc.name||'',size:String(Math.max(3,(doc.name||'').length+1)),'aria-label':'Sketch name (tap to rename)',title:'Tap to rename',maxlength:'80',oninput:e=>{e.target.size=Math.max(3,e.target.value.length+1);},onchange:e=>{doc.name=e.target.value.trim()||'Untitled';skSave();}}));}
 function skMiniDown(e){if(e.button>0)return;e.preventDefault();const el=e.currentTarget,r=el.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top,sx=e.clientX,sy=e.clientY;let moved=false;el.setPointerCapture(e.pointerId);
