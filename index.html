@@ -798,7 +798,7 @@ body:has(.sbplayer) .toast{z-index:10060;bottom:110px}
 .sksecb[hidden]{display:none!important}.sksecb{display:flex;flex-direction:column}
 
 /* storyboard cards are 16:9 pages: top and side margins match; the spare height is split evenly between the gap between the rows and the bottom margin */
-.skbd6.notitle{aspect-ratio:11/8.5;container-type:size}
+.skbd6.notitle{aspect-ratio:16/9;container-type:size}
 .skbd6.notitle .skbd6in{height:100%;box-sizing:border-box;padding:5cqw 5cqw 0}
 .skbd6.notitle .skbd6g{height:100%;grid-template-rows:auto 1fr auto 1fr;justify-items:center;row-gap:0}.skbd6.notitle .skbdcell:nth-child(n+4){grid-row:3}
 .skbd6.notitle .skbdcell{width:min(100%,calc((100cqh - 5cqw - 8cqw) / 2 * var(--arn,1.78)));box-sizing:border-box}
@@ -1239,12 +1239,6 @@ html.skdark .sknamecv .skname{color:#e8ecef}
 #app .sknewrow{position:relative;z-index:6}
 
 
-/* the pile's top sheet is 16:9 with the same cell spacing as the storyboard cards inside the folder; only the thicker cell outline stays */
-.skbdpile .skbd6.notitle{border-radius:6px}
-/* letter sheets: the same space above the top row, between the rows and below the bottom row */
-.skbd6.notitle .skbd6in{padding:0 5cqw}
-.skbd6.notitle .skbd6g{grid-template-rows:1fr auto 1fr auto 1fr}
-.skbd6.notitle .skbdcell{grid-row:2}.skbd6.notitle .skbdcell:nth-child(n+4){grid-row:4}
 
 /* Vector Sketch (beta) extras */
 .vskbadge{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sheet,#fff);color:var(--ink,#23374A);box-shadow:0 2px 10px rgba(0,0,0,.12);font:600 12px/1 'Red Hat Display',system-ui,sans-serif}
@@ -1267,7 +1261,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.167";
+window.VSKVER="0.9.168";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1337,7 +1331,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261206135027',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261206185754',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -3753,7 +3747,7 @@ function skBoardFolderArt(){const L=skBoards(),cid=skBoardCoverId(),B=L.find(b=>
   const pile=h('span',{class:'skbdpile'},h('span',{class:'skbdtsh'}),L.length>2?h('span',{class:'skbdunder u2'}):null,L.length>1?h('span',{class:'skbdunder u1'}):null,
     /* STORYBOARDS lies on the table just above the pile, like SKETCHBOOKS above the books; the sheet itself has no text, so the cells sit up top like a real page */
     h('span',{class:'b3wall skbdwall','aria-hidden':'true'},'Storyboards'),
-    B?skBoardSheet6(B,140):h('span',{class:'skbd6'},h('span',{class:'skbookempty'},'Empty')));
+    B?skBoardSheet6(B,140,null,true):h('span',{class:'skbd6'},h('span',{class:'skbookempty'},'Empty')));
   return skBookFit(h('span',{class:'b3stage b3turn skbdstage',style:'width:440px;height:440px;perspective:960px;perspective-origin:50% 85%'},
     h('span',{class:'b3book skbdcam',style:'width:440px;height:440px;left:0;top:0;transform:rotateX(38deg) rotateZ(var(--skz,-10deg))'},pile)));}
 /* duplicate a storyboard: new copies of every panel drawing (and their guide images), so the copy can change without touching the original */
