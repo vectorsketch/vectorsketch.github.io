@@ -1086,7 +1086,7 @@ body:has(.sbplayer) .toast{z-index:10060;bottom:110px}
 .skwtab.on{background:var(--ink);color:var(--paper,#fff);opacity:1}
 .skfam{width:330px;max-width:100%;height:auto;aspect-ratio:1;align-self:center;cursor:pointer;touch-action:none}
 .skguse{border:0;border-radius:10px;background:var(--ink);color:var(--paper,#fff);font:800 .85rem/1 system-ui,sans-serif;padding:0 14px;height:34px;cursor:pointer;white-space:nowrap}
-html.skpicking #app .skstage,html.skpicking #app .skstage *,html.skpicking #app .skcol,html.skpicking #app .skgsw{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M19.5%203.5a2.1%202.1%200%200%200-3%200l-2.6%202.6-1.2-1.2-1.4%201.4%201.2%201.2-7.3%207.3-.7%203.6-1%201%201.4%201.4%201-1%203.6-.7%207.3-7.3%201.2%201.2%201.4-1.4-1.2-1.2%202.6-2.6a2.1%202.1%200%200%200%200-3z%27%20fill%3D%27white%27%20stroke%3D%27black%27%20stroke-width%3D%271.3%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 3 21,crosshair!important}
+html.skpicking #app .skstage,html.skpicking #app .skstage *,html.skpicking #app .skcol,html.skpicking #app .skgsw,html.skpicking #app .skgbar,html.skpicking #app .skgbar *,html.skpicking .skgpop *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2724%27%20height%3D%2724%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M19.5%203.5a2.1%202.1%200%200%200-3%200l-2.6%202.6-1.2-1.2-1.4%201.4%201.2%201.2-7.3%207.3-.7%203.6-1%201%201.4%201.4%201-1%203.6-.7%207.3-7.3%201.2%201.2%201.4-1.4-1.2-1.2%202.6-2.6a2.1%202.1%200%200%200%200-3z%27%20fill%3D%27white%27%20stroke%3D%27black%27%20stroke-width%3D%271.3%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") 3 21,crosshair!important}
 
 /* ---------- dark mode for the drawing and storyboard screens (each look keeps its own colors; black-and-white stays black-and-white) ---------- */
 html.skdark:not(#skx){--paper:#17181A;--sheet:#222326;--ink:#ECECEC;--graphite:#9C9C9C;--rule:#38393D;--nonphoto:#2B2C30;--accent:#ECECEC;--grid:#2A2B2E;--line:#333438;--dot:#45464A;--shadow:rgba(0,0,0,.4);color-scheme:dark}
@@ -1240,6 +1240,14 @@ html.skdark .sknamecv .skname{color:#e8ecef}
 
 
 
+/* a gradient stop's color popover */
+.skgpop{position:fixed;z-index:140;background:var(--sheet,#fff);color:var(--ink,#222);border:1px solid var(--rule,#ddd);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,.22);padding:10px 10px 12px;display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 16px);overflow:auto}
+.skgph{display:flex;align-items:center;gap:8px}.skgph b{flex:1;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.skgph .sklb{width:28px;height:28px;font-size:18px;line-height:1}
+.skgpdot{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #1E88E5}
+.skgpop .skwheel{margin:0 auto}
+.skgpsw{display:flex;flex-wrap:wrap;gap:6px;padding-top:6px;border-top:1px solid var(--rule,#ddd)}.skgpsw .skcol{width:24px;height:24px}
+
 /* Vector Sketch (beta) extras */
 .vskbadge{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sheet,#fff);color:var(--ink,#23374A);box-shadow:0 2px 10px rgba(0,0,0,.12);font:600 12px/1 'Red Hat Display',system-ui,sans-serif}
 .vskbadge .vskb{padding:0 8px;opacity:.6;font-weight:800;letter-spacing:.02em}
@@ -1261,7 +1269,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.170";
+window.VSKVER="0.9.171";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1331,7 +1339,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261207131544',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261207142623',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -2675,6 +2683,7 @@ function skEditor(){const doc=SKW.doc,inf=!!doc.inf,W=doc.w,H=doc.h,bgc=doc.bg==
       if(!fc){try{const cv=document.querySelector('#app .skstage canvas.skcv'),r=cv.getBoundingClientRect(),k=cv.width/r.width,d=cv.getContext('2d').getImageData(Math.floor((e.clientX-r.left)*k),Math.floor((e.clientY-r.top)*k),1,1).data;if(d[3]>8)fc=('#'+skHex2(d[0])+skHex2(d[1])+skHex2(d[2])).toUpperCase();}catch(_){}}
       if(!fc){flash('No color there. Tap on a line, a fill or a picture.');return;}
       if(S.skPickBg){skBgApply(doc,fc);flash('Background: '+fc);return;}
+      if(S.skPickStop!=null){const si=S.skPickStop;S.skPickStop=null;S.skPickBrush=false;S.skTool=S.skPrevTool&&S.skPrevTool!=='pick'?S.skPrevTool:'grad';skGStopSet(si,fc.toUpperCase());flash('Stop '+(si+1)+': '+fc.toUpperCase());render();setTimeout(()=>{SKW&&SKW.repaint&&SKW.repaint();},0);return;}
       /* something selected: copy the color onto it (lines take it as their line color, fills as their fill; with Fill active it always sets the fill) and stay on the eyedropper */
       const hasSel=skSel().length||(S.skColTarget==='fill'&&skPenSel().length);
       if(hasSel){S.skColor=fc;S.skGStop=null;skRecolor(fc);saveUI();flash('Color applied to the selection');render();return;}
@@ -2764,7 +2773,7 @@ function skEditor(){const doc=SKW.doc,inf=!!doc.inf,W=doc.w,H=doc.h,bgc=doc.bg==
   const end=e=>{if(e&&e.pointerType==='pen'){SKPENDN=false;SKPENT=Date.now();}if(e&&e.pointerType==='touch')touches.delete(e.pointerId);
     if(e&&e.pointerType==='touch'&&tap&&touches.size===0){const t=tap;tap=null;
       if(t.max>=2&&!t.moved&&!t.bad&&Date.now()-t.t<350&&e.type==='pointerup'&&Date.now()-SKPENT>900){gest=null;pan=null;cur=null;S.inking=false;Object.assign(V,t.v);if(t.max>=3)skRedo();else skUndo();flash(t.max>=3?'Redo':'Undo');return;}}
-    if(gdrag){if(!e||e.pointerId===gdrag.id){const G=gdrag;gdrag=null;S.inking=false;if(G.ed&&G.off)S.skGStop=null;if(!G.b){paintTo(base,doc.strokes);drawLive();if(G.ed)render();return;}
+    if(gdrag){if(!e||e.pointerId===gdrag.id){const G=gdrag;gdrag=null;S.inking=false;if(G.ed&&G.off)S.skGStop=null;if(!G.b){paintTo(base,doc.strokes);drawLive();if(G.ed&&G.ed.m==='stop'&&!G.moved&&e){skGPopOpen(G.ed.i,e.clientX,e.clientY);return;}if(G.ed)render();return;}
         const items=G.o.map(o=>{const now=o.st[o.k],b={[o.k]:o.g},a={[o.k]:now};if(o.k==='pg'){b.pf=o.pf;a.pf=skGStops(now)[0][1];o.st.pf=a.pf;}else{b.c=o.c;a.c=skGStops(now)[0][1];o.st.c=a.c;}o.st.m=Date.now();SKSM.delete(o.st);return {st:o.st,b,a};});
         SKW.undo.push({type:'edit',items});SKW.redo.length=0;if(S.skGStop==null)S.skGStop=0;skSave();render();}return;}
     if(board){if(!e||e.pointerId===board.id){const b=board;board=null;if((doc.ox||0)!==b.ox||(doc.oy||0)!==b.oy){SKW.undo.push({type:'board',a:[b.ox,b.oy],b:[doc.ox||0,doc.oy||0]});SKW.redo.length=0;skSave();skBarSync();}}return;}
@@ -2846,7 +2855,7 @@ const skSelTool=()=>skTool()==='lasso'||skTool()==='rect'||skTool()==='ptr';
 const skPressOf=t=>{const v=S.skPressT&&S.skPressT[t];return v===undefined?true:v;};
 const skPressSet=(t,v)=>{S.skPressT=Object.assign({},S.skPressT,{[t]:!!v});};
 try{Object.defineProperty(S,'skPress',{configurable:true,enumerable:false,get:()=>skPressOf(skDrawTool()),set:v=>skPressSet(skDrawTool(),v!==false)});}catch(e){}
-function skSetTool(k){if(['pen','marker','hl','blob'].includes(k))S.skPenLast=k;if((S.skPickBg||S.skPickBrush)&&k!=='pick'){S.skPickBg=false;S.skPickBrush=false;}const t=skTool();if(k!==t)S.skLast=t;try{const sub=k==='shape'?'shape:'+(S.skShape||'rect'):k==='eraser'?'eraser:'+(S.skEraseMode==='part'?'part':'line'):k,g=SK_GROUPS.find(x=>x[2].includes(sub));if(g)S.skGrpLast=Object.assign({},S.skGrpLast||{},{[g[0]]:sub});}catch(e){}if(S.skColTarget==='fill'&&!['vpen','shape','ptr','pt','lasso','rect','hand','rotv','pick'].includes(k))skColTargetSet('stroke');if(SKW&&SKW.drawLive)setTimeout(()=>SKW&&SKW.drawLive&&SKW.drawLive(),0);if(SKW&&SKW.pen&&k!=='vpen')skPenFinish();if(SKW&&!['pt','padd','pdel','pconv','vpen'].includes(k))SKW.ped=null;if(k==='pick'&&t!=='pick')S.skPrevTool=t;S.skTool=k;if(k==='hl'&&(!S.skColor||S.skColor==='#23374A'||S.skColor==='#111111'))S.skColor='#FFC107';
+function skSetTool(k){if(['pen','marker','hl','blob'].includes(k))S.skPenLast=k;if((S.skPickBg||S.skPickBrush)&&k!=='pick'){S.skPickBg=false;S.skPickBrush=false;S.skPickStop=null;}const t=skTool();if(k!==t)S.skLast=t;try{const sub=k==='shape'?'shape:'+(S.skShape||'rect'):k==='eraser'?'eraser:'+(S.skEraseMode==='part'?'part':'line'):k,g=SK_GROUPS.find(x=>x[2].includes(sub));if(g)S.skGrpLast=Object.assign({},S.skGrpLast||{},{[g[0]]:sub});}catch(e){}if(S.skColTarget==='fill'&&!['vpen','shape','ptr','pt','lasso','rect','hand','rotv','pick'].includes(k))skColTargetSet('stroke');if(SKW&&SKW.drawLive)setTimeout(()=>SKW&&SKW.drawLive&&SKW.drawLive(),0);if(SKW&&SKW.pen&&k!=='vpen')skPenFinish();if(SKW&&!['pt','padd','pdel','pconv','vpen'].includes(k))SKW.ped=null;if(k==='pick'&&t!=='pick')S.skPrevTool=t;S.skTool=k;if(k==='hl'&&(!S.skColor||S.skColor==='#23374A'||S.skColor==='#111111'))S.skColor='#FFC107';
   if(SKW&&!['lasso','rect','ptr','hand','rotv','board','pt','pick','vpen','padd','pdel','pconv','grad'].includes(k))SKW.sel=[];saveUI();render();}
 /* selection reaches every layer that's showing and unlocked, not just the current one */
 function skSelable(d,st){if(st.lk||st.hid)return false;if(SKW&&SKW.iso&&d===SKW.doc&&!skInIso(st))return false;const id=skLid(d,st);if(SKW&&SKW.solo&&d===SKW.doc&&id!==SKW.solo)return false;const L=(d.layers||[]).find(l=>l.id===id);return !L||(!L.hidden&&!L.locked);}
@@ -3278,10 +3287,10 @@ function skGradPanel(){const L=skGItems();if(!L.length)return h('div',{class:'sk
   const st=skGStops(g),css=`linear-gradient(90deg,${st.map(([o,c])=>c+' '+(o*100).toFixed(1)+'%').join(',')})`;if(S.skGStop!=null&&S.skGStop>=g.s.length)S.skGStop=0;
   const bar=h('div',{class:'skgbar',style:`background:${css}`,title:'Tap the bar to add a stop'});
   bar.addEventListener('pointerdown',e=>{if(e.target!==bar)return;const r=bar.getBoundingClientRect(),o=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),c=skGMix(g,o);skGEdit(gg=>{gg.s.push([Math.round(o*1000)/1000,c]);});S.skGStop=g.s.length;render();});
-  g.s.forEach(([o,c],i)=>{const m=h('button',{class:'skgstop'+(S.skGStop===i?' on':''),style:`left:${(Math.max(0,Math.min(1,o))*100).toFixed(1)}%;--c:${c}`,title:'Stop '+(i+1)+': '+String(c).toUpperCase()+' at '+Math.round(o*100)+'% (pick a color below to change it; drag to move, drag off to remove)','aria-label':'Gradient stop '+(i+1)});
+  g.s.forEach(([o,c],i)=>{const m=h('button',{class:'skgstop'+(S.skGStop===i?' on':''),style:`left:${(Math.max(0,Math.min(1,o))*100).toFixed(1)}%;--c:${c}`,title:'Stop '+(i+1)+': '+String(c).toUpperCase()+' at '+Math.round(o*100)+'% (tap to change its color; drag to move, drag off to remove)','aria-label':'Gradient stop '+(i+1)});
     m.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();S.skGStop=i;m.setPointerCapture(e.pointerId);const r=bar.getBoundingClientRect();let pos=o,off=false;
       const mv=ev=>{pos=Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width));off=g.s.length>2&&Math.abs(ev.clientY-(r.top+r.height/2))>40;m.style.left=(pos*100).toFixed(1)+'%';m.style.opacity=off?.3:1;};
-      const up=()=>{m.removeEventListener('pointermove',mv);m.removeEventListener('pointerup',up);if(off){S.skGStop=null;skGEdit(gg=>{gg.s.splice(i,1);});}else if(Math.abs(pos-o)>.002)skGEdit(gg=>{if(gg.s[i])gg.s[i][0]=Math.round(pos*1000)/1000;});else render();};
+      const up=()=>{m.removeEventListener('pointermove',mv);m.removeEventListener('pointerup',up);if(off){S.skGStop=null;skGEdit(gg=>{gg.s.splice(i,1);});}else if(Math.abs(pos-o)>.002)skGEdit(gg=>{if(gg.s[i])gg.s[i][0]=Math.round(pos*1000)/1000;});else{const rr=m.getBoundingClientRect();skGPopOpen(i,rr.left+rr.width/2,rr.bottom);}};
       m.addEventListener('pointermove',mv);m.addEventListener('pointerup',up);});bar.appendChild(m);});
   /* midpoint diamonds above the bar, one between each pair of stops: drag to move where the blend is half-way; double-click for the middle again */
   {const R=skGRaw(g);for(let k=0;k+1<R.length;k++){const A=R[k],B=R[k+1];if(B.o-A.o<.02)continue;const at=A.o+(B.o-A.o)*A.m;
@@ -3294,7 +3303,29 @@ function skGradPanel(){const L=skGItems();if(!L.length)return h('div',{class:'sk
   return h('div',{class:'skgrad skgrow'},h('div',{class:'skgh'},'Gradient'),top,bar,
     h('div',{class:'skgacts'},h('button',{class:'tlink',title:'Flip the stops',onclick:()=>skGEdit(gg=>{const R=skGRaw(gg);const nm={};R.forEach((x,k)=>{if(R[k+1])nm[R[k+1].i]=1-x.m;});gg.s=gg.s.map(([o,c],i)=>nm[i]!=null&&Math.abs(nm[i]-.5)>.004?[Math.round((1-o)*1000)/1000,c,Math.round(nm[i]*1000)/1000]:[Math.round((1-o)*1000)/1000,c]);})},'Reverse'),
       S.skGStop!=null&&g.s.length>2?h('button',{class:'tlink',onclick:()=>{const i=S.skGStop;S.skGStop=null;skGEdit(gg=>{gg.s.splice(i,1);});}},'Remove stop'):null),
-    h('div',{class:'skszhint'},S.skGStop!=null?'Stop '+(S.skGStop+1)+' is picked: choose its color below. Tap the bar to add a stop; drag a stop off to remove it. Press G and drag across the shape to aim the gradient.':'Tap a stop, then choose its color below. Tap the bar to add a stop. Press G and drag across the shape to aim the gradient.'));}
+    h('div',{class:'skszhint'},'Tap a stop to change its color. Tap the bar to add a stop; drag a stop off to remove it. Press G to aim the gradient and tap its dots to recolor them.'));}
+/* a gradient stop's own color popover: tap a stop (on the bar, or its dot on the canvas with G) to open it right there:
+   wheel, hex, eyedropper and this drawing's palette colors. It changes only that stop; tap anywhere else to close it. */
+function skGStopSet(i,c){S.skGStop=i;skGEdit(gg=>{if(gg.s[i])gg.s[i][1]=c;});}
+function skGPopOpen(i,x,y){S.skGStop=i;S.skGPop={i,x,y};render();}
+let SKGPLIVE=null;
+function skGPopView(){const P=S.skGPop;if(!P||!SKW)return null;const g=skGSel();if(!g||!g.s[P.i]){S.skGPop=null;return null;}const i=P.i;
+  const close=()=>{S.skGPop=null;render();};
+  /* live preview while dragging in the wheel; the real edit (one undo) happens on commit */
+  const live=c=>{const L=skGItems();if(!SKGPLIVE)SKGPLIVE=L.map(st=>{const k=skGKey(st);return {st,k,g:st[k]};});for(const o of SKGPLIVE){if(!o.g||!o.g.s[i])continue;const n=skDeep(o.g);n.s[i][1]=c;o.st[o.k]=n;o.st.m=Date.now();}SKW.repaint&&SKW.repaint();};
+  const commit=c=>{if(SKGPLIVE){for(const o of SKGPLIVE){o.st[o.k]=o.g;}SKGPLIVE=null;}skGStopSet(i,c);};
+  const eye=h('button',{class:'sklb skeyeb',title:'Eyedropper: pick this stop’s color from anywhere on the screen (or the canvas)','aria-label':'Eyedropper',onclick:e=>{e.stopPropagation();skGStopEye(i);}},skIcoL('eyedrop'));
+  const cols=[];for(const pl of skPals().filter(pl=>skPalOn(pl,SKW.id)))for(const c of pl.colors)cols.push(String(c).toUpperCase());for(const c of (S.skCustom||[]))cols.push(String(c).toUpperCase());
+  const uniq=[...new Set(cols)].slice(0,24),cur=String(g.s[i][1]).toUpperCase();
+  const sw=uniq.length?h('div',{class:'skgpsw'},uniq.map(c=>h('button',{class:'skcol'+(skLightC(c)?' white':'')+(c===cur?' cur':''),style:`--c:${c}`,title:c,'aria-label':c,onclick:e=>{e.stopPropagation();skGStopSet(i,c);}}))):null;
+  const W=320,x=Math.max(8,Math.min(innerWidth-W-8,P.x-W/2)),below=P.y+14,y=below+430>innerHeight?Math.max(8,P.y-14-430):below;
+  return h('div',{class:'skgpop',style:`left:${x}px;top:${y}px;width:${W}px`,onpointerdown:e=>e.stopPropagation()},
+    h('div',{class:'skgph'},h('span',{class:'skgpdot',style:`--c:${cur}`}),h('b',null,'Stop '+(i+1)),eye,h('button',{class:'sklb',title:'Close','aria-label':'Close',onclick:e=>{e.stopPropagation();close();}},'×')),
+    skWheelPanel({get:()=>{const gg=skGSel();return (gg&&gg.s[i]?gg.s[i][1]:'#000000');},live,commit}),sw);}
+/* the stop's eyedropper: the whole screen where the browser can, otherwise one tap on the canvas */
+async function skGStopEye(i){if(window.EyeDropper&&!window.AEP){document.documentElement.classList.add('skpicking');try{const r=await new EyeDropper().open(),hx=skParseColor(r.sRGBHex);if(hx){skGStopSet(i,hx.toUpperCase());flash('Stop '+(i+1)+': '+hx.toUpperCase());}}catch(e){}document.documentElement.classList.remove('skpicking');render();return;}
+  S.skGPop=null;S.skPickStop=i;S.skPickBg=false;S.skPickBrush=true;if(skTool()!=='pick')S.skPrevTool=skTool();S.skTool='pick';render();}
+document.addEventListener('pointerdown',e=>{if(!S.skGPop)return;const t=e.target;if(t&&t.closest&&(t.closest('.skgpop')||t.closest('.skgstop')))return;S.skGPop=null;render();},true);
 function skSelToLayer(id){const sel=skSel();if(!sel.length)return;SKW.doc.cur=id;skEditSel(sel,()=>({l:id}));const L=skCurLayer(SKW.doc);flash('Moved to '+L.name);}
 function skNudge(dx,dy){const sel=skSel();if(!sel.length)return;const z=(SKW.view&&SKW.view.z)||1;skEditSel(sel,st=>skXf(st,[1,0,0,1,dx/z,dy/z]));}
 /* arrange within the layer, like Illustrator: Ctrl+] forward, Ctrl+[ backward, add Shift for front / back */
@@ -4459,7 +4490,7 @@ function skFlattenLayer(id){const d=SKW.doc,lib=skPolyLib(),L=d.layers.find(l=>l
   const mine=d.strokes.filter(st=>skLid(d,st)===id),solid=mine.filter(st=>st.t!=='hl');if(!solid.length){flash('Nothing to flatten on “'+L.name+'”.');return;}
   if(solid.every(skIsFill)&&solid.length<2){flash('“'+L.name+'” is already flat.');return;}
   S.skBusy=true;flash('Flattening…');setTimeout(()=>{try{
-    const {groups}=skOutlineGroups(Object.assign({},d,{layers:[Object.assign({},L,{hidden:false})],strokes:solid}));
+    const {groups}=skOutlineGroups(Object.assign({},d,{layers:[Object.assign({},L,{hidden:false})],strokes:solid}),true);
     const flat=[];for(const g of groups)for(const poly of g.shapes){const rs=[];for(const r of poly){const q=skRDPRing(r,.15);if(q.length<3)continue;const o=[];for(let i=0;i<q.length;i++)o.push(Math.round(q[i][0]*10)/10,Math.round(q[i][1]*10)/10);if(o.length>=6)rs.push(o);}
       if(rs.length)flat.push({t:'fill',c:g.c,p:[],r:rs,l:id});}
     skLayerAct(d=>{const set=new Set(solid);let at=d.strokes.findIndex(st=>set.has(st));const rest=d.strokes.filter(st=>!set.has(st));if(at<0)at=rest.length;else at=d.strokes.slice(0,at).filter(st=>!set.has(st)).length;
@@ -5336,8 +5367,9 @@ function skSelColorSync(){if(!SKW)return;const sel=skSel(),sig=sel.map(st=>st.id
 function skPanelTgl(key,label,content,o){const hidKey=key==='color'?'skColHide':'skPenHide',shown=!S[hidKey];
   return h('div',{class:'skpk'+(o&&o.cls?' '+o.cls:'')},h('button',{class:'sktool skpb'+(shown?' open':''),title:label+(shown?' (floating: tap to hide)':' (floating: tap to show)'),'aria-label':label,'aria-pressed':String(shown),onclick:()=>{S[hidKey]=shown;saveUI();render();}},content));}
 /* eyedropper: anywhere on the screen where the browser allows it (Chrome, Edge, the After Effects panel); otherwise the canvas eyedropper for one pick */
-async function skEyeDrop(scr){if(scr&&window.EyeDropper&&!window.AEP){try{const r=await new EyeDropper().open(),hx=skParseColor(r.sRGBHex);if(!hx)return;
-      S.skColor=hx;S.skGStop=null;if(skSel().length||(S.skColTarget==='fill'&&skPenSel().length))skRecolor(hx);saveUI();render();flash('Color picked: '+hx);}catch(e){}return;}
+async function skEyeDrop(scr){if(scr&&S.skPickStop!=null){const si=S.skPickStop;S.skPickStop=null;S.skPickBrush=false;if(skTool()==='pick')S.skTool=S.skPrevTool&&S.skPrevTool!=='pick'?S.skPrevTool:'grad';skGStopEye(si);return;}
+  if(scr&&window.EyeDropper&&!window.AEP){document.documentElement.classList.add('skpicking');try{const r=await new EyeDropper().open(),hx=skParseColor(r.sRGBHex);if(!hx)return;
+      S.skColor=hx;S.skGStop=null;if(skSel().length||(S.skColTarget==='fill'&&skPenSel().length))skRecolor(hx);saveUI();render();flash('Color picked: '+hx);}catch(e){}document.documentElement.classList.remove('skpicking');return;}
   S.skPickBg=false;S.skPickBrush=true;if(skTool()!=='pick')S.skPrevTool=skTool();S.skTool='pick';render();}
 const skEyeBtn=()=>h('button',{class:'sklb skeyeb',title:'Eyedropper: pick a color from anywhere on the screen (or the canvas)','aria-label':'Eyedropper',onclick:e=>{e.stopPropagation();skEyeDrop();}},skIcoL('eyedrop'));
 /* the size pad: a circle with the brush dot in its center, at its real size on screen. Press anywhere in it and drag:
@@ -5534,9 +5566,9 @@ function skBgApply(doc,c){const v=c==='T'?'T':c&&c.toUpperCase()!=='#FFFFFF'?c.t
 /* pick the background from anything on screen (where the browser allows it), otherwise from a line or fill in the drawing */
 /* the in-app picker: tap a swatch anywhere (palettes, menus) or a spot in the drawing; a bar shows while it's on */
 function skBgPickMode(){S.skPickBrush=false;S.skPickBg=true;if(skTool()!=='pick')S.skPrevTool=skTool();S.skTool='pick';render();}
-function skBgPickEnd(){S.skPickBg=false;S.skPickBrush=false;if(skTool()==='pick')S.skTool=S.skPrevTool&&S.skPrevTool!=='pick'?S.skPrevTool:'pen';render();}
+function skBgPickEnd(){S.skPickBg=false;S.skPickBrush=false;S.skPickStop=null;if(skTool()==='pick')S.skTool=S.skPrevTool&&S.skPrevTool!=='pick'?S.skPrevTool:'pen';render();}
 function skBgPickBar(){const on=!!SKW&&(S.skPickBg||S.skPickBrush||skTool()==='pick');document.documentElement.classList.toggle('skpicking',on);if(!(S.skPickBg||S.skPickBrush)||!SKW)return null;
-  const scr=window.EyeDropper&&!window.AEP;return h('div',{class:'skbgbar',role:'status'},skIcoL('eyedrop'),h('span',null,S.skPickBg?'Background eyedropper: tap swatches or spots in the drawing':'Eyedropper: tap swatches or spots in the drawing'),
+  const scr=window.EyeDropper&&!window.AEP;return h('div',{class:'skbgbar',role:'status'},skIcoL('eyedrop'),h('span',null,S.skPickBg?'Background eyedropper: tap swatches or spots in the drawing':S.skPickStop!=null?'Eyedropper for gradient stop '+(S.skPickStop+1)+': tap a spot in the drawing':'Eyedropper: tap swatches or spots in the drawing'),
     scr?h('button',{class:'skbgbarx',title:'Pick from anywhere on your screen, even outside this app',onclick:e=>{e.stopPropagation();S.skPickBg?skBgPick(true):skEyeDrop(true);}},'From screen'):null,
     h('button',{class:'skbgbarx',onclick:e=>{e.stopPropagation();skBgPickEnd();}},'Done'));}
 /* the screen-wide eyedropper where the browser has one (not in the After Effects panel, where it can hang); otherwise the in-app picker */
@@ -5620,7 +5652,7 @@ function skStackBottom(){skScrollKeep();const els=['.skframes:not(.infloat)','.s
 addEventListener('resize',()=>{if(SKW)skStackBottom();});
 function sketchView(){const head=h('div',{class:'monthhead'},h('div',{class:'bigrow'},h('h1',{class:'wkh1 fith','aria-label':window.VSK?'Vector Sketch':'Sketch'},window.VSK?'VECTOR SKETCH':'SKETCH'),bigClock()));
   if(SKW){const doc=SKW.doc;requestAnimationFrame(skStackBottom);
-    const pl=!!(SKW&&SKW.playing);return [h('div',{class:'skeditor skfs'+(S.skFloat?' floating':'')+(pl?' skplaying'+(skPlayRect(SKW.doc)?' skplayfr':''):'')},S.skFloat?skCorner():null,skToolbar(),skEditor(),skIsoBar(),skUndoView(),skCompass(),skStripView(),skLayersFloatView(),skFramesView(),skTLMenuView(),skTimerView(),skSelBar(),skCtxView(),skKeysView(),skSBNoteView(),skPalFloatView(),skPalSoloViews(),skPFFloatView(),skColFloatView(),skPenFloatView(),skSizeFloatView(),skBoardNav(),skTweenView(),skPasteView(),pl?skPlayVeil():null,skPlayFab(),skGenView(),skBgPickBar(),skSecFloatViews(),skSwMenuView(),skBrushesView(),skHistView(),skGenFloatViews(),skFamBigView())];}
+    const pl=!!(SKW&&SKW.playing);return [h('div',{class:'skeditor skfs'+(S.skFloat?' floating':'')+(pl?' skplaying'+(skPlayRect(SKW.doc)?' skplayfr':''):'')},S.skFloat?skCorner():null,skToolbar(),skEditor(),skIsoBar(),skUndoView(),skCompass(),skStripView(),skLayersFloatView(),skFramesView(),skTLMenuView(),skTimerView(),skSelBar(),skCtxView(),skKeysView(),skSBNoteView(),skPalFloatView(),skPalSoloViews(),skPFFloatView(),skColFloatView(),skPenFloatView(),skSizeFloatView(),skBoardNav(),skTweenView(),skPasteView(),pl?skPlayVeil():null,skPlayFab(),skGenView(),skBgPickBar(),skGPopView(),skSecFloatViews(),skSwMenuView(),skBrushesView(),skHistView(),skGenFloatViews(),skFamBigView())];}
   const all=[...(S.sketches||new Map()).entries()].sort((a,b)=>String(b[1].updated||'').localeCompare(String(a[1].updated||'')));
   skBooksEnsure();const books=skBookList().slice().sort((a,b)=>(b.def?1:0)-(a.def?1:0)),has=new Set(books.map(b=>b.id)),BC=skBookCtx(),inB=(id,d)=>skBooksOf(id,d,BC);
   if(S.skBoardOpen){const v=skBoardEditor();if(v)return [v];}
@@ -6039,16 +6071,13 @@ function skSmoothRing(pts,step){let r=pts.slice();if(r.length>1&&r[0][0]===r[r.l
   if(o.length<8)return r;let q=o;const n=q.length,W=3;
   for(let pass=0;pass<2;pass++){const nq=new Array(n);for(let i=0;i<n;i++){let x=0,y=0;for(let k=-W;k<=W;k++){const p=q[(i+k+n)%n];x+=p[0];y+=p[1];}nq[i]=[x/(2*W+1),y/(2*W+1)];}q=nq;}
   return skRDPRing(q,step*.18);}
-/* the outlined shapes of a sketch, layer by layer: lines become outlines, everything of one color is merged into one shape,
-   and fills are trimmed exactly along the lines' edges (no stair-steps or overlaps where a fill meets a line) */
-function skOutlineGroups(doc){const lib=skPolyLib(),groups=[];
+/* the outlined shapes of a sketch, layer by layer: lines become outlines, touching pieces of one color merge, and the pieces stay stacked in drawing order */
+function skOutlineGroups(doc,cut){const lib=skPolyLib(),groups=[];
   if(lib){for(const {l,strokes} of skByLayer(doc)){
     const pts=r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push([r[i],r[i+1]]);return o;};
     /* only rings with pixel stair-steps get smoothed; clean curves are left exactly as they are */
     const steppy=q=>{let a=0;for(let i=0;i<q.length;i++){const u=q[i],v=q[(i+1)%q.length];if(Math.abs(u[0]-v[0])<.01||Math.abs(u[1]-v[1])<.01)a++;}return a>q.length*.6;};
     const fillPoly=st=>{const rs=st.r.filter(r=>r.length>=6).map(r=>{let q=pts(r);if(steppy(q))q=skSmoothRing(q);return [q.concat([q[0]])];});if(!rs.length)return [];try{return rs.length>1?lib.xor(...rs):rs;}catch(e){return rs;}};
-    /* what you see is what you get: pieces are worked out from the top down, and each one keeps only the part nothing covers.
-       Then every color's visible parts merge into one shape. Nothing overlaps, so the stacking order no longer matters. */
     const U=(...g)=>{const a=g.filter(x=>x&&x.length);if(!a.length)return [];try{return lib.union(...a);}catch(e){return [].concat(...a);}};
     const runs=[],hls=new Map();
     for(const st of strokes){if(st.t==='hl'){const k=st.c.toUpperCase();if(!hls.has(k))hls.set(k,{c:st.c,polys:[]});hls.get(k).polys.push(skOutline(st));continue;}
@@ -6056,11 +6085,18 @@ function skOutlineGroups(doc){const lib=skPolyLib(),groups=[];
         if(last&&last.k===k)last.polys.push(F);else runs.push({k,c:st.pf,g:st.pg||null,polys:[F]});if(!skStrokeOn(st))continue;}
       const P=skIsFill(st)?fillPoly(st):skOutline(st);if(!P.length)continue;const k=st.c.toUpperCase()+(st.cg?JSON.stringify(st.cg):''),last=runs[runs.length-1];
       if(last&&last.k===k)last.polys.push(P);else runs.push({k,c:st.c,g:st.cg||null,polys:[P]});}
-    let acc=[];const vis=new Map();
-    for(let i=runs.length-1;i>=0;i--){const r=runs[i],sh=U(...r.polys);let v=sh;if(acc.length){try{v=lib.difference(sh,acc);}catch(e){}}acc=U(acc,sh);
-      if(v.length){if(!vis.has(r.k))vis.set(r.k,{c:r.c,g:r.g,polys:[],top:i});vis.get(r.k).polys.push(v);}}
-    const gs=[...vis.values()].sort((a,b)=>a.top-b.top);
-    for(const g of gs){const sh=U(...g.polys);groups.push({key:l.id+'|'+g.c+(g.g?'|g'+groups.length:''),l:l.id,c:g.c,g:g.g||null,hl:false,shapes:sh,merged:true,rule:'evenodd'});}
+    /* stacked, like the drawing: every piece stays whole (nothing is cut out of what lies under it), so moving a shape in After Effects
+       shows the art underneath. A piece joins an earlier one of the same color when nothing in between overlaps it, so the order never changes. */
+    if(cut){/* Flatten: cut from the top down, each color keeps only what's visible, then merges into one shape */
+      let acc=[];const vis=new Map();
+      for(let i=runs.length-1;i>=0;i--){const r=runs[i],sh=U(...r.polys);let v=sh;if(acc.length){try{v=lib.difference(sh,acc);}catch(e){}}acc=U(acc,sh);
+        if(v.length){if(!vis.has(r.k))vis.set(r.k,{c:r.c,g:r.g,polys:[],top:i});vis.get(r.k).polys.push(v);}}
+      for(const g of [...vis.values()].sort((a,b)=>a.top-b.top))groups.push({key:l.id+'|'+g.c+'|'+groups.length,l:l.id,c:g.c,g:g.g||null,hl:false,shapes:U(...g.polys),merged:true,rule:'evenodd'});}
+    else{
+    const G=[],hit=(x,y)=>{try{return lib.intersection(x,y).some(p=>p.some(r=>r.length>3));}catch(e){return true;}};
+    for(const r of runs){const sh=U(...r.polys);if(!sh.length)continue;let j=-1;for(let i=G.length-1;i>=0;i--)if(G[i].k===r.k){j=i;break;}
+      if(j>=0&&!G.slice(j+1).some(o=>hit(o.sh,sh))){G[j].sh=U(G[j].sh,sh);continue;}G.push({k:r.k,c:r.c,g:r.g,sh});}
+    for(const g of G)groups.push({key:l.id+'|'+g.c+'|'+groups.length,l:l.id,c:g.c,g:g.g||null,hl:false,shapes:g.sh,merged:true,rule:'evenodd'});}
     for(const h of hls.values())groups.push({key:l.id+'|'+h.c+'|hl',l:l.id,c:h.c,hl:true,shapes:U(...h.polys),merged:true,rule:'evenodd'});}
     return {groups,merged:true};}
   /* without the merging library: one shape per line, grouped by color */
