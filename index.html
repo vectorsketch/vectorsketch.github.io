@@ -1261,7 +1261,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.168";
+window.VSKVER="0.9.169";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1331,7 +1331,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261206185754',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261207125545',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -2252,6 +2252,7 @@ const skGXf=(g,M)=>g?Object.assign({},g,{a:skAff(M,g.a[0],g.a[1]).map(skGR),b:sk
 /* which color a gradient edit is for: a closed pen path's fill when the Fill chip is picked, otherwise the line's own color */
 /* which paint a gradient goes on: a closed pen path's fill when Fill is the target, or when its stroke is off (a blob brush shape is all fill, so its gradient must go on the fill or it'd be invisible) */
 const skGKey=st=>st.vp&&!st.r&&skPClosed(st)&&!skIsFill(st)&&(S.skColTarget==='fill'||(st.ns&&st.pf))?'pg':'cg';
+const skGA=g=>g?{t:g.k==='r'?2:1,a:g.a,b:g.b,txt:skGTxt(g)}:null;
 const skGTxt=g=>(g.k==='r'?'radial':'linear')+': '+skGStops(g).map(([o,c])=>String(c).toUpperCase()+' '+Math.round(o*100)+'%').join(' → ');
 const skGMix=(g,o)=>{const st=skGStops(g);if(!st.length)return '#000000';if(o<=st[0][0])return st[0][1];for(let i=1;i<st.length;i++)if(o<=st[i][0]){const [p0,c0]=st[i-1],[p1,c1]=st[i],t=(o-p0)/Math.max(1e-6,p1-p0),A=skHex(c0),B=skHex(c1);
     return '#'+A.map((v,k)=>Math.round((v+(B[k]-v)*t)*255).toString(16).padStart(2,'0')).join('').toUpperCase();}return st[st.length-1][1];};
@@ -3623,7 +3624,7 @@ function skSBAEGroup(B,f,l){const on=S.skExpOpen==='sbae',o=skSBOut(),go=v=>{try
 function skOutSeg(){const o=skSBOut();return h('div',{class:'skexpseg',title:'How lines go to After Effects: Strokes stay editable (one width); Outlined keeps the pen pressure exactly'},[['0','Strokes'],['1','Outlined']].map(([v,l])=>h('button',{class:(o?'1':'0')===v?'on':'',onclick:e=>{e.stopPropagation();try{localStorage.setItem('skSBOut',v);}catch(er){}render();}},l)));}
 function skAEOutLays(d,rgb){const {groups}=skOutlineGroups(d);let n=0;
   return skByLayer(d).map((x,ix)=>Object.assign({},x,{ix})).filter(x=>x.strokes.length).map(({l,ix})=>({id:l.id,ix,lb:skLabelOf(d,l),n:l.name||'Layer',bm:l.bm||'normal',op:Math.round((l.op==null?1:l.op)*100),
-    items:groups.filter(g=>g.l===l.id).map(g=>({k:'f',n:'Shape '+(++n),c:rgb(g.c),a:g.hl?SK_HL_ALPHA*100:100,rule:g.rule==='evenodd'?2:1,p:skAEPaths(g.shapes.map(poly=>poly.map(skRingCurve).join('')).join(''))}))})).filter(x=>x.items.length);}
+    items:groups.filter(g=>g.l===l.id).map(g=>({k:'f',n:'Shape '+(++n),c:rgb(g.c),a:g.hl?SK_HL_ALPHA*100:100,rule:g.rule==='evenodd'?2:1,p:skAEPaths(g.shapes.map(poly=>poly.map(skRingCurve).join('')).join('')),g:skGA(g.g)}))})).filter(x=>x.items.length);}
 function skLabelChip(d,l,grp){const v=skLabelOf(d,l),c=SK_LBL[v]||SK_LBL[0];
   return h('button',{type:'button',class:'sklabel'+(v?'':' none')+(l.lb==null?' auto':''),style:c[1]?'background:'+c[1]:'',title:'Label color: '+c[0]+(l.lb==null?' (automatic)':'')+' · goes to After Effects','aria-label':'Label color for '+l.name+': '+c[0],
     onclick:e=>{e.stopPropagation();S.skLabPick=S.skLabPick===l.id?null:l.id;render();}});}
@@ -3639,8 +3640,8 @@ function skAESpans(frames,fs,fl){const last=new Map(),out=[];
 function skAESBScript(doc){const sb=doc.sb,R=skSBRects(doc),rgb=c=>skHex(c).map(v=>Math.round(v*1000)/1000),fr=skHasFrames(doc)&&doc.frames.length>1?doc.frames:null,FPS=fr?(doc.fps||12):24;
   const box=st=>{const a=st.r?[].concat(...st.r):st.p,k=st.r?2:3;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=k){x0=Math.min(x0,a[i]);x1=Math.max(x1,a[i]);y0=Math.min(y0,a[i+1]);y1=Math.max(y1,a[i+1]);}return [x0,y0,x1,y1];};
   const OUTL=skSBOut(),layOf=strokes=>OUTL?skAEOutLays(Object.assign({},doc,{strokes}),rgb):layOf0(strokes),layOf0=strokes=>skByLayer(Object.assign({},doc,{strokes})).map((x,ix)=>Object.assign({},x,{ix})).filter(x=>x.strokes.length).map(({l,strokes,ix})=>({id:l.id,ix,lb:skLabelOf(doc,l),n:l.name||'Layer',bm:l.bm||'normal',op:Math.round((l.op==null?1:l.op)*100),
-    items:[].concat(...strokes.map((st,i)=>{if(skIsFill(st))return {k:'f',n:'Fill '+(i+1),c:rgb(st.c),a:100,rule:2,p:skAEPaths(skFillD(st))};
-      if(skHasPFill(st)||(skVecOk(st)&&st.vp)){const d=skPathD(st,skPClosed(st)),o=[];if(skHasPFill(st))o.push({k:'f',n:'Path fill '+(i+1),c:rgb(st.pf),a:100,rule:1,p:skAEPaths(d)});if(skStrokeOn(st))o.push(skTapered(st)?{k:'f',n:'Path '+(i+1),c:rgb(st.c),a:100,rule:1,p:skAEPaths(skOutlineD(st))}:{k:'s',n:'Path '+(i+1),c:rgb(st.c),w:Math.round(skAvgW(st)*100)/100,a:100,p:skAEPaths(d)});return o;}
+    items:[].concat(...strokes.map((st,i)=>{if(skIsFill(st))return {k:'f',n:'Fill '+(i+1),c:rgb(st.c),a:100,rule:2,p:skAEPaths(skFillD(st)),g:skGA(st.cg)};
+      if(skHasPFill(st)||(skVecOk(st)&&st.vp)){const d=skPathD(st,skPClosed(st)),o=[];if(skHasPFill(st))o.push({k:'f',n:'Path fill '+(i+1),c:rgb(st.pf),a:100,rule:1,p:skAEPaths(d),g:skGA(st.pg)});if(skStrokeOn(st))o.push(skTapered(st)?{k:'f',n:'Path '+(i+1),c:rgb(st.c),a:100,rule:1,p:skAEPaths(skOutlineD(st)),g:skGA(st.cg)}:{k:'s',n:'Path '+(i+1),c:rgb(st.c),w:Math.round(skAvgW(st)*100)/100,a:100,p:skAEPaths(d),g:skGA(st.cg)});return o;}
       return {k:'s',n:(st.t==='hl'?'Highlighter ':st.t==='marker'?'Marker ':'Pen ')+(i+1),c:rgb(st.c),w:Math.round(skAvgW(st)*100)/100,a:st.t==='hl'?SK_HL_ALPHA*100:100,p:skAEPaths(skCurveD(st))};}))}));
   const P=R.map(r=>{const mine=doc.strokes.filter(st=>{const b=box(st);return b[2]>=r.x&&b[0]<=r.x+r.w&&b[3]>=r.y&&b[1]<=r.y+r.h;}),o={n:'Panel '+String(r.i+1).padStart(2,'0'),num:r.i+1,x:r.x,y:r.y,note:String((sb.texts||[])[r.i]||''),dur:skSBDur(sb,r.i)};
     if(fr){o.sp=skAESpans(fr.map(fid=>layOf(skAtFrame(doc,mine,fid))));o.dur=Math.max(o.dur,fr.length/FPS);}else o.layers=layOf(mine);return o;});
@@ -3657,9 +3658,15 @@ function addLayer(comp,ly,off,sp,FD){var L=comp.layers.addShape();L.name=sp==nul
   var tr=L.property("ADBE Transform Group");var cc=ctr(ly);try{L.label=ly.lb!=null?ly.lb:lab(ly.n);}catch(eL){}tr.property("ADBE Anchor Point").setValue(cc);tr.property("ADBE Position").setValue([off[0]+cc[0],off[1]+cc[1]]);tr.property("ADBE Opacity").setValue(ly.op);try{var BMM={"multiply":BlendingMode.MULTIPLY,"screen":BlendingMode.SCREEN,"overlay":BlendingMode.OVERLAY,"darken":BlendingMode.DARKEN,"lighten":BlendingMode.LIGHTEN,"color-dodge":BlendingMode.COLOR_DODGE,"color-burn":BlendingMode.COLOR_BURN,"soft-light":BlendingMode.SOFT_LIGHT,"hard-light":BlendingMode.HARD_LIGHT,"difference":BlendingMode.DIFFERENCE,"exclusion":BlendingMode.EXCLUSION,"hue":BlendingMode.HUE,"saturation":BlendingMode.SATURATION,"color":BlendingMode.COLOR,"luminosity":BlendingMode.LUMINOSITY};if(ly.bm&&BMM[ly.bm])L.blendingMode=BMM[ly.bm];}catch(eBM){}
   var root=L.property("ADBE Root Vectors Group");
   for(var k=ly.items.length-1;k>=0;k--){var it=ly.items[k],g=root.addProperty("ADBE Vector Group");g.name=it.n;var gc=g.property("ADBE Vectors Group");addPaths(gc,it.p);
-    if(it.k==="s"){var st=gc.addProperty("ADBE Vector Graphic - Stroke");st.property("ADBE Vector Stroke Color").setValue(it.c);st.property("ADBE Vector Stroke Width").setValue(it.w);
+    if(it.k==="s"){var st=gc.addProperty(it.g?"ADBE Vector Graphic - G-Stroke":"ADBE Vector Graphic - Stroke");if(it.g)grad(st,it.g,ly.n+" · "+it.n);else st.property("ADBE Vector Stroke Color").setValue(it.c);st.property("ADBE Vector Stroke Width").setValue(it.w);
       st.property("ADBE Vector Stroke Opacity").setValue(it.a);st.property("ADBE Vector Stroke Line Cap").setValue(2);st.property("ADBE Vector Stroke Line Join").setValue(2);}
-    else{var f=gc.addProperty("ADBE Vector Graphic - Fill");f.property("ADBE Vector Fill Color").setValue(it.c);f.property("ADBE Vector Fill Rule").setValue(it.rule);f.property("ADBE Vector Fill Opacity").setValue(it.a);}}}
+    else{var f=gc.addProperty(it.g?"ADBE Vector Graphic - G-Fill":"ADBE Vector Graphic - Fill");if(it.g)grad(f,it.g,ly.n+" · "+it.n);else f.property("ADBE Vector Fill Color").setValue(it.c);f.property("ADBE Vector Fill Rule").setValue(it.rule);f.property("ADBE Vector Fill Opacity").setValue(it.a);}}}
+/* gradients: AE scripts can set the type and the start/end points but not the colors, so each panel lists them on a guide layer */
+var GTX=[];function grad(p,g,lb){try{p.property("ADBE Vector Grad Type").setValue(g.t);p.property("ADBE Vector Grad Start Pt").setValue(g.a);p.property("ADBE Vector Grad End Pt").setValue(g.b);}catch(eG){}GTX.push(lb+" · "+g.txt);}
+function gnote(c,cm){if(!GTX.length)return;try{var seen={},lines=[];for(var gi=0;gi<GTX.length;gi++)if(!seen[GTX[gi]]){seen[GTX[gi]]=1;lines.push(GTX[gi]);}
+  var tl=c.layers.addText("Gradient colors (set these in each gradient's Colors: Edit Gradient)\\r"+lines.join("\\r"));tl.name="Gradient colors";tl.guideLayer=true;if(cm)tl.comment=cm;
+  var td=tl.property("ADBE Text Properties").property("ADBE Text Document"),tv=td.value;tv.fontSize=Math.max(14,Math.round(D.ph/60));tv.applyFill=true;tv.fillColor=[1,0,0.6];tv.justification=ParagraphJustification.LEFT_JUSTIFY;td.setValue(tv);
+  tl.property("ADBE Transform Group").property("ADBE Position").setValue([20,tv.fontSize*1.6]);tl.moveToBeginning();}catch(eT){}GTX=[];}
 app.beginUndoGroup("Storyboard animatic");
 try{
 var proj=app.project||app.newProject(),folder=proj.items.addFolder(D.name+" panels"),total=0,i;
@@ -3676,7 +3683,7 @@ for(i=0;i<D.panels.length;i++){var P=D.panels[i],c=proj.items.addComp(P.n,D.pw,D
   td.fontSize=Math.round(D.ph*0.045);td.applyFill=true;td.fillColor=[0.1,0.1,0.1];td.applyStroke=false;td.justification=ParagraphJustification.LEFT_JUSTIFY;sp.setValue(td);
   var rc=tl.sourceRectAtTime(0,false),pad=Math.round(D.ph*0.04);tl.property("ADBE Transform Group").property("ADBE Position").setValue([pad-rc.left,D.ph-pad-rc.top-rc.height]);
   tl.guideLayer=true;
-  paper.moveToEnd();
+  paper.moveToEnd();gnote(c,"");
   var L=anim.layers.add(c);L.startTime=t;L.moveToEnd();t+=P.dur;}
 anim.openInViewer();
 }catch(err){alert("Storyboard import stopped: "+err.toString());}
@@ -4315,8 +4322,8 @@ async function skBoardAE(B,sk){const r=await window.aeRun(skBoardAEScript(B,sk))
    Updating replaces only the art; the notes text layer is refreshed, anything else you added in AE stays. Animated panels loop. */
 function skBoardAEScript(B,only,au,pau){const rgb=c=>skHex(c).map(v=>Math.round(v*1000)/1000),P=skBoardPanels(B);
   const OUTL=skSBOut(),layOf=d=>OUTL?skAEOutLays(d,rgb):layOf0(d),layOf0=d=>skByLayer(d).map((x,ix)=>Object.assign({},x,{ix})).filter(x=>x.strokes.length).map(({l,strokes,ix})=>({id:l.id,ix,lb:skLabelOf(d,l),n:l.name||'Layer',bm:l.bm||'normal',op:Math.round((l.op==null?1:l.op)*100),
-    items:[].concat(...strokes.map((st,i)=>{if(skIsFill(st))return {k:'f',n:'Fill '+(i+1),c:rgb(st.c),a:100,rule:2,p:skAEPaths(skFillD(st))};
-      if(skHasPFill(st)||(skVecOk(st)&&st.vp)){const d=skPathD(st,skPClosed(st)),o=[];if(skHasPFill(st))o.push({k:'f',n:'Path fill '+(i+1),c:rgb(st.pf),a:100,rule:1,p:skAEPaths(d)});if(skStrokeOn(st))o.push(skTapered(st)?{k:'f',n:'Path '+(i+1),c:rgb(st.c),a:100,rule:1,p:skAEPaths(skOutlineD(st))}:{k:'s',n:'Path '+(i+1),c:rgb(st.c),w:Math.round(skAvgW(st)*100)/100,a:100,p:skAEPaths(d)});return o;}
+    items:[].concat(...strokes.map((st,i)=>{if(skIsFill(st))return {k:'f',n:'Fill '+(i+1),c:rgb(st.c),a:100,rule:2,p:skAEPaths(skFillD(st)),g:skGA(st.cg)};
+      if(skHasPFill(st)||(skVecOk(st)&&st.vp)){const d=skPathD(st,skPClosed(st)),o=[];if(skHasPFill(st))o.push({k:'f',n:'Path fill '+(i+1),c:rgb(st.pf),a:100,rule:1,p:skAEPaths(d),g:skGA(st.pg)});if(skStrokeOn(st))o.push(skTapered(st)?{k:'f',n:'Path '+(i+1),c:rgb(st.c),a:100,rule:1,p:skAEPaths(skOutlineD(st)),g:skGA(st.cg)}:{k:'s',n:'Path '+(i+1),c:rgb(st.c),w:Math.round(skAvgW(st)*100)/100,a:100,p:skAEPaths(d),g:skGA(st.cg)});return o;}
       return {k:'s',n:(st.t==='hl'?'Highlighter ':st.t==='marker'?'Marker ':'Pen ')+(i+1),c:rgb(st.c),w:Math.round(skAvgW(st)*100)/100,a:st.t==='hl'?SK_HL_ALPHA*100:100,p:skAEPaths(skCurveD(st))};}))}));
   const panels=P.map((p,i)=>{const full=S.sketches.get(p.sk),sl=B.panels.indexOf(p)+1,o={sid:p.sk,n:'Panel '+String(sl).padStart(2,'0'),num:sl,draw:full.name||'Sketch',note:String(p.note||''),dur:Math.max(1,Math.round(skPanelDur(B,p)*(B.fps||12)))/(B.fps||12)};if(pau&&pau[p.sk]!==undefined)o.au=pau[p.sk];
     if(only&&p.sk!==only){o.skip=true;return o;}const d=skVisDoc(full),c=skBoardCrop(d,B.pw,B.ph);o.k=Math.round(c.k*100000)/100000;o.off=[Math.round(-c.x*c.k*100)/100,Math.round(-c.y*c.k*100)/100];
@@ -4336,11 +4343,17 @@ function addLayer(comp,ly,P,sp,FD){var L=comp.layers.addShape();L.name=sp==null?
   var tr=L.property("ADBE Transform Group");var cc=ctr(ly);try{L.label=ly.lb!=null?ly.lb:lab(ly.n);}catch(eL){}tr.property("ADBE Anchor Point").setValue(cc);tr.property("ADBE Position").setValue([P.off[0]+cc[0]*P.k,P.off[1]+cc[1]*P.k]);tr.property("ADBE Scale").setValue([P.k*100,P.k*100]);tr.property("ADBE Opacity").setValue(ly.op);try{var BMM={"multiply":BlendingMode.MULTIPLY,"screen":BlendingMode.SCREEN,"overlay":BlendingMode.OVERLAY,"darken":BlendingMode.DARKEN,"lighten":BlendingMode.LIGHTEN,"color-dodge":BlendingMode.COLOR_DODGE,"color-burn":BlendingMode.COLOR_BURN,"soft-light":BlendingMode.SOFT_LIGHT,"hard-light":BlendingMode.HARD_LIGHT,"difference":BlendingMode.DIFFERENCE,"exclusion":BlendingMode.EXCLUSION,"hue":BlendingMode.HUE,"saturation":BlendingMode.SATURATION,"color":BlendingMode.COLOR,"luminosity":BlendingMode.LUMINOSITY};if(ly.bm&&BMM[ly.bm])L.blendingMode=BMM[ly.bm];}catch(eBM){}
   var root=L.property("ADBE Root Vectors Group");
   for(var k=ly.items.length-1;k>=0;k--){var it=ly.items[k],g=root.addProperty("ADBE Vector Group");g.name=it.n;var gc=g.property("ADBE Vectors Group");addPaths(gc,it.p);
-    if(it.k==="s"){var st=gc.addProperty("ADBE Vector Graphic - Stroke");st.property("ADBE Vector Stroke Color").setValue(it.c);st.property("ADBE Vector Stroke Width").setValue(it.w);
+    if(it.k==="s"){var st=gc.addProperty(it.g?"ADBE Vector Graphic - G-Stroke":"ADBE Vector Graphic - Stroke");if(it.g)grad(st,it.g,ly.n+" · "+it.n);else st.property("ADBE Vector Stroke Color").setValue(it.c);st.property("ADBE Vector Stroke Width").setValue(it.w);
       st.property("ADBE Vector Stroke Opacity").setValue(it.a);st.property("ADBE Vector Stroke Line Cap").setValue(2);st.property("ADBE Vector Stroke Line Join").setValue(2);}
-    else{var f=gc.addProperty("ADBE Vector Graphic - Fill");f.property("ADBE Vector Fill Color").setValue(it.c);f.property("ADBE Vector Fill Rule").setValue(it.rule);f.property("ADBE Vector Fill Opacity").setValue(it.a);}}
+    else{var f=gc.addProperty(it.g?"ADBE Vector Graphic - G-Fill":"ADBE Vector Graphic - Fill");if(it.g)grad(f,it.g,ly.n+" · "+it.n);else f.property("ADBE Vector Fill Color").setValue(it.c);f.property("ADBE Vector Fill Rule").setValue(it.rule);f.property("ADBE Vector Fill Opacity").setValue(it.a);}}
   return L;}
 function clearArt(c){for(var i=c.numLayers;i>=1;i--){var L=c.layer(i);if(L.comment==="sk-art"){L.locked=false;L.remove();}}}
+/* gradients: AE scripts can set the type and the start/end points but not the colors, so each panel lists them on a guide layer */
+var GTX=[];function grad(p,g,lb){try{p.property("ADBE Vector Grad Type").setValue(g.t);p.property("ADBE Vector Grad Start Pt").setValue(g.a);p.property("ADBE Vector Grad End Pt").setValue(g.b);}catch(eG){}GTX.push(lb+" · "+g.txt);}
+function gnote(c,cm){if(!GTX.length)return;try{var seen={},lines=[];for(var gi=0;gi<GTX.length;gi++)if(!seen[GTX[gi]]){seen[GTX[gi]]=1;lines.push(GTX[gi]);}
+  var tl=c.layers.addText("Gradient colors (set these in each gradient's Colors: Edit Gradient)\\r"+lines.join("\\r"));tl.name="Gradient colors";tl.guideLayer=true;if(cm)tl.comment=cm;
+  var td=tl.property("ADBE Text Properties").property("ADBE Text Document"),tv=td.value;tv.fontSize=Math.max(14,Math.round(D.ph/60));tv.applyFill=true;tv.fillColor=[1,0,0.6];tv.justification=ParagraphJustification.LEFT_JUSTIFY;td.setValue(tv);
+  tl.property("ADBE Transform Group").property("ADBE Position").setValue([20,tv.fontSize*1.6]);tl.moveToBeginning();}catch(eT){}GTX=[];}
 app.beginUndoGroup("Storyboard animatic");
 try{
 var folder=find("skfolder:"+D.id);if(!folder){folder=proj.items.addFolder(D.name+" panels");folder.comment="skfolder:"+D.id;}else folder.name=D.name+" panels";
@@ -4364,7 +4377,7 @@ for(i=0;i<D.panels.length;i++){var P=D.panels[i],cm="skpanel:"+D.id+":"+P.sid,c=
   if(!tl){tl=c.layers.addText(txt);tl.comment="sk-notes";tl.name="Notes";}
   var sp=tl.property("ADBE Text Properties").property("ADBE Text Document"),td=sp.value;td.text=txt;td.fontSize=Math.round(D.ph*0.04);td.applyFill=true;td.fillColor=[0.1,0.1,0.1];td.applyStroke=false;td.justification=ParagraphJustification.LEFT_JUSTIFY;sp.setValue(td);
   var rc=tl.sourceRectAtTime(0,false),pad=Math.round(D.ph*0.04);tl.property("ADBE Transform Group").property("ADBE Position").setValue([pad-rc.left,D.ph-pad-rc.top-rc.height]);
-  tl.guideLayer=true;tl.moveToBeginning();
+  tl.guideLayer=true;tl.moveToBeginning();gnote(c,"sk-art");
   for(k=1;k<=c.numLayers;k++)if(c.layer(k).comment==="sk-paper"){c.layer(k).locked=false;c.layer(k).moveToEnd();c.layer(k).locked=true;break;}
   comps.push(c);}
 var total=0;for(i=0;i<D.panels.length;i++)total+=D.panels[i].dur;
@@ -6005,20 +6018,20 @@ function skOutlineGroups(doc){const lib=skPolyLib(),groups=[];
     const U=(...g)=>{const a=g.filter(x=>x&&x.length);if(!a.length)return [];try{return lib.union(...a);}catch(e){return [].concat(...a);}};
     const runs=[],hls=new Map();
     for(const st of strokes){if(st.t==='hl'){const k=st.c.toUpperCase();if(!hls.has(k))hls.set(k,{c:st.c,polys:[]});hls.get(k).polys.push(skOutline(st));continue;}
-      if(skHasPFill(st)){const r=[];for(let j=0;j<st.p.length;j+=3)r.push([st.p[j],st.p[j+1]]);r.push(r[0]);let F=[[r]];try{F=lib.union([[r]]);}catch(e){}const k=st.pf.toUpperCase(),last=runs[runs.length-1];
-        if(last&&last.k===k)last.polys.push(F);else runs.push({k,c:st.pf,polys:[F]});if(!skStrokeOn(st))continue;}
-      const P=skIsFill(st)?fillPoly(st):skOutline(st);if(!P.length)continue;const k=st.c.toUpperCase(),last=runs[runs.length-1];
-      if(last&&last.k===k)last.polys.push(P);else runs.push({k,c:st.c,polys:[P]});}
+      if(skHasPFill(st)){const r=[];for(let j=0;j<st.p.length;j+=3)r.push([st.p[j],st.p[j+1]]);r.push(r[0]);let F=[[r]];try{F=lib.union([[r]]);}catch(e){}const k=st.pf.toUpperCase()+(st.pg?JSON.stringify(st.pg):''),last=runs[runs.length-1];
+        if(last&&last.k===k)last.polys.push(F);else runs.push({k,c:st.pf,g:st.pg||null,polys:[F]});if(!skStrokeOn(st))continue;}
+      const P=skIsFill(st)?fillPoly(st):skOutline(st);if(!P.length)continue;const k=st.c.toUpperCase()+(st.cg?JSON.stringify(st.cg):''),last=runs[runs.length-1];
+      if(last&&last.k===k)last.polys.push(P);else runs.push({k,c:st.c,g:st.cg||null,polys:[P]});}
     let acc=[];const vis=new Map();
     for(let i=runs.length-1;i>=0;i--){const r=runs[i],sh=U(...r.polys);let v=sh;if(acc.length){try{v=lib.difference(sh,acc);}catch(e){}}acc=U(acc,sh);
-      if(v.length){if(!vis.has(r.k))vis.set(r.k,{c:r.c,polys:[],top:i});vis.get(r.k).polys.push(v);}}
+      if(v.length){if(!vis.has(r.k))vis.set(r.k,{c:r.c,g:r.g,polys:[],top:i});vis.get(r.k).polys.push(v);}}
     const gs=[...vis.values()].sort((a,b)=>a.top-b.top);
-    for(const g of gs){const sh=U(...g.polys);groups.push({key:l.id+'|'+g.c,l:l.id,c:g.c,hl:false,shapes:sh,merged:true,rule:'evenodd'});}
+    for(const g of gs){const sh=U(...g.polys);groups.push({key:l.id+'|'+g.c+(g.g?'|g'+groups.length:''),l:l.id,c:g.c,g:g.g||null,hl:false,shapes:sh,merged:true,rule:'evenodd'});}
     for(const h of hls.values())groups.push({key:l.id+'|'+h.c+'|hl',l:l.id,c:h.c,hl:true,shapes:U(...h.polys),merged:true,rule:'evenodd'});}
     return {groups,merged:true};}
   /* without the merging library: one shape per line, grouped by color */
-  for(const {l,strokes} of skByLayer(doc))for(const st of strokes){const key=l.id+'|'+st.c+'|'+(st.t==='hl'?'hl':'s');let g=groups.length&&groups[groups.length-1].key===key?groups[groups.length-1]:null;
-    if(!g){g={key,l:l.id,c:st.c,hl:st.t==='hl',polys:[]};groups.push(g);}g.polys.push(skIsFill(st)?[st.r.map(r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push([r[i],r[i+1]]);return o;})]:skOutline(st));}
+  for(const {l,strokes} of skByLayer(doc))for(const st of strokes){const gg=skIsFill(st)?st.cg:st.t==='hl'?null:st.cg,key=l.id+'|'+st.c+'|'+(st.t==='hl'?'hl':'s')+(gg?JSON.stringify(gg):'');let g=groups.length&&groups[groups.length-1].key===key?groups[groups.length-1]:null;
+    if(!g){g={key,l:l.id,c:st.c,g:gg||null,hl:st.t==='hl',polys:[]};groups.push(g);}g.polys.push(skIsFill(st)?[st.r.map(r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push([r[i],r[i+1]]);return o;})]:skOutline(st));}
   for(const g of groups){g.shapes=[].concat(...g.polys);if(lib&&g.polys.length){try{g.shapes=lib.union(...g.polys);g.merged=true;}catch(e){}}}
   for(const g of groups)g.rule=g.merged?'evenodd':'nonzero';
   return {groups,merged:!!lib};}
@@ -6109,7 +6122,8 @@ function skAEScript(doc,mode,into,au){const rgb=c=>skHex(c).map(v=>Math.round(v*
   const fr=skHasFrames(doc)&&doc.frames.length>1?doc.frames:null,FPS=fr?(doc.fps||12):24,replay=mode==='replay'&&!fr;
   const build=doc=>{const lays=skByLayer(doc).filter(x=>x.strokes.length),L=[],MMa=skMaskMap(doc.strokes);let all=[];
   if(mode==='outline'){const {groups}=skOutlineGroups(doc);let n=0;
-    for(const {l} of lays){const items=groups.filter(g=>g.l===l.id).map(g=>({k:'f',n:'Shape '+(++n),c:rgb(g.c),a:g.hl?SK_HL_ALPHA*100:100,rule:g.rule==='evenodd'?2:1,p:skAEPaths(g.shapes.map(poly=>poly.map(skRingCurve).join('')).join(''))}));
+    for(const {l} of lays){const items=groups.filter(g=>g.l===l.id).map(g=>({k:'f',n:'Shape '+(++n),c:rgb(g.c),a:g.hl?SK_HL_ALPHA*100:100,rule:g.rule==='evenodd'?2:1,p:skAEPaths(g.shapes.map(poly=>poly.map(skRingCurve).join('')).join('')),g:skGA(g.g)}));
+      items.forEach(it=>{if(it.g)it.g.txt=(l.name||'Layer')+' · '+it.n+' · '+it.g.txt;});
       if(items.length)L.push({lb:skLabelOf(doc,l),n:l.name||'Layer',bm:l.bm||'normal',op:Math.round((l.op==null?1:l.op)*100),items});}}
   else{const gA=g=>g?{t:g.k==='r'?2:1,a:g.a,b:g.b,txt:skGTxt(g)}:null;
     for(const {l,strokes} of lays){const items=[].concat(...strokes.map(st=>{const out0=(()=>{if(skIsFill(st))return {k:'f',n:'Fill',c:rgb(st.c),a:100,rule:2,p:skAEPaths(skFillD(st)),o:st._o,g:gA(st.cg)};
@@ -6119,7 +6133,7 @@ function skAEScript(doc,mode,into,au){const rgb=c=>skHex(c).map(v=>Math.round(v*
           /* clipped by a mask: After Effects gets the already-trimmed shape (filled, in the item's color); a hidden mask isn't sent */
           if(st.isMask&&!st.mv)return [];
           {const cm=st.clip&&MMa.get(st.clip),lib=cm&&skPolyLib();if(cm&&lib){let mp=[];try{mp=lib.intersection(skPFShape(st),skMaskPoly(cm));}catch(e){}if(!mp.length)return [];
-            const d=mp.map(poly=>poly.map(skRingCurve).join('')).join('');return [{k:'f',n:'Clipped',c:rgb(skPFCol(st)),a:100,rule:1,p:skAEPaths(d),o:st._o}];}}
+            const d=mp.map(poly=>poly.map(skRingCurve).join('')).join('');return [{k:'f',n:'Clipped',c:rgb(skPFCol(st)),a:100,rule:1,p:skAEPaths(d),o:st._o,g:gA(skHasPFill(st)?st.pg:st.cg)}];}}
           return [].concat(out0).filter(it=>{if(it&&!it.g)delete it.g;return !!it;});}));
       items.forEach((it,i)=>{it.n+=' '+(i+1);if(it.g){it.g.txt=(l.name||'Layer')+' · '+it.n+' · '+it.g.txt;}});L.push({lb:skLabelOf(doc,l),n:l.name||'Layer',bm:l.bm||'normal',op:Math.round((l.op==null?1:l.op)*100),items});all=all.concat(items);}}
   return {L,all};};
@@ -6173,7 +6187,7 @@ if(D.au){try{var af=D.au.path?new File(D.au.path):new File(File($.fileName).pare
   else alert("The sound file wasn't found:\\r"+af.fsName);}catch(eA){alert("The sound couldn't be added: "+eA.toString());}}
 if(GTX.length){try{var seen={},lines=[];for(var gi=0;gi<GTX.length;gi++)if(!seen[GTX[gi]]){seen[GTX[gi]]=1;lines.push(GTX[gi]);}
   var tl=comp.layers.addText("Gradient colors (set these in each gradient's Colors: Edit Gradient)\\r"+lines.join("\\r"));tl.name="Gradient colors";tl.guideLayer=true;
-  var td=tl.property("ADBE Text Properties").property("ADBE Text Document"),tv=td.value;tv.fontSize=Math.max(14,Math.round(D.h/60));tv.fillColor=[1,0,0.6];tv.applyFill=true;tv.justification=ParagraphJustification.LEFT_JUSTIFY;td.setValue(tv);
+  var td=tl.property("ADBE Text Properties").property("ADBE Text Document"),tv=td.value;tv.fontSize=Math.max(14,Math.round(D.h/60));tv.applyFill=true;tv.fillColor=[1,0,0.6];tv.justification=ParagraphJustification.LEFT_JUSTIFY;td.setValue(tv);
   tl.property("ADBE Transform Group").property("ADBE Position").setValue([off[0]+20,off[1]+tv.fontSize*1.6]);}catch(eT){}}
 if(!into)comp.openInViewer();
 }catch(err){alert("Sketch import stopped: "+err.toString());}
