@@ -1331,8 +1331,8 @@ html.aep .monthhead{display:none}
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.AEPVER="0.9.183";
-window.VSK_WHATSNEW=[{"v": "0.9.183", "items": ["Vector Sketch Cloud sign-in works inside the After Effects panel (it wrongly said there was no internet)."]}, {"v": "0.9.182", "items": ["The After Effects panel now updates itself: it loads the newest version each time it opens (offline, it uses the copy that came with the install).", "This card: after an update you'll see what changed. \u22ef \u203a What's new shows it again."]}, {"v": "0.9.181", "items": ["Hold Z and click to zoom in where the mouse is; Z + Alt+click zooms out; Z + drag still zooms smoothly.", "Undo now covers canvas size changes too."]}, {"v": "0.9.180", "items": ["Make the canvas the size of a placed image: the canvas button on the image's row in Layers, or \u22ef \u203a Canvas \u203a Size.", "Toolbar menus now open above docked panels."]}, {"v": "0.9.179", "items": ["Fixed the little bite at the end of thin pressure lines."]}, {"v": "0.9.178", "items": ["When the size pad floats in its own panel, it leaves the pen settings; close it to bring it back."]}, {"v": "0.9.177", "items": ["No cursor at the pen tip while drawing, just the line. A mouse shows a small dot."]}, {"v": "0.9.176", "items": ["Art brushes: Sumi, Ink pen, Dry brush, Cut paper and Marker, plus Brushes \u203a Brush maker\u2026 to make your own.", "Layers: Edge gives everything on a layer a torn, cut-paper edge. It all exports to After Effects as real shapes."]}, {"v": "0.9.175", "items": ["Editing points: press L to lasso them (Shift adds, Alt takes away).", "The floating toolbar follows your hand when you drag it.", "Fill inside a hole of a same-color shape closes the hole."]}];
+window.AEPVER="0.9.184";
+window.VSK_WHATSNEW=[{"v": "0.9.184", "items": ["Art brushes lay down like real ink: what you've drawn stays put as the line gets longer. Only the very tip tapers as you lift."]}, {"v": "0.9.183", "items": ["Vector Sketch Cloud sign-in works inside the After Effects panel (it wrongly said there was no internet)."]}, {"v": "0.9.182", "items": ["The After Effects panel now updates itself: it loads the newest version each time it opens (offline, it uses the copy that came with the install).", "This card: after an update you'll see what changed. \u22ef \u203a What's new shows it again."]}, {"v": "0.9.181", "items": ["Hold Z and click to zoom in where the mouse is; Z + Alt+click zooms out; Z + drag still zooms smoothly.", "Undo now covers canvas size changes too."]}, {"v": "0.9.180", "items": ["Make the canvas the size of a placed image: the canvas button on the image's row in Layers, or \u22ef \u203a Canvas \u203a Size.", "Toolbar menus now open above docked panels."]}, {"v": "0.9.179", "items": ["Fixed the little bite at the end of thin pressure lines."]}, {"v": "0.9.178", "items": ["When the size pad floats in its own panel, it leaves the pen settings; close it to bring it back."]}, {"v": "0.9.177", "items": ["No cursor at the pen tip while drawing, just the line. A mouse shows a small dot."]}, {"v": "0.9.176", "items": ["Art brushes: Sumi, Ink pen, Dry brush, Cut paper and Marker, plus Brushes \u203a Brush maker\u2026 to make your own.", "Layers: Edge gives everything on a layer a torn, cut-paper edge. It all exports to After Effects as real shapes."]}, {"v": "0.9.175", "items": ["Editing points: press L to lasso them (Shift adds, Alt takes away).", "The floating toolbar follows your hand when you drag it.", "Fill inside a hole of a same-color shape closes the hole."]}];
 window.VSK_MIN_SHELL=1;window.VSK_DL_URL="https://vectorsketch.github.io/download/Vector-Sketch-beta.zip";
 /* ---- AE Vector Sketch, live: this page runs inside the installed After Effects panel. Everything that touches the computer or
    After Effects goes through the panel (window.parent) as a short request; drawings are stored by the panel, in its folder, as before. ---- */
@@ -2274,8 +2274,10 @@ const skNz2=(x,seed)=>skNz(x,seed)*.7+skNz(x*3.1+11,seed+5)*.3;
 const SKART=new WeakMap();
 function skArtRings(st){const A=skArtParams(st),key=JSON.stringify(A)+'|'+(st.p&&st.p.length)+'|'+(st.sm||0);let c=SKART.get(st);if(c&&c.p===st.p&&c.key===key)return c.r;
   const r=skArtBuild(st,A);SKART.set(st,{p:st.p,key,r});return r;}
-function skArtBuild(st,A){let src;try{src=skSmooth(st);}catch(e){src=null;}if(!src||src.length<2){const p=st.p;src=[];for(let i=0;i+2<p.length;i+=3)src.push([p[i],p[i+1],p[i+2]]);}
-  let Wm=0;for(const q of src)Wm=Math.max(Wm,q[2]||1);Wm=Math.max(.6,Wm);
+function skArtBuild(st,A){let src;try{src=skSmooth(st,true);}/* no point-thinning here: it depends on the whole line, so it would shift the start as the line grows */catch(e){src=null;}if(!src||src.length<2){const p=st.p;src=[];for(let i=0;i+2<p.length;i+=3)src.push([p[i],p[i+1],p[i+2]]);}
+  /* everything is measured in fixed distances from the start, scaled to the brush size the line began with, so what's already
+     laid down never changes as the line gets longer (like real ink) */
+  let Wm=0;for(const q of src)Wm=Math.max(Wm,q[2]||1);Wm=Math.max(.6,A.bw||(st.ab&&st.ab.bw)||Wm);
   /* resample evenly so the edge noise doesn't depend on how fast the line was drawn */
   const step=Math.max(.5,Math.min(Wm/5,4)),P=[];let carry=0;P.push(src[0].slice());
   for(let i=1;i<src.length;i++){const a=src[i-1],b=src[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);let t=step-carry;while(t<=L){const u=t/L;P.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]);t+=step;}carry=L-(t-step);}
@@ -2286,7 +2288,7 @@ function skArtBuild(st,A){let src;try{src=skSmooth(st);}catch(e){src=null;}if(!s
   const NX=new Float32Array(n),NY=new Float32Array(n),HW=new Float32Array(n),CX=new Float32Array(n),CY=new Float32Array(n),nib=(A.ang||0)*Math.PI/180;
   for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)];let tx=b[0]-a[0],ty=b[1]-a[1],d=Math.hypot(tx,ty);if(d<1e-6){tx=1;ty=0;d=1;}tx/=d;ty/=d;NX[i]=-ty;NY[i]=tx;
     const s=S[i];let w=(P[i][2]||Wm)/2;
-    const tin=A.tin*.5*L,tout=A.tout*.5*L;if(tin>0&&s<tin)w*=Math.pow(Math.max(.04,s/tin),.65);if(tout>0&&L-s<tout)w*=Math.pow(Math.max(.03,(L-s)/tout),.75);
+    const tin=A.tin*8*Wm,tout=A.tout*8*Wm;if(tin>0&&s<tin)w*=Math.pow(Math.max(.04,s/tin),.65);if(tout>0&&L-s<tout)w*=Math.pow(Math.max(.03,(L-s)/tout),.75);
     if(A.flat>0){const th=Math.atan2(ty,tx);w*=(1-A.flat)+A.flat*Math.max(.12,Math.abs(Math.sin(th-nib)));}
     if(A.blob>0){const bl=Math.max(Wm*1.2,4);w*=1+A.blob*1.1*Math.exp(-Math.pow(s/bl,2));}
     HW[i]=Math.max(.2,w);const wb=A.wob>0?A.wob*Wm*.6*skNz2(s/(Wm*3+10),seed+7):0;CX[i]=P[i][0]+NX[i]*wb;CY[i]=P[i][1]+NY[i]*wb;}
@@ -2300,9 +2302,9 @@ function skArtBuild(st,A){let src;try{src=skSmooth(st);}catch(e){src=null;}if(!s
     const ring=Lf.concat(cap(b,Lf[Lf.length-1],Rt[Rt.length-1],-1)).concat(Rt.reverse()).concat(cap(a,Rt[Rt.length-1],Lf[0],-1));return ring;};
   if(!(A.dry>0))return [ribbon(0,n-1,-1,1,seed+1)];
   /* dry brush: bristles across the width; each one breaks up more toward the end of the stroke */
-  const K=Math.round(3+A.dry*5),rings=[];
+  const K=Math.round(3+A.dry*5),rings=[],RUN=Wm*45;/* the brush runs dry over about 45 brush-widths */
   for(let j=0;j<K;j++){const c=-1+(2*j+1)/K+(skNz(j*1.7,seed+31)*.25)/K,hw=(1/K)*(1.25-.35*A.dry),u0=c-hw,u1=c+hw,sd=seed+50+j*13;let a=-1;
-    for(let i=0;i<n;i++){const t=S[i]/L,thr=-1.1+A.dry*2.2*Math.pow(t,1.35),on=skNz2(S[i]/(Wm*1.5+6),sd)>thr||t<.06;
+    for(let i=0;i<n;i++){const t=Math.min(1.6,S[i]/RUN),thr=-1.1+A.dry*2.2*Math.pow(t,1.35),on=skNz2(S[i]/(Wm*1.5+6),sd)>thr||S[i]<Wm*2;
       if(on&&a<0)a=i;if((!on||i===n-1)&&a>=0){const b=on?i:i-1;if(b-a>=2)rings.push(ribbon(a,b,u0,u1,sd));a=-1;}}}
   return rings.length?rings:[ribbon(0,n-1,-1,1,seed+1)];}
 /* the torn edge for fills on a rough layer (and their outlines for export) */
@@ -2860,7 +2862,7 @@ function skEditor(){const doc=SKW.doc,inf=!!doc.inf,W=doc.w,H=doc.h,bgc=doc.bg==
       if(res.err){flash(res.err==='line'?'Tap inside a shape, not on a line.':res.err==='open'?'That area isn’t closed. Close the shape (or zoom out so all of it is on screen) and try again.':'Tap inside the drawing.');return;}
       const f={t:'fill',c:skColor(),p:[],r:res.rings,l:doc.cur,seed:[Math.round(x*10)/10,Math.round(y*10)/10]};doc.strokes.push(f);SKW.lastStroke=f;paintTo(base,doc.strokes);SKW.undo.push({type:'add',st:f});SKW.redo.length=0;skSave();skBarSync();return;}
     if(skTool()==='eraser'||e.button===5||(e.buttons&32)){cur={erase:true,removed:[],id:e.pointerId,part:skErasePart(),before:skErasePart()?skSnap():null};eraseAt(e);return;}
-    cur={st:{t:skTool()==='hand'?'pen':skTool()==='blob'?'pen':skTool(),c:skColor(),p:pt(e),l:doc.cur,sm:skSmoothLv(),...(S.skArt&&['pen','marker'].includes(skTool())?{ab:Object.assign({},S.skArt,{seed:Math.floor(Math.random()*1e5)})}:{}),...(skPOOn()==='both'?{pb:skPBNow()}:skPOOn()?{po:skBaseW()}:{})},blob:skTool()==='blob',lag:skLagR(),touch:e.pointerType==='touch',id:e.pointerId,sx:e.clientX,sy:e.clientY};drawLive();
+    cur={st:{t:skTool()==='hand'?'pen':skTool()==='blob'?'pen':skTool(),c:skColor(),p:pt(e),l:doc.cur,sm:skSmoothLv(),...(S.skArt&&['pen','marker'].includes(skTool())?{ab:Object.assign({},S.skArt,{seed:Math.floor(Math.random()*1e5),bw:Math.round(skBaseW(skTool())*100)/100})}:{}),...(skPOOn()==='both'?{pb:skPBNow()}:skPOOn()?{po:skBaseW()}:{})},blob:skTool()==='blob',lag:skLagR(),touch:e.pointerType==='touch',id:e.pointerId,sx:e.clientX,sy:e.clientY};drawLive();
     if(e.pointerType!=='mouse'){const c0=cur;c0.lpd=0;c0.lpx=e.clientX;c0.lpy=e.clientY;c0.lpPen=e.pointerType==='pen';c0.lp=setTimeout(()=>{if(cur!==c0)return;cur=null;S.inking=false;drawLive();ctxAt(c0.sx,c0.sy);},c0.lpPen?1000:550);}});
   /* long-press with a selection tool (pen or finger): the same menu as right-click */
   {let LP=null;live.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!skSelTool()||e.button>0)return;clearTimeout(LP&&LP.t);const sx=e.clientX,sy=e.clientY,c0=cur;
@@ -6280,7 +6282,7 @@ const skAvgW=st=>{let s=0,n=0;for(let i=2;i<st.p.length;i+=3){s+=st.p[i];n++;}re
 /* outline of one stroke as a closed shape, keeping its width changes (like Illustrator's Blob Brush) */
 /* one smoothed center line per stroke, shared by the screen, the stroke export and the outline export.
    Pen and mouse input arrive in tiny pixel steps; a light moving average irons those out, then near-straight points are dropped. */
-function skSmooth(st){const raw=skPts(st);if(st.smp||raw.length<3)return raw;
+function skSmooth(st,keepAll){const raw=skPts(st);if(st.smp||raw.length<3)return raw;
   const L=Math.max(0,Math.min(10,st.sm==null?4:st.sm)),avgW=raw.reduce((a,q)=>a+q[2],0)/raw.length;
   /* 1. space the points evenly along the line, so smoothing works by distance, not by how often the pen reported */
   const d=.75,p=[raw[0].slice()];let carry=0;
@@ -6290,7 +6292,7 @@ function skSmooth(st){const raw=skPts(st);if(st.smp||raw.length<3)return raw;
   if(p.length<3)return p;const n=p.length;
   /* 2. pen pressure jitters from reading to reading: even the width out over a few pixels so it tapers smoothly */
   {const r=Math.max(2,Math.round(3/d));for(let pass=0;pass<2;pass++){const w=p.map(q=>q[2]);for(let i=1;i<n-1;i++){let s=0,c=0;for(let k=-r;k<=r;k++){const j=i+k;if(j<0||j>=n)continue;s+=w[j];c++;}p[i][2]=s/c;}}}
-  if(L<=0)return skRDPW(p,.3);
+  if(L<=0)return keepAll?p:skRDPW(p,.3);
   /* 3. find real corners (sharp turns over a short distance) and keep them sharp */
   const span=Math.max(2,Math.round(2.5/d)),pin=new Uint8Array(n);pin[0]=pin[n-1]=1;
   const cs=new Float32Array(n).fill(1);
@@ -6309,7 +6311,7 @@ function skSmooth(st){const raw=skPts(st);if(st.smp||raw.length<3)return raw;
       const lo=Math.max(seg0,i-r),hi=Math.min(segEnd,i+r),k=Math.min(i-lo,hi-i);/* a symmetric window, so ends don't drift */
       let sx=0,sy=0,c=0;for(let j=i-k;j<=i+k;j++){sx+=p[j][0];sy+=p[j][1];c++;}q[i][0]=sx/c;q[i][1]=sy/c;}
     p.splice(0,n,...q);}
-  return skRDPW(p,Math.max(.25,Math.min(1.5,avgW*.08))*(.5+L*.1));}
+  return keepAll?p:skRDPW(p,Math.max(.25,Math.min(1.5,avgW*.08))*(.5+L*.1));}
 /* simplification that also keeps points where the pressure width changes */
 function skRDPW(pts,eps){if(pts.length<3)return pts;const keep=new Uint8Array(pts.length);keep[0]=keep[pts.length-1]=1;const st=[[0,pts.length-1]];
   while(st.length){const [a,b]=st.pop();let md=0,mi=-1;const A=pts[a],B=pts[b],dx=B[0]-A[0],dy=B[1]-A[1],L2=dx*dx+dy*dy;
