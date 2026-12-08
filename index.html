@@ -232,19 +232,26 @@ html:root #app :is(.steps li, .calnote){line-height:1.5}
 :root.warm{--cell:var(--sheet)}
 .wkh1{white-space:nowrap}
 @media (max-width:600px){.wkh1{font-size:clamp(2.6rem,15vw,5rem)!important}}
+.wb{position:absolute;box-sizing:border-box;border:1.5px solid var(--ink);border-radius:6px;padding:2px 4px;background:var(--paper);overflow:hidden;font-size:.82rem;line-height:1.2;display:flex;flex-direction:column;cursor:default;z-index:3}
+.wb.dragging{z-index:9;cursor:grabbing;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:.95}
+.wb.live{background:var(--ink);color:var(--paper)}
+:root.warm .wb.live{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media (max-width:699px){.wb{font-size:.7rem;padding:1px 2px}}
 :root{--nowc:#D91E2E}
 :root.inv{--nowc:#FF5A5F}
 :root.warm{--nowc:#B3121F}
 :root{--ct0:#111111;--ct1:#C5C5C5;--ct2:#595959;--ct3:#FFFFFF;--ct4:#353535;--ct5:#A1A1A1;--ct6:#7D7D7D;--ct7:#E9E9E9;--ctt0:#fff;--ctt1:#111;--ctt2:#fff;--ctt3:#111;--ctt4:#fff;--ctt5:#111;--ctt6:#fff;--ctt7:#111;--ctedge:#111}
 :root.inv{--ct0:#F2F2F2;--ct1:#3A3A3A;--ct2:#A6A6A6;--ct3:#000000;--ct4:#CACACA;--ct5:#5E5E5E;--ct6:#828282;--ct7:#1A1A1A;--ctt0:#111;--ctt1:#fff;--ctt2:#111;--ctt3:#fff;--ctt4:#111;--ctt5:#fff;--ctt6:#111;--ctt7:#fff;--ctedge:#F2F2F2}
 :root.warm{--ct0:#EE7A7A;--ct1:#2A2A2B;--ct2:#E3D3CB;--ct3:#6E6460;--ct4:#4A403C;--ct5:#B9AAA1;--ct6:#FFFFFF;--ct7:#8C7F7A;--ctt0:#2A2A2B;--ctt1:#EFEBE7;--ctt2:#2A2A2B;--ctt3:#fff;--ctt4:#fff;--ctt5:#2A2A2B;--ctt6:#2A2A2B;--ctt7:#fff;--ctedge:#2A2A2B}
-html:root #app :is(.cell .ln.ev).ct.ct.ct:not(.live){background:var(--ctc)!important;color:var(--ctx)!important;border-color:var(--ctedge)!important;box-shadow:none!important}
-html:root #app :is(.cell .ln.ev).ct.ct.ct:not(.live) :is(span, div, b, .tm, .ti, .mt){color:inherit!important}
+html:root #app :is(.wb, .cell .ln.ev).ct.ct.ct:not(.live){background:var(--ctc)!important;color:var(--ctx)!important;border-color:var(--ctedge)!important;box-shadow:none!important}
+html:root #app :is(.wb, .cell .ln.ev).ct.ct.ct:not(.live) :is(span, div, b, .tm, .ti, .mt){color:inherit!important}
 html:root #app .cell .ln.ev.ct.ct.ct{padding:0 .3rem!important;border-radius:4px;margin-top:1px}
 html:root #app .cell.today .ln.ev.ct.ct.ct,html:root #app .cell.sel .ln.ev.ct.ct.ct{outline:1px solid var(--paper)}
+html:root:root:root #app :is(.wb).ct.ct.ct.ct.ct:not(.live){background:var(--ctc)!important;color:var(--ctx)!important}
 :root{--pk-task:#FFFFFF;--pk-taskx:#111;--pk-rt:#FFFFFF;--pk-rtbar:#111;--pk-rtx:#111;--pk-sug:#ECECEC;--pk-sugx:#111;--pk-edge:#111}
 :root.inv{--pk-task:#000000;--pk-taskx:#F2F2F2;--pk-rt:#000000;--pk-rtbar:#F2F2F2;--pk-rtx:#F2F2F2;--pk-sug:#1C1C1C;--pk-sugx:#F2F2F2;--pk-edge:#F2F2F2}
 :root.warm{--pk-rtbar:transparent;--pk-task:#E3D3CB;--pk-taskx:#2A2A2B;--pk-rt:#B9AAA1;--pk-rtx:#2A2A2B;--pk-sug:#E6DCCB;--pk-sugx:#2A2A2B;--pk-edge:#2A2A2B}
+html:root:root:root #app :is(.wb):not(.ct):not(.ct):not(.ct):not(.live) :is(span, div, b){color:inherit!important}
 :root{--pk-hatch:color-mix(in srgb,var(--ink) 38%,var(--paper))}
 @keyframes mfanin{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 :root.bright{--paper:#F4F5F7;--sheet:#FFFFFF;--ink:#23374A;--graphite:#6C7B88;--rule:#DCE1E6;--nonphoto:#E7EAEE;--grid:#E4E7EB;--accent:#2196F3;--dot:#C9D0D7;--shadow:rgba(35,55,74,.08);
@@ -252,13 +259,15 @@ html:root #app .cell.today .ln.ev.ct.ct.ct,html:root #app .cell.sel .ln.ev.ct.ct
   --ctt0:#fff;--ctt1:#23374A;--ctt2:#fff;--ctt3:#23374A;--ctt4:#fff;--ctt5:#23374A;--ctt6:#23374A;--ctt7:#23374A;--ctedge:transparent;
   --pk-task:#FFFFFF;--pk-taskx:#23374A;--pk-rt:#E7EAEE;--pk-rtx:#23374A;--pk-rtbar:#2D5574;--pk-sug:#FFF6C7;--pk-sugx:#23374A;--pk-edge:#2D5574;--pk-hatch:#C9D0D7;--nowc:#F26B5B}
 :root.bright body{background:var(--paper)}
-html:root.bright #app :is(.cell .ln.ev).ct{border-radius:6px}
+html:root.bright #app :is(.wb, .cell .ln.ev).ct{border-radius:6px}
 html:root.bright[data-tab="sketch"]{--tabc:#FFC107;--tabx:#23374A;--tabap:#fff}
 html:root.bright #app nav.tabs{border-color:transparent!important;gap:4px}
 html:root.bright{--tabc:#2D5574;--tabx:#fff;--tabap:#FFE600}
 .subs{margin:.35rem 0 .2rem;display:flex;flex-direction:column;gap:.2rem}
 .sub{display:flex;align-items:center;gap:.5rem;font-size:.95rem}
 body.spacegrab.grabbing,body.spacegrab.grabbing *{cursor:grabbing!important;user-select:none}
+html:root:root:root #app :is(.wb).ct.ct.ct.ct.ct.ct:not(.live){border:1.5px solid var(--ctedge)!important;box-shadow:none!important;background-image:none!important}
+html:root.bright:root:root #app :is(.wb).ct.ct.ct.ct.ct.ct:not(.live){border-color:transparent!important}
 .cell .dots{display:none;gap:3px;flex-wrap:wrap;margin-top:2px}
 .cell .dots i{width:7px;height:7px;border-radius:50%;background:var(--ctc,var(--ink));display:block}
 @media (max-width:600px){html:root #app .cell .dots{display:flex}}
@@ -287,6 +296,7 @@ body.spacegrab.grabbing,body.spacegrab.grabbing *{cursor:grabbing!important;user
 :root{--nwov:var(--ink)}
 :root.bright{--nwov:#E5484D}
 :root.warm{--nwov:#C24E4E}
+html:root:root:root:root #app :is(.wb).bk.bk.bk{background-image:radial-gradient(circle,color-mix(in srgb,currentColor 20%,transparent) .85px,transparent 1.1px)!important;background-size:6px 6px!important}
 .sotd{border:2px solid var(--ink);border-radius:14px;padding:16px 18px;margin:0 0 18px;background:var(--sheet,var(--paper));display:flex;flex-direction:column;gap:10px}
 html:root.bright{--jnew:#F26B5B}
 html:root.warm{--jnew:#E0606A}
@@ -1285,6 +1295,19 @@ html.skdark .sknamecv .skname{color:#e8ecef}
 .skbar.float .skgrip{padding:6px 8px;font-size:1.25rem}
 .skbar.float.skbardrag{transition:none!important;cursor:grabbing}
 
+/* brush maker */
+.skartfloat{width:340px}
+.skartp{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 6px}
+.skartp .skchip{border:1px solid var(--rule,#ccc);background:none;border-radius:999px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--ink)}
+.skartp .skchip.on{background:var(--ink);color:var(--sheet,#fff);border-color:var(--ink)}
+.skartpvw{border:1px solid var(--rule,#ddd);border-radius:10px;display:grid;place-items:center;padding:4px;background:var(--sheet,#fff)}
+.skarts{display:grid;grid-template-columns:96px 1fr 48px;align-items:center;gap:8px;font-size:.8rem;padding:2px 0}
+.skarts b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.skartb{display:flex;gap:8px;justify-content:flex-end;padding-top:8px}
+.skartb .btn.on{background:var(--ink);color:var(--sheet,#fff)}
+/* layer edge */
+.skedge{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.skedge input{flex:1;min-width:60px}.skedgel{font-size:.75rem;opacity:.7}.skedge b{font-size:.75rem;font-weight:600;min-width:34px}
+
 /* Vector Sketch (beta) extras */
 .vskbadge{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sheet,#fff);color:var(--ink,#23374A);box-shadow:0 2px 10px rgba(0,0,0,.12);font:600 12px/1 'Red Hat Display',system-ui,sans-serif}
 .vskbadge .vskb{padding:0 8px;opacity:.6;font-weight:800;letter-spacing:.02em}
@@ -1311,7 +1334,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.175";
+window.VSKVER="0.9.176";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1381,7 +1404,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261208125840',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261208130344',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -2265,14 +2288,110 @@ function skOnionPaint(ctx){const n=S.skOnionOn?(S.skOnion||1):0;if(!n||!SKW||SKW
     if(arr.length){const c2=o.getContext('2d');c2.setTransform(1,0,0,1,0,0);c2.clearRect(0,0,o.width,o.height);c2.setTransform(ctx.getTransform());skPaintDoc(c2,Object.assign({},d,{strokes:arr.map(st=>ghost(st,col))}),1);
       ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=.42;ctx.drawImage(o,0,0);ctx.restore();}}}
 let SKISOPAINT=false;
-function skPaintDoc(ctx,d,s){SKMCTX=skMaskMap(d.strokes);const iso=SKISOPAINT&&SKW&&SKW.iso&&d===SKW.doc,solo=SKISOPAINT&&SKW&&SKW.solo&&d===SKW.doc?SKW.solo:null;for(const g of skByLayer(d)){if(solo&&g.l.id!==solo)continue;const op=g.l.op==null?1:g.l.op,bm=g.l.bm&&g.l.bm!=='normal'?g.l.bm:null;if(op<=0)continue;
+/* ---------- art brushes: every look is real vector shape (it bakes into After Effects as filled paths) ----------
+   st.ab = {flat 0..1 (round → chisel), ang (nib angle, degrees), tin/tout (taper at the start / end, share of the line), blob (ink pooled at the start),
+            dry (dry brush: the stroke splits into bristles that break up toward the end), rough (torn edge amount), rsz (edge bite size, px), wob (hand wobble), seed}
+   A layer's edge style (layer.edge = {r, s}) roughens everything on it: lines become art strokes, fills get the same torn edge. */
+const SK_ART_DEF={flat:0,ang:35,tin:.15,tout:.3,blob:0,dry:0,rough:0,rsz:6,wob:0};
+const SK_ART_PRESETS=[
+  ['Sumi',{flat:.7,ang:35,tin:.12,tout:.55,blob:.55,dry:.3,rough:.15,rsz:6,wob:.1}],
+  ['Ink pen',{flat:0,ang:35,tin:.2,tout:.35,blob:.2,dry:0,rough:.06,rsz:3,wob:.05}],
+  ['Dry brush',{flat:.35,ang:20,tin:.08,tout:.3,blob:0,dry:.85,rough:.3,rsz:5,wob:.12}],
+  ['Cut paper',{flat:0,ang:0,tin:0,tout:0,blob:0,dry:0,rough:.6,rsz:10,wob:.25}],
+  ['Marker',{flat:.85,ang:45,tin:0,tout:.04,blob:0,dry:0,rough:.05,rsz:4,wob:0}]];
+let SKEDGE=undefined,SKEDOC=null,SKEDT=0;
+/* exports work outside the painter: they say which drawing's layers to read edges from (cleared right after) */
+function skEdocSet(d){SKEDOC=d;clearTimeout(SKEDT);SKEDT=setTimeout(()=>{SKEDOC=null;},0);}
+const skLayerOf=(d,st)=>{if(!d||!d.layers)return null;const id=st.l||(d.layers[0]&&d.layers[0].id);return d.layers.find(l=>l.id===id)||null;};
+function skEdgeOf(st){if(SKEDGE!==undefined)return SKEDGE;const d=SKEDOC||(SKW&&SKW.doc);const L=skLayerOf(d,st);return L&&L.edge&&L.edge.r>0?L.edge:null;}
+const skIsArt=st=>!!(st&&!skIsFill(st)&&st.p&&st.p.length>=6&&!st.vp&&(st.t==='pen'||st.t==='marker')&&(st.ab||skEdgeOf(st)));
+function skArtParams(st){const E=skEdgeOf(st),A=Object.assign({},SK_ART_DEF,st.t==='marker'&&!st.ab?{flat:0,tin:0,tout:0}:null,st.ab||{tin:0,tout:0});
+  if(E){A.rough=Math.max(A.rough||0,E.r);A.rsz=E.s||A.rsz;}return A;}
+/* smooth 1-D noise, -1..1, the same every time for the same seed */
+function skNz(x,seed){const h=i=>{let n=(i*374761393+seed*668265263)|0;n=(n^(n>>>13))*1274126177|0;return ((n^(n>>>16))&0xffff)/32767.5-1;};
+  const i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return h(i)*(1-u)+h(i+1)*u;}
+const skNz2=(x,seed)=>skNz(x,seed)*.7+skNz(x*3.1+11,seed+5)*.3;
+const SKART=new WeakMap();
+function skArtRings(st){const A=skArtParams(st),key=JSON.stringify(A)+'|'+(st.p&&st.p.length)+'|'+(st.sm||0);let c=SKART.get(st);if(c&&c.p===st.p&&c.key===key)return c.r;
+  const r=skArtBuild(st,A);SKART.set(st,{p:st.p,key,r});return r;}
+function skArtBuild(st,A){let src;try{src=skSmooth(st);}catch(e){src=null;}if(!src||src.length<2){const p=st.p;src=[];for(let i=0;i+2<p.length;i+=3)src.push([p[i],p[i+1],p[i+2]]);}
+  let Wm=0;for(const q of src)Wm=Math.max(Wm,q[2]||1);Wm=Math.max(.6,Wm);
+  /* resample evenly so the edge noise doesn't depend on how fast the line was drawn */
+  const step=Math.max(.5,Math.min(Wm/5,4)),P=[];let carry=0;P.push(src[0].slice());
+  for(let i=1;i<src.length;i++){const a=src[i-1],b=src[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);let t=step-carry;while(t<=L){const u=t/L;P.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]);t+=step;}carry=L-(t-step);}
+  const last=src[src.length-1];if(Math.hypot(last[0]-P[P.length-1][0],last[1]-P[P.length-1][1])>step*.3)P.push(last.slice());
+  const n=P.length,seed=(A.seed!=null?A.seed:(st.ab&&st.ab.seed))||((String(st.id||'s').split('').reduce((h,c)=>h*31+c.charCodeAt(0)|0,7))>>>0)%100000;
+  if(n<2){const o=[];const R=Math.max(.5,(P[0][2]||1)/2);for(let k=0;k<12;k++){const a=k/12*Math.PI*2;o.push([P[0][0]+Math.cos(a)*R,P[0][1]+Math.sin(a)*R]);}return [o];}
+  const S=new Float32Array(n);for(let i=1;i<n;i++)S[i]=S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);const L=S[n-1]||1;
+  const NX=new Float32Array(n),NY=new Float32Array(n),HW=new Float32Array(n),CX=new Float32Array(n),CY=new Float32Array(n),nib=(A.ang||0)*Math.PI/180;
+  for(let i=0;i<n;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)];let tx=b[0]-a[0],ty=b[1]-a[1],d=Math.hypot(tx,ty);if(d<1e-6){tx=1;ty=0;d=1;}tx/=d;ty/=d;NX[i]=-ty;NY[i]=tx;
+    const s=S[i];let w=(P[i][2]||Wm)/2;
+    const tin=A.tin*.5*L,tout=A.tout*.5*L;if(tin>0&&s<tin)w*=Math.pow(Math.max(.04,s/tin),.65);if(tout>0&&L-s<tout)w*=Math.pow(Math.max(.03,(L-s)/tout),.75);
+    if(A.flat>0){const th=Math.atan2(ty,tx);w*=(1-A.flat)+A.flat*Math.max(.12,Math.abs(Math.sin(th-nib)));}
+    if(A.blob>0){const bl=Math.max(Wm*1.2,4);w*=1+A.blob*1.1*Math.exp(-Math.pow(s/bl,2));}
+    HW[i]=Math.max(.2,w);const wb=A.wob>0?A.wob*Wm*.6*skNz2(s/(Wm*3+10),seed+7):0;CX[i]=P[i][0]+NX[i]*wb;CY[i]=P[i][1]+NY[i]*wb;}
+  const rz=Math.max(1,A.rsz||6),rough=A.rough||0;
+  const edge=(i,side,sd)=>rough>0?rough*.45*(HW[i]+Wm*.25)*skNz2(S[i]/rz,sd):0;
+  /* one ribbon from sample a to b, across part [u0,u1] of the width (-1..1) */
+  const ribbon=(a,b,u0,u1,sd)=>{const Lf=[],Rt=[];for(let i=a;i<=b;i++){const w=HW[i],e1=edge(i,1,sd),e2=edge(i,-1,sd+1),o1=u1*w+e1,o0=u0*w-e2;
+      Lf.push([CX[i]+NX[i]*o1,CY[i]+NY[i]*o1]);Rt.push([CX[i]+NX[i]*o0,CY[i]+NY[i]*o0]);}
+    const cap=(i,from,to,dir)=>{const out=[],m=[(from[0]+to[0])/2,(from[1]+to[1])/2],R=Math.hypot(from[0]-to[0],from[1]-to[1])/2;if(R<.4)return out;
+      const a0=Math.atan2(from[1]-m[1],from[0]-m[0]);for(let k=1;k<6;k++){const a=a0+dir*k/6*Math.PI,rr=R*(1+(rough>0?rough*.3*skNz(k+i*.37,sd+9):0));out.push([m[0]+Math.cos(a)*rr,m[1]+Math.sin(a)*rr]);}return out;};
+    const ring=Lf.concat(cap(b,Lf[Lf.length-1],Rt[Rt.length-1],-1)).concat(Rt.reverse()).concat(cap(a,Rt[Rt.length-1],Lf[0],-1));return ring;};
+  if(!(A.dry>0))return [ribbon(0,n-1,-1,1,seed+1)];
+  /* dry brush: bristles across the width; each one breaks up more toward the end of the stroke */
+  const K=Math.round(3+A.dry*5),rings=[];
+  for(let j=0;j<K;j++){const c=-1+(2*j+1)/K+(skNz(j*1.7,seed+31)*.25)/K,hw=(1/K)*(1.25-.35*A.dry),u0=c-hw,u1=c+hw,sd=seed+50+j*13;let a=-1;
+    for(let i=0;i<n;i++){const t=S[i]/L,thr=-1.1+A.dry*2.2*Math.pow(t,1.35),on=skNz2(S[i]/(Wm*1.5+6),sd)>thr||t<.06;
+      if(on&&a<0)a=i;if((!on||i===n-1)&&a>=0){const b=on?i:i-1;if(b-a>=2)rings.push(ribbon(a,b,u0,u1,sd));a=-1;}}}
+  return rings.length?rings:[ribbon(0,n-1,-1,1,seed+1)];}
+/* the torn edge for fills on a rough layer (and their outlines for export) */
+const SKFR=new WeakMap();
+function skFillR(st){const E=skEdgeOf(st);if(!E||!(E.r>0)||!st.r)return st.r;const key=E.r+'|'+E.s;let c=SKFR.get(st);if(c&&c.r0===st.r&&c.key===key)return c.r;
+  const seed=((String(st.id||'f').split('').reduce((h,c)=>h*31+c.charCodeAt(0)|0,3))>>>0)%100000,rz=Math.max(1,E.s||6);
+  const out=st.r.map((r,ri)=>{if(r.length<6)return r;const pts=[];for(let i=0;i<r.length;i+=2)pts.push([r[i],r[i+1]]);const step=Math.max(.6,rz/4),Q=[];
+    for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],L=Math.hypot(b[0]-a[0],b[1]-a[1]);const m=Math.max(1,Math.ceil(L/step));for(let k=0;k<m;k++)Q.push([a[0]+(b[0]-a[0])*k/m,a[1]+(b[1]-a[1])*k/m]);}
+    let s=0;const o=[];for(let i=0;i<Q.length;i++){const a=Q[(i-1+Q.length)%Q.length],b=Q[(i+1)%Q.length];let tx=b[0]-a[0],ty=b[1]-a[1],d=Math.hypot(tx,ty)||1;if(i)s+=Math.hypot(Q[i][0]-Q[i-1][0],Q[i][1]-Q[i-1][1]);
+      const off=E.r*rz*.55*skNz2(s/rz,seed+ri*17);o.push(Q[i][0]-ty/d*off,Q[i][1]+tx/d*off);}return o;});
+  SKFR.set(st,{r0:st.r,key,r:out});return out;}
+/* a layer's edge style: everything on it gets a torn, hand-cut edge (lines and fills alike); bakes into exports as real shape */
+function skLayerEdgeRow(l){const E=l.edge||{r:0,s:8},lab=h('b',null,Math.round((E.r||0)*100)+'%'),lab2=h('b',null,Math.round(E.s||8)+' px');
+  const live=(o)=>{l.edge=Object.assign({},E,l.edge||{},o);SKW.repaint&&SKW.repaint();};
+  const commit=()=>{const v=Object.assign({},l.edge||E);skLayerAct(d=>{const x=d.layers.find(y=>y.id===l.id);if(!x)return;if(!(v.r>0))delete x.edge;else x.edge={r:Math.round(v.r*100)/100,s:Math.round(v.s||8)};});};
+  return h('div',{class:'sklop skedge',title:'Rough edge for everything on this layer (lines and fills); it exports as real shape'},
+    h('span',{class:'skedgel'},'Edge'),h('input',{type:'range',min:'0',max:'100',step:'5',value:String(Math.round((E.r||0)*100)),'aria-label':'Layer edge roughness',oninput:e=>{live({r:+e.target.value/100});lab.textContent=e.target.value+'%';},onchange:commit}),lab,
+    (E.r>0)?[h('span',{class:'skedgel'},'Bite'),h('input',{type:'range',min:'1',max:'30',step:'1',value:String(Math.round(E.s||8)),'aria-label':'Edge bite size',oninput:e=>{live({s:+e.target.value});lab2.textContent=e.target.value+' px';},onchange:commit}),lab2]:null);}
+/* the brush maker: presets, sliders, live preview; Use draws with it, Save adds it to your brushes */
+const skArtNow=()=>S.skArt?Object.assign({},SK_ART_DEF,S.skArt):null;
+function skArtPreview(A,W,H,w){const dpr=Math.min(2,devicePixelRatio||1),cv=h('canvas',{width:String(W*dpr),height:String(H*dpr),class:'skbrcv'});cv.style.width=W+'px';cv.style.height=H+'px';
+  requestAnimationFrame(()=>{try{const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);const mw=Math.min(w||14,H*.45),p=[],N=60;
+    for(let i=0;i<=N;i++){const t=i/N,x=10+t*(W-20),y=H/2+Math.sin(t*Math.PI*1.6+.3)*(H/2-mw-4)*.8;p.push(x,y,mw*(.55+.45*Math.sin(Math.PI*t)));}
+    const ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#222';skPaint(ctx,{t:'pen',c:ink,p,sm:0,l:'x',id:'prev',ab:Object.assign({seed:7},A||{})},1);}catch(e){}});return cv;}
+function skArtMakerView(){if(!S.skArtOpen||!SKW)return null;if(!S.skArtPos)S.skArtPos={x:Math.max(8,innerWidth-680),y:90};
+  const A=Object.assign({},SK_ART_DEF,S.skArtEd||S.skArt||SK_ART_PRESETS[0][1]),set=o=>{S.skArtEd=Object.assign({},A,o);if(S.skArt)S.skArt=Object.assign({},S.skArtEd);saveUI();render();};
+  const sl=(k,label,min,max,step,fmt)=>h('label',{class:'skarts'},h('span',null,label),h('input',{type:'range',min:String(min),max:String(max),step:String(step),value:String(A[k]),'aria-label':label,
+      oninput:e=>{A[k]=+e.target.value;const pv=document.querySelector('.skartpv');if(pv){const nc=skArtPreview(A,300,86,18);pv.replaceWith(nc);nc.classList.add('skartpv');}const v=e.target.parentElement.querySelector('b');if(v)v.textContent=fmt?fmt(A[k]):Math.round(A[k]*100)+'%';},
+      onchange:()=>set({[k]:A[k]})}),h('b',null,fmt?fmt(A[k]):Math.round(A[k]*100)+'%'));
+  const pv=skArtPreview(A,300,86,18);pv.classList.add('skartpv');
+  const presets=h('div',{class:'skartp'},SK_ART_PRESETS.map(([n,o])=>h('button',{class:'skchip'+(JSON.stringify(Object.assign({},SK_ART_DEF,o))===JSON.stringify(A)?' on':''),onclick:()=>set(Object.assign({},SK_ART_DEF,o))},n)));
+  const on=!!S.skArt;
+  const body=[presets,h('div',{class:'skartpvw'},pv),
+    h('div',{class:'skgh'},'Tip'),sl('flat','Round → flat',0,1,.05),sl('ang','Nib angle',0,180,5,v=>Math.round(v)+'°'),
+    h('div',{class:'skgh'},'Shape'),sl('tin','Taper start',0,1,.05),sl('tout','Taper end',0,1,.05),sl('blob','Ink blob',0,1,.05),sl('wob','Wobble',0,1,.05),
+    h('div',{class:'skgh'},'Edge'),sl('dry','Dry brush',0,1,.05),sl('rough','Rough edge',0,1,.05),sl('rsz','Bite size',1,30,1,v=>Math.round(v)+' px'),
+    h('div',{class:'skartb'},
+      h('button',{class:'btn sm'+(on?' on':''),title:on?'Draw plain lines again':'Draw with this brush (Pen and Marker)',onclick:()=>{if(on){S.skArt=null;flash('Plain lines');}else{S.skArt=Object.assign({},A);if(!['pen','marker'].includes(skTool()))skSetTool('pen');flash('Drawing with the art brush');}saveUI();render();}},on?'Stop using':'Use'),
+      h('button',{class:'btn sm',title:'Save as a brush in your Brushes list',onclick:()=>{const L=skBrSaved(),pn=(SK_ART_PRESETS.find(([n,o])=>JSON.stringify(Object.assign({},SK_ART_DEF,o))===JSON.stringify(A))||[])[0];const b=Object.assign(skBrNow(),{t:'pen',ab:Object.assign({},A),id:'b'+skNewId(),n:pn||('Art brush '+(L.length+1))});skBrSave(L.concat([b]));S.skBrRen=b.id;S.skBrOpen=true;render();flash('Saved to Brushes');}},'Save as brush'))];
+  return skFloatPanel('skartfloat','Brush maker',S.skArtPos,'artmk',body,[h('button',{class:'sklb',title:'Close the brush maker','aria-label':'Close the brush maker',onclick:()=>{S.skArtOpen=false;saveUI();render();}},skIcoL('x'))]);}
+function skPaintDoc(ctx,d,s){try{skPaintDoc0(ctx,d,s);}finally{SKEDGE=undefined;}}
+function skPaintDoc0(ctx,d,s){SKMCTX=skMaskMap(d.strokes);const iso=SKISOPAINT&&SKW&&SKW.iso&&d===SKW.doc,solo=SKISOPAINT&&SKW&&SKW.solo&&d===SKW.doc?SKW.solo:null;for(const g of skByLayer(d)){if(solo&&g.l.id!==solo)continue;SKEDGE=g.l.edge&&g.l.edge.r>0?g.l.edge:null;const op=g.l.op==null?1:g.l.op,bm=g.l.bm&&g.l.bm!=='normal'?g.l.bm:null;if(op<=0)continue;
   if(op>=.999&&!bm){for(const st of g.strokes){if(iso&&!skInIso(st)){ctx.save();ctx.globalAlpha*=.28;skPaint(ctx,st,s);ctx.restore();}else skPaint(ctx,st,s);}continue;}
   const cv=ctx.canvas;if(!SKOFF)SKOFF=document.createElement('canvas');const o=SKOFF;if(o.width!==cv.width||o.height!==cv.height){o.width=cv.width;o.height=cv.height;}
   const c2=o.getContext('2d');c2.setTransform(1,0,0,1,0,0);c2.clearRect(0,0,o.width,o.height);c2.setTransform(ctx.getTransform());for(const st of g.strokes){if(iso&&!skInIso(st)){c2.save();c2.globalAlpha*=.28;skPaint(c2,st,s);c2.restore();}else skPaint(c2,st,s);}
   ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=op;if(bm)ctx.globalCompositeOperation=bm;ctx.drawImage(o,0,0);ctx.restore();}}
 /* within a layer, bucket fills sit under the lines (so they tuck under their outlines), except fills you've restacked by hand (ov), which stay where you put them */
 const skOrder=list=>{const f=[],o=[];for(const st of list)(skIsFill(st)&&!st.ov?f:o).push(st);return f.concat(o);};
-function skFillPath(ctx,st,s){ctx.beginPath();for(const r of st.r){if(r.length<6)continue;ctx.moveTo(r[0]*s,r[1]*s);for(let i=2;i<r.length;i+=2)ctx.lineTo(r[i]*s,r[i+1]*s);ctx.closePath();}}
+function skFillPath(ctx,st,s){ctx.beginPath();for(const r of skFillR(st)){if(r.length<6)continue;ctx.moveTo(r[0]*s,r[1]*s);for(let i=2;i<r.length;i+=2)ctx.lineTo(r[i]*s,r[i+1]*s);ctx.closePath();}}
 const skVar=st=>{for(let i=5;i<st.p.length;i+=3)if(Math.abs(st.p[i]-st.p[2])>.05)return true;return false;};
 /* finished strokes are drawn from the same smoothed line the exports use, so the screen matches the files */
 const SKSM=new WeakMap(),SKLIVE=new WeakSet();
@@ -2391,7 +2510,8 @@ function skRibbon(ctx,p,s){const n=p.length/3;if(n<2)return;const X=i=>p[i*3]*s,
   const cap=(i,a0)=>{ctx.arc(X(i),Y(i),W[i],a0,a0+Math.PI,false);};
   ctx.beginPath();side(L,true);{const e=n-1,a=Math.atan2(L[e][1]-Y(e),L[e][0]-X(e));cap(e,a);}side(R.slice().reverse(),false);{const a=Math.atan2(R[0][1]-Y(0),R[0][0]-X(0));cap(0,a);}ctx.closePath();
   const fs=ctx.fillStyle;ctx.fillStyle=ctx.strokeStyle;ctx.fill('nonzero');ctx.fillStyle=fs;}
-function skPaint0(ctx,st,s){if((st.po||st.pb)&&st.t==='pen'&&!st.vp&&st.p&&st.p.length>=3&&!skIsFill(st)){skPaintOp(ctx,st,s);return;}if(st.t==='sfill'){const p=st.p;if(!p||p.length<6)return;ctx.save();ctx.fillStyle=skCol(ctx,st,s);ctx.globalAlpha*=.85;ctx.beginPath();ctx.moveTo(p[0]*s,p[1]*s);for(let i=3;i<p.length;i+=3)ctx.lineTo(p[i]*s,p[i+1]*s);ctx.closePath();ctx.fill();ctx.restore();return;}
+function skPaint0(ctx,st,s){if(skIsArt(st)){const R=skArtRings(st);ctx.save();ctx.fillStyle=skCol(ctx,st,s);ctx.globalAlpha*=st.t==='hl'?SK_HL_ALPHA:1;ctx.beginPath();for(const ring of R){if(ring.length<3)continue;ctx.moveTo(ring[0][0]*s,ring[0][1]*s);for(let i=1;i<ring.length;i++)ctx.lineTo(ring[i][0]*s,ring[i][1]*s);ctx.closePath();}ctx.fill('nonzero');ctx.restore();return;}
+  if((st.po||st.pb)&&st.t==='pen'&&!st.vp&&st.p&&st.p.length>=3&&!skIsFill(st)){skPaintOp(ctx,st,s);return;}if(st.t==='sfill'){const p=st.p;if(!p||p.length<6)return;ctx.save();ctx.fillStyle=skCol(ctx,st,s);ctx.globalAlpha*=.85;ctx.beginPath();ctx.moveTo(p[0]*s,p[1]*s);for(let i=3;i<p.length;i+=3)ctx.lineTo(p[i]*s,p[i+1]*s);ctx.closePath();ctx.fill();ctx.restore();return;}
   /* a closed pen path's own fill, under its stroke; with the stroke off only the fill shows */
   if(st.pf&&st.vp&&!st.r&&skPClosed(st)){const p=st.p;ctx.save();ctx.fillStyle=skFCol(ctx,st,s);ctx.beginPath();ctx.moveTo(p[0]*s,p[1]*s);for(let i=3;i<p.length;i+=3)ctx.lineTo(p[i]*s,p[i+1]*s);ctx.closePath();ctx.fill('nonzero');ctx.restore();if(st.ns)return;}
   if(st.t==='pen'&&!SKLIVE.has(st)&&!SKMOVING.has(st)&&st.p.length>=9&&skVar(st)&&(skAvgW(st)>=2.2||skTapered(st))&&skPolyLib()){ctx.save();ctx.fillStyle=skCol(ctx,st,s);ctx.beginPath();
@@ -2776,7 +2896,7 @@ function skEditor(){const doc=SKW.doc,inf=!!doc.inf,W=doc.w,H=doc.h,bgc=doc.bg==
       if(res.err){flash(res.err==='line'?'Tap inside a shape, not on a line.':res.err==='open'?'That area isn’t closed. Close the shape (or zoom out so all of it is on screen) and try again.':'Tap inside the drawing.');return;}
       const f={t:'fill',c:skColor(),p:[],r:res.rings,l:doc.cur,seed:[Math.round(x*10)/10,Math.round(y*10)/10]};doc.strokes.push(f);SKW.lastStroke=f;paintTo(base,doc.strokes);SKW.undo.push({type:'add',st:f});SKW.redo.length=0;skSave();skBarSync();return;}
     if(skTool()==='eraser'||e.button===5||(e.buttons&32)){cur={erase:true,removed:[],id:e.pointerId,part:skErasePart(),before:skErasePart()?skSnap():null};eraseAt(e);return;}
-    cur={st:{t:skTool()==='hand'?'pen':skTool()==='blob'?'pen':skTool(),c:skColor(),p:pt(e),l:doc.cur,sm:skSmoothLv(),...(skPOOn()==='both'?{pb:skPBNow()}:skPOOn()?{po:skBaseW()}:{})},blob:skTool()==='blob',lag:skLagR(),touch:e.pointerType==='touch',id:e.pointerId,sx:e.clientX,sy:e.clientY};drawLive();
+    cur={st:{t:skTool()==='hand'?'pen':skTool()==='blob'?'pen':skTool(),c:skColor(),p:pt(e),l:doc.cur,sm:skSmoothLv(),...(S.skArt&&['pen','marker'].includes(skTool())?{ab:Object.assign({},S.skArt,{seed:Math.floor(Math.random()*1e5)})}:{}),...(skPOOn()==='both'?{pb:skPBNow()}:skPOOn()?{po:skBaseW()}:{})},blob:skTool()==='blob',lag:skLagR(),touch:e.pointerType==='touch',id:e.pointerId,sx:e.clientX,sy:e.clientY};drawLive();
     if(e.pointerType!=='mouse'){const c0=cur;c0.lpd=0;c0.lpx=e.clientX;c0.lpy=e.clientY;c0.lpPen=e.pointerType==='pen';c0.lp=setTimeout(()=>{if(cur!==c0)return;cur=null;S.inking=false;drawLive();ctxAt(c0.sx,c0.sy);},c0.lpPen?1000:550);}});
   /* long-press with a selection tool (pen or finger): the same menu as right-click */
   {let LP=null;live.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!skSelTool()||e.button>0)return;clearTimeout(LP&&LP.t);const sx=e.clientX,sy=e.clientY,c0=cur;
@@ -3188,7 +3308,7 @@ function skBlobCommit(st){skBlobSmoothW(st);const d=SKW.doc,lib=skPolyLib();if(!
   const ringsOf=f=>(f.r||[]).map(r=>{const q=[];for(let i=0;i+1<r.length;i+=2)q.push([r[i],r[i+1]]);if(q.length&&(q[0][0]!==q[q.length-1][0]||q[0][1]!==q[q.length-1][1]))q.push(q[0].slice());return q;}).filter(q=>q.length>=4);
   const polyOfFill=f=>{const R=ringsOf(f);if(!R.length)return null;try{return R.length===1?[[R[0]]]:lib.xor(...R.map(r=>[[r]]));}catch(e){return null;}};
   const bb=P=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const poly of P)for(const r of poly)for(const [x,y] of r){if(x<x0)x0=x;if(y<y0)y0=y;if(x>x1)x1=x;if(y>y1)y1=y;}return [x0,y0,x1,y1];};
-  let made=0;for(const s0 of all){let shape;try{const {groups}=skOutlineGroups(Object.assign({},d,{layers:[Object.assign({},L,{hidden:false})],strokes:[Object.assign({},s0,{t:'pen'})]}));shape=groups.length?groups[0].shapes:null;}catch(e){shape=null;}
+  let made=0;for(const s0 of all){let shape;try{const {groups}=skOutlineGroups(Object.assign({},d,{layers:[Object.assign({},L,{hidden:false,edge:null})],strokes:[Object.assign({},s0,{t:'pen',ab:null})]}));shape=groups.length?groups[0].shapes:null;}catch(e){shape=null;}
     if(!shape||!shape.length)continue;let P=shape.map(poly=>poly.map(r=>{const q=r.map(v=>[v[0],v[1]]);if(q.length&&(q[0][0]!==q[q.length-1][0]||q[0][1]!==q[q.length-1][1]))q.push(q[0].slice());return q;}));
     const B=bb(P),hit=[];
     for(const f of d.strokes){const isF=skIsFill(f),isS=!isF&&f.vp&&f.pf&&f.ns;if(!(isF||isS)||skLid(d,f)!==lid||String((isF?f.c:f.pf)||'').toUpperCase()!==c||f.lk||f.hid)continue;const FP=isF?polyOfFill(f):skShapePoly(f);if(!FP)continue;const b2=bb(FP);if(b2[0]>B[2]||b2[2]<B[0]||b2[1]>B[3]||b2[3]<B[1])continue;
@@ -3250,11 +3370,13 @@ const SK_BRT=['pen','marker','hl','blob'];
 const SK_BR_START=[{id:'b_fine',n:'Fine liner',t:'pen',w:2,sm:4,lag:0,pr:false},{id:'b_ink',n:'Ink brush',t:'pen',w:9,sm:5,lag:10,pr:true},{id:'b_sketch',n:'Sketch',t:'pen',w:1.6,sm:1,lag:0,pr:true},
   {id:'b_marker',n:'Marker',t:'marker',w:16,sm:3,lag:0,pr:false},{id:'b_hl',n:'Highlighter',t:'hl',w:24,sm:3,lag:0,pr:false},{id:'b_blob',n:'Chunky blob',t:'blob',w:28,sm:4,lag:40,pr:true}];
 const SK_BR_OPAC={id:'b_opac',n:'Opacity brush',t:'pen',w:12,sm:4,lag:0,pr:true,po:true};
-const skBrSaved=()=>{if(!Array.isArray(S.skBrushes))S.skBrushes=SK_BR_START.map(b=>Object.assign({},b));if(!S.skBrOpAdded){S.skBrOpAdded=true;if(!S.skBrushes.some(b=>b.id==='b_opac'))S.skBrushes.push(Object.assign({},SK_BR_OPAC));}return S.skBrushes;};
+const skBrSaved=()=>{if(!Array.isArray(S.skBrushes))S.skBrushes=SK_BR_START.map(b=>Object.assign({},b));if(!S.skBrOpAdded){S.skBrOpAdded=true;if(!S.skBrushes.some(b=>b.id==='b_opac'))S.skBrushes.push(Object.assign({},SK_BR_OPAC));}
+  if(!S.skArtAdded){S.skArtAdded=true;const W={Sumi:14,'Ink pen':4,'Dry brush':16,'Cut paper':18,Marker:14};for(const [n,o] of SK_ART_PRESETS){const id='b_art_'+n.toLowerCase().replace(/\s+/g,'');if(!S.skBrushes.some(b=>b.id===id))S.skBrushes.push({id,n,t:n==='Marker'?'marker':'pen',w:W[n]||10,sm:4,lag:0,pr:n!=='Marker'&&n!=='Cut paper',ab:Object.assign({},SK_ART_DEF,o)});}}
+  return S.skBrushes;};
 function skBrNow(){const t=SK_BRT.includes(skTool())?skTool():SK_BRT.includes(S.skBrLastT)?S.skBrLastT:'pen';
-  return {t,w:Math.round(skBaseW(t)*100)/100,sm:S.skSmooth==null?4:S.skSmooth,lag:skLagOf(t),pr:S.skPress!==false,po:S.skPressOp||false,pa:S.skPressAmt==null?null:S.skPressAmt,ti:S.skTilt!==false,ta:S.skTiltAmt==null?null:S.skTiltAmt};}
-const skBrKey=b=>JSON.stringify([b.t,Math.round(b.w*100)/100,b.sm,b.lag,b.pr!==false,b.pa==null?null:b.pa,b.ti!==false,b.ta==null?null:b.ta,b.po||false]);
-function skBrApply(b){S.skSmooth=b.sm;skPressSet(b.t==='hl'?'hl':b.t,b.pr!==false);S.skPressOp=b.po||false;if(b.pa!==undefined)S.skPressAmt=b.pa;if(b.ti!==undefined)S.skTilt=b.ti!==false;if(b.ta!==undefined)S.skTiltAmt=b.ta;
+  return {t,w:Math.round(skBaseW(t)*100)/100,sm:S.skSmooth==null?4:S.skSmooth,lag:skLagOf(t),pr:S.skPress!==false,po:S.skPressOp||false,pa:S.skPressAmt==null?null:S.skPressAmt,ti:S.skTilt!==false,ta:S.skTiltAmt==null?null:S.skTiltAmt,ab:S.skArt?Object.assign({},S.skArt):null};}
+const skBrKey=b=>JSON.stringify([b.t,Math.round(b.w*100)/100,b.sm,b.lag,b.pr!==false,b.pa==null?null:b.pa,b.ti!==false,b.ta==null?null:b.ta,b.po||false,b.ab||null]);
+function skBrApply(b){S.skSmooth=b.sm;S.skArt=b.ab?Object.assign({},b.ab):null;skPressSet(b.t==='hl'?'hl':b.t,b.pr!==false);S.skPressOp=b.po||false;if(b.pa!==undefined)S.skPressAmt=b.pa;if(b.ti!==undefined)S.skTilt=b.ti!==false;if(b.ta!==undefined)S.skTiltAmt=b.ta;
   S.skLag=Object.assign({},S.skLag||{},{[b.t]:b.lag||0});if(b.rc&&b.c){S.skColor=b.c;S._skColCur=b.c;}S.skBrLastT=b.t;if(S.skPop==='grp:brush')S.skPop=null;skSetTool(b.t);skSetW(b.w,b.t);saveUI();render();flash(b.n?'Brush: '+b.n:'Brush picked');}
 function skBrSave(list){S.skBrushes=list;saveUI();}
 /* recent: the last few setups you actually drew with */
@@ -3264,7 +3386,7 @@ function skBrPreview(b,W,H){const dpr=Math.min(2,devicePixelRatio||1),cv=h('canv
   requestAnimationFrame(()=>{try{const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);const mw=Math.min(b.w,H*.55),p=[],N=36;
     for(let i=0;i<=N;i++){const t=i/N,x=8+t*(W-16),y=H/2+Math.sin(t*Math.PI*2)*(H/2-mw/2-3)*.7,pw=b.po==='both'?mw*(.15+.85*Math.pow(Math.sin(Math.PI*t),1.3)):b.po?mw*(.06+.94*Math.sin(Math.PI*t)):b.pr!==false?mw*(.25+.75*Math.sin(Math.PI*t)):mw;p.push(x,y,Math.max(b.po?.04:.6,pw));}
     const ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#222';
-    skPaint(ctx,Object.assign({t:b.t==='blob'?'pen':b.t,c:b.rc&&b.c?b.c:ink,p,sm:0,l:'x'},b.po==='both'?{pb:[mw/1.0,.15,1]}:b.po?{po:mw}:{}),1);}catch(e){}});return cv;}
+    skPaint(ctx,Object.assign({t:b.t==='blob'?'pen':b.t,c:b.rc&&b.c?b.c:ink,p,sm:0,l:'x',id:'pv'},b.ab?{ab:Object.assign({seed:5},b.ab)}:{},b.po==='both'?{pb:[mw/1.0,.15,1]}:b.po?{po:mw}:{}),1);}catch(e){}});return cv;}
 function skBrItem(b,saved){const cur=skBrKey(b)===skBrKey(skBrNow())&&SK_BRT.includes(skTool()),menu=saved&&S.skBrMenu===b.id,ren=saved&&S.skBrRen===b.id,L=skBrSaved();
   const set=o=>{skBrSave(L.map(x=>x===b?Object.assign({},x,o):x));render();};
   const name=ren?skRenInput(b.n||'','skbrname',v=>set({n:v}),()=>{S.skBrRen=null;}):b.n?skDblTap(h('span',{class:'skbrname'},b.n),()=>{S.skBrRen=b.id;render();}):null;
@@ -3284,6 +3406,7 @@ function skBrItem(b,saved){const cur=skBrKey(b)===skBrKey(skBrNow())&&SK_BRT.inc
 function skBrList(compact){const L=skBrSaved(),R=(S.skBrRecent||[]).filter(r=>!L.some(b=>skBrKey(b)===skBrKey(r))).slice(0,compact?3:5);
   return h('div',{class:'skbrlist'},R.length?[h('div',{class:'skgh'},'Recent'),R.map(b=>skBrItem(b,false))]:null,h('div',{class:'skgh'},'Brushes'),L.map(b=>skBrItem(b,true)),
     h('div',{class:'skbrbtns'},h('button',{class:'skrow',onclick:()=>{const b=Object.assign(skBrNow(),{id:'b'+skNewId(),n:'Brush '+(L.length+1)});skBrSave(L.concat([b]));S.skBrRen=b.id;render();}},skIcoL('plus'),'Save current'),
+      h('button',{class:'skrow',title:'Make your own brush: sumi, ink, dry brush, rough edges…',onclick:()=>{S.skPop=null;S.skArtOpen=true;S.skArtEd=S.skArt?Object.assign({},S.skArt):null;saveUI();render();}},skIcoL('pen'),'Brush maker…'),
       compact?h('button',{class:'skrow',onclick:()=>{S.skPop=null;S.skBrOpen=true;saveUI();render();}},skIcoL('float'),'Brushes panel'):null));}
 function skBrushesView(){if(!S.skBrOpen||!SKW)return null;if(!S.skBrPos)S.skBrPos={x:Math.max(8,innerWidth-300),y:90};
   return skFloatPanel('skbrfloat','Brushes',S.skBrPos,'brushes',[skBrList(false)],[h('button',{class:'sklb',title:'Close the Brushes panel','aria-label':'Close the Brushes panel',onclick:()=>{S.skBrOpen=false;saveUI();render();}},skIcoL('x'))]);}
@@ -3806,8 +3929,9 @@ function skAESpans(frames,fs,fl){const last=new Map(),out=[];
   out.sort((a,b)=>a.ix-b.ix||a.s-b.s);return out.map(o=>({ly:o.ly,f:o.f,s:o.s,n:o.n}));}
 function skAESBScript(doc){const sb=doc.sb,R=skSBRects(doc),rgb=c=>skHex(c).map(v=>Math.round(v*1000)/1000),fr=skHasFrames(doc)&&doc.frames.length>1?doc.frames:null,FPS=fr?(doc.fps||12):24;
   const box=st=>{const a=st.r?[].concat(...st.r):st.p,k=st.r?2:3;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i<a.length;i+=k){x0=Math.min(x0,a[i]);x1=Math.max(x1,a[i]);y0=Math.min(y0,a[i+1]);y1=Math.max(y1,a[i+1]);}return [x0,y0,x1,y1];};
-  const OUTL=skSBOut(),layOf=strokes=>OUTL?skAEOutLays(Object.assign({},doc,{strokes}),rgb):layOf0(strokes),layOf0=strokes=>skByLayer(Object.assign({},doc,{strokes})).map((x,ix)=>Object.assign({},x,{ix})).filter(x=>x.strokes.length).map(({l,strokes,ix})=>({id:l.id,ix,lb:skLabelOf(doc,l),n:l.name||'Layer',bm:l.bm||'normal',op:Math.round((l.op==null?1:l.op)*100),
+  const OUTL=skSBOut(),layOf=strokes=>(skEdocSet(doc),OUTL)?skAEOutLays(Object.assign({},doc,{strokes}),rgb):layOf0(strokes),layOf0=strokes=>skByLayer(Object.assign({},doc,{strokes})).map((x,ix)=>Object.assign({},x,{ix})).filter(x=>x.strokes.length).map(({l,strokes,ix})=>({id:l.id,ix,lb:skLabelOf(doc,l),n:l.name||'Layer',bm:l.bm||'normal',op:Math.round((l.op==null?1:l.op)*100),
     items:[].concat(...strokes.map((st,i)=>{if(skIsFill(st))return {k:'f',n:'Fill '+(i+1),c:rgb(st.c),a:100,rule:2,p:skAEPaths(skFillD(st)),g:skGA(st.cg)};
+      if(skIsArt(st))return {k:'f',n:'Brush '+(i+1),c:rgb(st.c),a:100,rule:1,p:skAEPaths(skOutlineD(st)),g:skGA(st.cg)};
       if(skHasPFill(st)||(skVecOk(st)&&st.vp)){const d=skPathD(st,skPClosed(st)),o=[];if(skHasPFill(st))o.push({k:'f',n:'Path fill '+(i+1),c:rgb(st.pf),a:100,rule:1,p:skAEPaths(d),g:skGA(st.pg)});if(skStrokeOn(st))o.push(skTapered(st)?{k:'f',n:'Path '+(i+1),c:rgb(st.c),a:100,rule:1,p:skAEPaths(skOutlineD(st)),g:skGA(st.cg)}:{k:'s',n:'Path '+(i+1),c:rgb(st.c),w:Math.round(skAvgW(st)*100)/100,a:100,p:skAEPaths(d),g:skGA(st.cg)});return o;}
       return {k:'s',n:(st.t==='hl'?'Highlighter ':st.t==='marker'?'Marker ':'Pen ')+(i+1),c:rgb(st.c),w:Math.round(skAvgW(st)*100)/100,a:st.t==='hl'?SK_HL_ALPHA*100:100,p:skAEPaths(skCurveD(st))};}))}));
   const P=R.map(r=>{const mine=doc.strokes.filter(st=>{const b=box(st);return b[2]>=r.x&&b[0]<=r.x+r.w&&b[3]>=r.y&&b[1]<=r.y+r.h;}),o={n:'Panel '+String(r.i+1).padStart(2,'0'),num:r.i+1,x:r.x,y:r.y,note:String((sb.texts||[])[r.i]||''),dur:skSBDur(sb,r.i)};
@@ -4503,8 +4627,9 @@ async function skBoardAE(B,sk){const r=await window.aeRun(skBoardAEScript(B,sk))
 /* After Effects: one comp per panel (tagged in its comment so it can be found and updated later) and an animatic comp with the panels in order.
    Updating replaces only the art; the notes text layer is refreshed, anything else you added in AE stays. Animated panels loop. */
 function skBoardAEScript(B,only,au,pau){const rgb=c=>skHex(c).map(v=>Math.round(v*1000)/1000),P=skBoardPanels(B);
-  const OUTL=skSBOut(),layOf=d=>OUTL?skAEOutLays(d,rgb):layOf0(d),layOf0=d=>skByLayer(d).map((x,ix)=>Object.assign({},x,{ix})).filter(x=>x.strokes.length).map(({l,strokes,ix})=>({id:l.id,ix,lb:skLabelOf(d,l),n:l.name||'Layer',bm:l.bm||'normal',op:Math.round((l.op==null?1:l.op)*100),
+  const OUTL=skSBOut(),layOf=d=>(skEdocSet(d),OUTL)?skAEOutLays(d,rgb):layOf0(d),layOf0=d=>skByLayer(d).map((x,ix)=>Object.assign({},x,{ix})).filter(x=>x.strokes.length).map(({l,strokes,ix})=>({id:l.id,ix,lb:skLabelOf(d,l),n:l.name||'Layer',bm:l.bm||'normal',op:Math.round((l.op==null?1:l.op)*100),
     items:[].concat(...strokes.map((st,i)=>{if(skIsFill(st))return {k:'f',n:'Fill '+(i+1),c:rgb(st.c),a:100,rule:2,p:skAEPaths(skFillD(st)),g:skGA(st.cg)};
+      if(skIsArt(st))return {k:'f',n:'Brush '+(i+1),c:rgb(st.c),a:100,rule:1,p:skAEPaths(skOutlineD(st)),g:skGA(st.cg)};
       if(skHasPFill(st)||(skVecOk(st)&&st.vp)){const d=skPathD(st,skPClosed(st)),o=[];if(skHasPFill(st))o.push({k:'f',n:'Path fill '+(i+1),c:rgb(st.pf),a:100,rule:1,p:skAEPaths(d),g:skGA(st.pg)});if(skStrokeOn(st))o.push(skTapered(st)?{k:'f',n:'Path '+(i+1),c:rgb(st.c),a:100,rule:1,p:skAEPaths(skOutlineD(st)),g:skGA(st.cg)}:{k:'s',n:'Path '+(i+1),c:rgb(st.c),w:Math.round(skAvgW(st)*100)/100,a:100,p:skAEPaths(d),g:skGA(st.cg)});return o;}
       return {k:'s',n:(st.t==='hl'?'Highlighter ':st.t==='marker'?'Marker ':'Pen ')+(i+1),c:rgb(st.c),w:Math.round(skAvgW(st)*100)/100,a:st.t==='hl'?SK_HL_ALPHA*100:100,p:skAEPaths(skCurveD(st))};}))}));
   const panels=P.map((p,i)=>{const full=S.sketches.get(p.sk),sl=B.panels.indexOf(p)+1,o={sid:p.sk,n:'Panel '+String(sl).padStart(2,'0'),num:sl,draw:full.name||'Sketch',note:String(p.note||''),dur:Math.max(1,Math.round(skPanelDur(B,p)*(B.fps||12)))/(B.fps||12)};if(pau&&pau[p.sk]!==undefined)o.au=pau[p.sk];
@@ -4947,7 +5072,7 @@ function skLayersPanel(floating){const d=SKW.doc,L=d.layers;
       onchange:()=>{const before=SKW.opSnap;SKW.opSnap=null;if(before){SKW.undo.push({type:'snap',before,after:skSnap()});SKW.redo.length=0;}skSave();skBarSync();}}),lab,
       h('select',{class:'sklbm','aria-label':'Blending mode',title:'Blending mode',value:l.bm||'normal',onkeydown:e=>e.stopPropagation(),
         onchange:e=>{const v=e.target.value;skLayerAct(d=>{const x=d.layers.find(y=>y.id===l.id);if(v==='normal')delete x.bm;else x.bm=v;});}},
-        SK_BLENDS.map(([v,n])=>v==='-'?h('option',{disabled:true},'──────'):h('option',{value:v,selected:(l.bm||'normal')===v},n)))),kids];};
+        SK_BLENDS.map(([v,n])=>v==='-'?h('option',{disabled:true},'──────'):h('option',{value:v,selected:(l.bm||'normal')===v},n)))),skLayerEdgeRow(l),kids];};
   const curL=skCurLayer(d);
   const nSel=(SKW.sel&&SKW.sel.length)||0,d0=d;
   const tb=(ico,label,fn,dis,extra)=>h('button',Object.assign({type:'button',class:'sklt',title:label,'aria-label':label,disabled:!!dis,onclick:fn},extra||{}),skIcoL(ico));
@@ -5801,7 +5926,7 @@ function skStackBottom(){skScrollKeep();const els=['.skframes:not(.infloat)','.s
 addEventListener('resize',()=>{if(SKW)skStackBottom();});
 function sketchView(){const head=h('div',{class:'monthhead'},h('div',{class:'bigrow'},h('h1',{class:'wkh1 fith','aria-label':window.VSK?'Vector Sketch':'Sketch'},window.VSK?'VECTOR SKETCH':'SKETCH'),bigClock()));
   if(SKW){const doc=SKW.doc;requestAnimationFrame(skStackBottom);
-    const pl=!!(SKW&&SKW.playing);return [h('div',{class:'skeditor skfs'+(S.skFloat?' floating':'')+(pl?' skplaying'+(skPlayRect(SKW.doc)?' skplayfr':''):'')},S.skFloat?skCorner():null,skToolbar(),skEditor(),skIsoBar(),skUndoView(),skCompass(),skStripView(),skLayersFloatView(),skFramesView(),skTLMenuView(),skTimerView(),skSelBar(),skCtxView(),skKeysView(),skSBNoteView(),skPalFloatView(),skPalSoloViews(),skPFFloatView(),skColFloatView(),skPenFloatView(),skSizeFloatView(),skBoardNav(),skTweenView(),skPasteView(),pl?skPlayVeil():null,skPlayFab(),skGenView(),skBgPickBar(),skGPopView(),skGradFloatView(),skSecFloatViews(),skSwMenuView(),skBrushesView(),skHistView(),skGenFloatViews(),skFamBigView())];}
+    const pl=!!(SKW&&SKW.playing);return [h('div',{class:'skeditor skfs'+(S.skFloat?' floating':'')+(pl?' skplaying'+(skPlayRect(SKW.doc)?' skplayfr':''):'')},S.skFloat?skCorner():null,skToolbar(),skEditor(),skIsoBar(),skUndoView(),skCompass(),skStripView(),skLayersFloatView(),skFramesView(),skTLMenuView(),skTimerView(),skSelBar(),skCtxView(),skKeysView(),skSBNoteView(),skPalFloatView(),skPalSoloViews(),skPFFloatView(),skColFloatView(),skPenFloatView(),skSizeFloatView(),skBoardNav(),skTweenView(),skPasteView(),pl?skPlayVeil():null,skPlayFab(),skGenView(),skBgPickBar(),skGPopView(),skGradFloatView(),skArtMakerView(),skSecFloatViews(),skSwMenuView(),skBrushesView(),skHistView(),skGenFloatViews(),skFamBigView())];}
   const all=[...(S.sketches||new Map()).entries()].sort((a,b)=>String(b[1].updated||'').localeCompare(String(a[1].updated||'')));
   skBooksEnsure();const books=skBookList().slice().sort((a,b)=>(b.def?1:0)-(a.def?1:0)),has=new Set(books.map(b=>b.id)),BC=skBookCtx(),inB=(id,d)=>skBooksOf(id,d,BC);
   if(S.skBoardOpen){const v=skBoardEditor();if(v)return [v];}
@@ -6209,7 +6334,8 @@ function skHull(A,B){const r1=Math.max(.3,A[2]/2),r2=Math.max(.3,B[2]/2),dx=B[0]
   if(d<=Math.abs(r1-r2)+1e-6){const C=r1>=r2?A:B,r=Math.max(r1,r2);skArc(C,r,0,Math.PI*2,o);o.pop();return o;}
   const a=Math.atan2(dy,dx),ph=Math.acos(Math.max(-1,Math.min(1,(r1-r2)/d)));
   skArc(B,r2,a-ph,a+ph,o);skArc(A,r1,a+ph,a+2*Math.PI-ph,o);return o;}
-function skOutline(st){const lib=skPolyLib();let pts=skSmooth(st);if(pts.length>1)pts=skRDPW(skSample(pts),.15);
+function skOutline(st){if(skIsArt(st)){const lib=skPolyLib(),R=skArtRings(st).filter(q=>q.length>=3).map(q=>[q.concat([q[0].slice()])]);if(lib&&R.length){try{return lib.union(...R);}catch(e){}}return R;}
+  const lib=skPolyLib();let pts=skSmooth(st);if(pts.length>1)pts=skRDPW(skSample(pts),.15);
   if(pts.length<2||pts.every(p=>Math.hypot(p[0]-pts[0][0],p[1]-pts[0][1])<.3)){const o=[];skArc(pts[0],Math.max(.5,pts[0][2]/2),0,Math.PI*2,o);o.pop();return [[o]];}
   const hulls=[];for(let i=1;i<pts.length;i++)hulls.push([skHull(pts[i-1],pts[i])]);
   if(lib){try{return lib.union(...hulls);}catch(e){}}return hulls;}
@@ -6240,12 +6366,12 @@ function skSmoothRing(pts,step){let r=pts.slice();if(r.length>1&&r[0][0]===r[r.l
   for(let pass=0;pass<2;pass++){const nq=new Array(n);for(let i=0;i<n;i++){let x=0,y=0;for(let k=-W;k<=W;k++){const p=q[(i+k+n)%n];x+=p[0];y+=p[1];}nq[i]=[x/(2*W+1),y/(2*W+1)];}q=nq;}
   return skRDPRing(q,step*.18);}
 /* the outlined shapes of a sketch, layer by layer: lines become outlines, touching pieces of one color merge, and the pieces stay stacked in drawing order */
-function skOutlineGroups(doc,cut){const lib=skPolyLib(),groups=[];
+function skOutlineGroups(doc,cut){skEdocSet(doc);const lib=skPolyLib(),groups=[];
   if(lib){for(const {l,strokes} of skByLayer(doc)){
     const pts=r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push([r[i],r[i+1]]);return o;};
     /* only rings with pixel stair-steps get smoothed; clean curves are left exactly as they are */
     const steppy=q=>{let a=0;for(let i=0;i<q.length;i++){const u=q[i],v=q[(i+1)%q.length];if(Math.abs(u[0]-v[0])<.01||Math.abs(u[1]-v[1])<.01)a++;}return a>q.length*.6;};
-    const fillPoly=st=>{const rs=st.r.filter(r=>r.length>=6).map(r=>{let q=pts(r);if(steppy(q))q=skSmoothRing(q);return [q.concat([q[0]])];});if(!rs.length)return [];try{return rs.length>1?lib.xor(...rs):rs;}catch(e){return rs;}};
+    const fillPoly=st=>{const rs=skFillR(st).filter(r=>r.length>=6).map(r=>{let q=pts(r);if(steppy(q))q=skSmoothRing(q);return [q.concat([q[0]])];});if(!rs.length)return [];try{return rs.length>1?lib.xor(...rs):rs;}catch(e){return rs;}};
     const U=(...g)=>{const a=g.filter(x=>x&&x.length);if(!a.length)return [];try{return lib.union(...a);}catch(e){return [].concat(...a);}};
     const runs=[],hls=new Map();
     for(const st of strokes){if(st.t==='hl'){const k=st.c.toUpperCase();if(!hls.has(k))hls.set(k,{c:st.c,polys:[]});hls.get(k).polys.push(skOutline(st));continue;}
@@ -6275,7 +6401,7 @@ function skOutlineGroups(doc,cut){const lib=skPolyLib(),groups=[];
   return {groups,merged:!!lib};}
 /* each visible layer becomes a named group (Inkscape reads them as layers; Illustrator as named groups) */
 const skXml=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-function skSVG(doc,mode){const out=[`<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="${doc.w}" height="${doc.h}" viewBox="0 0 ${doc.w} ${doc.h}">`,`<title>${skXml(doc.name||'Sketch')}</title>`];
+function skSVG(doc,mode){skEdocSet(doc);const out=[`<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="${doc.w}" height="${doc.h}" viewBox="0 0 ${doc.w} ${doc.h}">`,`<title>${skXml(doc.name||'Sketch')}</title>`];
   const used=new Set(),gid=name=>{let b=String(name).trim().replace(/[^A-Za-z0-9_-]+/g,'_').replace(/^(?![A-Za-z_])/,'L_')||'Layer',id=b,n=2;while(used.has(id))id=b+'_'+n++;used.add(id);return id;};
   const lays=skByLayer(doc),open=l=>out.push(`<g id="${gid(l.name)}" data-name="${skXml(l.name)}" inkscape:label="${skXml(l.name)}" inkscape:groupmode="layer"${(l.op==null||l.op>=.999)?'':` opacity="${f2(l.op)}"`}${l.bm&&l.bm!=='normal'?` style="mix-blend-mode:${l.bm}"`:''}>`);
   /* gradients become <linearGradient>/<radialGradient> in drawing coordinates, which Illustrator opens as editable gradients */
@@ -6289,6 +6415,7 @@ function skSVG(doc,mode){const out=[`<svg xmlns="http://www.w3.org/2000/svg" xml
       for(const g of gs){const d=g.shapes.map(poly=>poly.map(skRingCurve).join('')).join('');out.push(`<path id="shape-${++k}" d="${d}" fill="${g.c}" fill-rule="${g.rule}"${g.hl?` fill-opacity="${SK_HL_ALPHA}"`:''}/>`);}out.push('</g>');}}
   else{let i=0;for(const {l,strokes} of lays){if(!strokes.length)continue;open(l);for(const st of strokes){i++;clipEnd();if(st.isMask&&!st.mv)continue;{const cm=st.clip&&MM.get(st.clip);if(cm){out.push(`<g clip-path="url(#${clipId(cm)})">`);inClip=true;}}
       if(skIsFill(st)){out.push(`<path id="fill-${i}" d="${skFillD(st)}" fill="${fc(st)}" fill-rule="evenodd"/>`);continue;}
+      if(skIsArt(st)){out.push(`<path id="brush-${i}" d="${skOutlineD(st)}" fill="${fc(st)}" fill-rule="nonzero"/>`);continue;}
       if(skTapered(st)){const pf=skHasPFill(st);if(pf)out.push(`<path id="path-${i}-fill" d="${skPathD(st,true)}" fill="${ff(st)}"/>`);if(skStrokeOn(st))out.push(`<path id="path-${i}" d="${skOutlineD(st)}" fill="${fc(st)}" fill-rule="nonzero"/>`);continue;}
       if(skHasPFill(st)||skVecOk(st)){const pf=skHasPFill(st),so=skStrokeOn(st);out.push(`<path id="path-${i}" d="${skPathD(st,skPClosed(st))}" fill="${pf?ff(st):'none'}" stroke="${so?fc(st):'none'}"${so?` stroke-width="${f2(skAvgW(st))}" stroke-linecap="round" stroke-linejoin="round"`:''}/>`);continue;}
       const pts=skSmooth(st),cv=skCurve(pts);const d='M'+f2(cv.m[0])+' '+f2(cv.m[1])+cv.c.map(c=>'C'+c.map(p=>f2(p[0])+' '+f2(p[1])).join(' ')).join('');
@@ -6296,12 +6423,12 @@ function skSVG(doc,mode){const out=[`<svg xmlns="http://www.w3.org/2000/svg" xml
   if(doc.bgc)out.splice(2,0,`<rect id="background" width="${doc.w}" height="${doc.h}" fill="${doc.bgc}"/>`);
   if(defs.length)out.splice(2,0,'<defs>'+defs.join('')+'</defs>');
   if(doc.sb)out.push(skSBSvg(doc));out.push('</svg>');return out.join('\n');}
-const skFillD=st=>st.r.map(r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push([r[i],r[i+1]]);return skRingCurve(o);}).join('');
+const skFillD=st=>skFillR(st).map(r=>{const o=[];for(let i=0;i<r.length;i+=2)o.push([r[i],r[i+1]]);return skRingCurve(o);}).join('');
 /* turn an M/L/C/Z path string into PDF path operators */
 function skSvgToPdf(d){return d.replace(/([MLCZ])([^MLCZ]*)/g,(_,c,n)=>{n=n.trim();return c==='M'?n+' m\n':c==='L'?n+' l\n':c==='C'?n+' c\n':'h\n';});}
 /* a small PDF writer: one page, vector paths, no outside libraries */
 /* each visible layer is a PDF layer (optional content group); a layer's opacity is applied to what's on it */
-function skPDF(doc,mode,pages){const s=SK_PDF_SCALE,ops=['1 J 1 j'];if(doc.bgc){const [r,g,b]=skHex(doc.bgc);ops.push(`q ${f2(r)} ${f2(g)} ${f2(b)} rg -100000 -100000 200000 200000 re f Q`);}
+function skPDF(doc,mode,pages){skEdocSet(doc);const s=SK_PDF_SCALE,ops=['1 J 1 j'];if(doc.bgc){const [r,g,b]=skHex(doc.bgc);ops.push(`q ${f2(r)} ${f2(g)} ${f2(b)} rg -100000 -100000 200000 200000 re f Q`);}
   const col=(c,fill)=>{const [r,g,b]=skHex(c);return `${f2(r)} ${f2(g)} ${f2(b)} ${fill?'rg':'RG'}`;};
   /* gradients: each is a shading pattern (one pattern per page, so it lines up with that page's coordinates) */
   const pats=[],pat=g=>{pats.push(g);return '/P'+(pats.length-1);};
@@ -6314,6 +6441,7 @@ function skPDF(doc,mode,pages){const s=SK_PDF_SCALE,ops=['1 J 1 j'];if(doc.bgc){
       for(const poly of g.shapes)for(const r of poly)ops.push(skSvgToPdf(skRingCurve(r)));ops.push(g.rule==='evenodd'?'f*':'f','Q');}}
     else for(const st of strokes){clipEnd();if(st.isMask&&!st.mv)continue;{const cm=st.clip&&MM.get(st.clip);if(cm){ops.push('q',skSvgToPdf(skMaskD(cm)),'W n');inClip=true;}}
       if(skIsFill(st)){ops.push('q',gs(op),gc(st,true),skSvgToPdf(skFillD(st)),'f*','Q');continue;}
+      if(skIsArt(st)){ops.push('q',gs(op),gc(st,true),skSvgToPdf(skOutlineD(st)),'f','Q');continue;}
       if(skTapered(st)){if(skHasPFill(st))ops.push('q',gs(op),gf(st),skSvgToPdf(skPathD(st,true)),'f','Q');if(skStrokeOn(st))ops.push('q',gs(op),gc(st,true),skSvgToPdf(skOutlineD(st)),'f','Q');continue;}
       if(skHasPFill(st)||skVecOk(st)){const pf=skHasPFill(st),so=skStrokeOn(st);ops.push('q',gs(op),pf?gf(st):'',so?gc(st,false):'',so?`${f2(skAvgW(st))} w`:'',skSvgToPdf(skPathD(st,skPClosed(st))),pf&&so?'B':pf?'f':'S','Q');continue;}
       const pts=skSmooth(st),cv=skCurve(pts);
@@ -6355,7 +6483,7 @@ function skAEPaths(d){const tk=d.match(/[MLCZ]|-?\d*\.?\d+(?:e-?\d+)?/g)||[],out
   close(false);return out;}
 const skCurveD=st=>{const cv=skCurve(skSmooth(st));return 'M'+cv.m[0]+' '+cv.m[1]+cv.c.map(c=>'C'+c.map(q=>q[0]+' '+q[1]).join(' ')).join('');};
 function skAELen(d){let L=0;for(const P of skAEPaths(d))for(let k=1;k<P.v.length;k++)L+=Math.hypot(P.v[k][0]-P.v[k-1][0],P.v[k][1]-P.v[k-1][1]);return L;}
-function skAEScript(doc,mode,into,au){const rgb=c=>skHex(c).map(v=>Math.round(v*1000)/1000),SPEED=1500,GAP=.04;
+function skAEScript(doc,mode,into,au){skEdocSet(doc);const rgb=c=>skHex(c).map(v=>Math.round(v*1000)/1000),SPEED=1500,GAP=.04;
   /* frames: each frame becomes its own set of shape layers, one frame long */
   const fr=skHasFrames(doc)&&doc.frames.length>1?doc.frames:null,FPS=fr?(doc.fps||12):24,replay=mode==='replay'&&!fr;
   const build=doc=>{const lays=skByLayer(doc).filter(x=>x.strokes.length),L=[],MMa=skMaskMap(doc.strokes);let all=[];
@@ -6365,6 +6493,7 @@ function skAEScript(doc,mode,into,au){const rgb=c=>skHex(c).map(v=>Math.round(v*
       if(items.length)L.push({lb:skLabelOf(doc,l),n:l.name||'Layer',bm:l.bm||'normal',op:Math.round((l.op==null?1:l.op)*100),items});}}
   else{const gA=skGA;
     for(const {l,strokes} of lays){const items=[].concat(...strokes.map(st=>{const out0=(()=>{if(skIsFill(st))return {k:'f',n:'Fill',c:rgb(st.c),a:100,rule:2,p:skAEPaths(skFillD(st)),o:st._o,g:gA(st.cg)};
+        if(skIsArt(st))return {k:'f',n:'Brush',c:rgb(st.c),a:100,rule:1,p:skAEPaths(skOutlineD(st)),o:st._o,g:gA(st.cg)};
         if(skHasPFill(st)||(skVecOk(st)&&st.t==='pen')){const d=skPathD(st,skPClosed(st)),out=[];if(skHasPFill(st))out.push({k:'f',n:'Path fill',c:rgb(st.pf),a:100,rule:1,p:skAEPaths(d),o:st._o,g:gA(st.pg)});
           if(skStrokeOn(st))out.push(skTapered(st)?{k:'f',n:'Path',c:rgb(st.c),a:100,rule:1,p:skAEPaths(skOutlineD(st)),o:st._o,g:gA(st.cg)}:{k:'s',n:'Path',c:rgb(st.c),w:Math.round(skAvgW(st)*100)/100,a:100,p:skAEPaths(d),len:replay?skAELen(d):0,o:st._o,g:gA(st.cg)});return out;}
           const d=skCurveD(st);return {k:'s',n:st.t==='hl'?'Highlighter':st.t==='marker'?'Marker':'Pen',c:rgb(st.c),w:Math.round(skAvgW(st)*100)/100,a:st.t==='hl'?SK_HL_ALPHA*100:100,p:skAEPaths(d),len:replay?skAELen(d):0,o:st._o,g:gA(st.cg)};})();
@@ -6503,10 +6632,10 @@ async function skImportText(txt){let o;try{o=JSON.parse(txt);}catch(e){o=null;}
   flash(bmsg+(parts.length?'Drawings: '+parts.join(', ')+'.':'No drawings in that file.'));render();}
 
 /* ---------- the host page (the planner, or the After Effects panel) calls these to load and save the drawing settings and to follow the database ---------- */
-function skPrefsLoad(store){setTimeout(()=>{try{skKeysToHost();}catch(e){}},0);S.skFamRot=+store.skFamRot||0;S.skFamPin=!!store.skFamPin;S.skPalShade=Array.isArray(store.skPalShade)?store.skPalShade:[];if(Array.isArray(store.skBrushes))S.skBrushes=store.skBrushes;S.skBrRecent=Array.isArray(store.skBrRecent)?store.skBrRecent:[];S.skBrOpen=!!store.skBrOpen;S.skBrPos=store.skBrPos||null;S.skHistOpen=!!store.skHistOpen;S.skHistPos=store.skHistPos||null;S.skBrLastT=store.skBrLastT||null;S.skOnionF1=!!store.skOnionF1;if(store.skTLScale)S.skTLScale=+store.skTLScale;S.skDark=!!store.skDark;if(Array.isArray(store.skGrads))S.skGrads=store.skGrads;if(store.skGLast)S.skGLast=store.skGLast;S.skGOpen=!!store.skGOpen;S.skGradFloat=store.skGradFloat||null;if(store.skWheelMode)S.skWheelMode=store.skWheelMode;S.skSecFl=store.skSecFl&&typeof store.skSecFl==='object'?store.skSecFl:{};S.skPanelSz=store.skPanelSz&&typeof store.skPanelSz==='object'?store.skPanelSz:{};S.skTLFloat=store.skTLFloat&&typeof store.skTLFloat.x==='number'?store.skTLFloat:null;S.skTimerFloat=!!store.skTimerFloat;S.skTimerPos=store.skTimerPos&&typeof store.skTimerPos.x==='number'?store.skTimerPos:null;S.skLag=store.skLag&&typeof store.skLag==='object'?store.skLag:null;S.skTLMode=store.skTLMode==='compact'?'compact':null;S.skSndBig=!!store.skSndBig;S.skSndMute=!!store.skSndMute;S.skTLThumb=store.skTLThumb!==false;S.skFLayers=store.skFLayers!==false;S.skColFloat=store.skColFloat&&typeof store.skColFloat.x==='number'?store.skColFloat:null;S.skPenFloat=store.skPenFloat&&typeof store.skPenFloat.x==='number'?store.skPenFloat:null;S.skSizeFloat=store.skSizeFloat&&typeof store.skSizeFloat.x==='number'?store.skSizeFloat:null;S.skColHide=!!store.skColHide;S.skPenHide=!!store.skPenHide;S.skFStrip=store.skFStrip!==false;S.skStacks=Array.isArray(store.skStacks)?store.skStacks.filter(st=>st&&Array.isArray(st.k)&&(st.k.length>1||(st.dock&&st.k.length))&&typeof st.x==='number').map(st=>Object.assign(st,{open:null})):[];S.skPFFloat=store.skPFFloat&&typeof store.skPFFloat.x==='number'?store.skPFFloat:null;S.skPlayPos=store.skPlayPos&&typeof store.skPlayPos.x==='number'?store.skPlayPos:null;S.skGrpLast=store.skGrpLast&&typeof store.skGrpLast==='object'?store.skGrpLast:{};S.skUI=typeof store.skUI==='number'?store.skUI:1;skUIApply();S.skPenFill=store.skPenFill||'#FFFFFF';S.skPenFillOn=!!store.skPenFillOn;S.skPenNoStroke=!!store.skPenNoStroke;S.skColTarget='stroke';S.skTool=store.skTool||'pen';S.skSize=store.skSize==null?1:store.skSize;S.skColor=store.skColor||'';S.skPressT=store.skPressT&&typeof store.skPressT==='object'?store.skPressT:{pen:store.skPress!==false};S.skPenLast=store.skPenLast||'pen';S.skOnion=Math.max(1,Math.min(3,(typeof store.skOnion==='number'&&store.skOnion)||1));S.skOnionOn=typeof store.skOnionOn==='boolean'?store.skOnionOn:(store.skOnion!==0);S.skTint=store.skTint!==false;S.skBooks=Array.isArray(store.skBooks)?store.skBooks:[];S.skBook=store.skBook||null;S.skBox=store.skBox!==false;S.skKeymap=store.skKeymap&&typeof store.skKeymap==='object'?store.skKeymap:{};setTimeout(()=>{try{skKeysToHost();}catch(e){}},0);S.skTilt=store.skTilt!==false;S.skTiltAmt=typeof store.skTiltAmt==='number'?store.skTiltAmt:null;S.skLFloat=!!store.skLFloat;S.skLHide=!!store.skLHide;S.skLPos=store.skLPos||null;S.skEraseMode=store.skEraseMode||'line';S.skColorPrev=store.skColorPrev||'';S._skColCur=store.skColor||'';S.skW=store.skW&&typeof store.skW==='object'?store.skW:null;S.skSmooth=typeof store.skSmooth==='number'?store.skSmooth:null;S.skStrip=!!store.skStrip;S.skCustom=Array.isArray(store.skCustom)?store.skCustom.slice(0,4):[];S.skBoards=Array.isArray(store.skBoards)?store.skBoards:[];S.skBoardOpen=store.skBoardOpen||null;S.skFrMini=!!store.skFrMini;S.skBdMini=!!store.skBdMini;S.skRecent=Array.isArray(store.skRecent)?store.skRecent.slice(0,8):[];S.skPals=Array.isArray(store.skPals)?store.skPals:[];S.skPalFloat=!!store.skPalFloat;S.skPalShow=!!store.skPalShow;S.skCropShow=!!store.skCropShow;S.skPPos=store.skPPos||null;S.skPalSolos=Array.isArray(store.skPalSolos)?store.skPalSolos:[];S.skPressAmt=typeof store.skPressAmt==='number'?store.skPressAmt:null;S.skPressOp=store.skPressOp==='both'?'both':!!store.skPressOp;S.skFlPops=store.skFlPops||null;S.skFlHide=store.skFlHide||null;S.skSelPos=store.skSelPos||null;S.skBrOpAdded=!!store.skBrOpAdded;S.skBg=store.skBg||'blank';S.skFloat=!!store.skFloat;S.skVert=!!store.skVert;S.skMini=!!store.skMini;S.skBarPos=store.skBarPos||null;}
+function skPrefsLoad(store){setTimeout(()=>{try{skKeysToHost();}catch(e){}},0);S.skFamRot=+store.skFamRot||0;S.skFamPin=!!store.skFamPin;S.skPalShade=Array.isArray(store.skPalShade)?store.skPalShade:[];if(Array.isArray(store.skBrushes))S.skBrushes=store.skBrushes;S.skBrRecent=Array.isArray(store.skBrRecent)?store.skBrRecent:[];S.skBrOpen=!!store.skBrOpen;S.skBrPos=store.skBrPos||null;S.skHistOpen=!!store.skHistOpen;S.skHistPos=store.skHistPos||null;S.skBrLastT=store.skBrLastT||null;S.skOnionF1=!!store.skOnionF1;if(store.skTLScale)S.skTLScale=+store.skTLScale;S.skDark=!!store.skDark;S.skArt=store.skArt||null;S.skArtEd=store.skArtEd||null;S.skArtOpen=!!store.skArtOpen;if(store.skArtPos)S.skArtPos=store.skArtPos;S.skArtAdded=!!store.skArtAdded;if(Array.isArray(store.skGrads))S.skGrads=store.skGrads;if(store.skGLast)S.skGLast=store.skGLast;S.skGOpen=!!store.skGOpen;S.skGradFloat=store.skGradFloat||null;if(store.skWheelMode)S.skWheelMode=store.skWheelMode;S.skSecFl=store.skSecFl&&typeof store.skSecFl==='object'?store.skSecFl:{};S.skPanelSz=store.skPanelSz&&typeof store.skPanelSz==='object'?store.skPanelSz:{};S.skTLFloat=store.skTLFloat&&typeof store.skTLFloat.x==='number'?store.skTLFloat:null;S.skTimerFloat=!!store.skTimerFloat;S.skTimerPos=store.skTimerPos&&typeof store.skTimerPos.x==='number'?store.skTimerPos:null;S.skLag=store.skLag&&typeof store.skLag==='object'?store.skLag:null;S.skTLMode=store.skTLMode==='compact'?'compact':null;S.skSndBig=!!store.skSndBig;S.skSndMute=!!store.skSndMute;S.skTLThumb=store.skTLThumb!==false;S.skFLayers=store.skFLayers!==false;S.skColFloat=store.skColFloat&&typeof store.skColFloat.x==='number'?store.skColFloat:null;S.skPenFloat=store.skPenFloat&&typeof store.skPenFloat.x==='number'?store.skPenFloat:null;S.skSizeFloat=store.skSizeFloat&&typeof store.skSizeFloat.x==='number'?store.skSizeFloat:null;S.skColHide=!!store.skColHide;S.skPenHide=!!store.skPenHide;S.skFStrip=store.skFStrip!==false;S.skStacks=Array.isArray(store.skStacks)?store.skStacks.filter(st=>st&&Array.isArray(st.k)&&(st.k.length>1||(st.dock&&st.k.length))&&typeof st.x==='number').map(st=>Object.assign(st,{open:null})):[];S.skPFFloat=store.skPFFloat&&typeof store.skPFFloat.x==='number'?store.skPFFloat:null;S.skPlayPos=store.skPlayPos&&typeof store.skPlayPos.x==='number'?store.skPlayPos:null;S.skGrpLast=store.skGrpLast&&typeof store.skGrpLast==='object'?store.skGrpLast:{};S.skUI=typeof store.skUI==='number'?store.skUI:1;skUIApply();S.skPenFill=store.skPenFill||'#FFFFFF';S.skPenFillOn=!!store.skPenFillOn;S.skPenNoStroke=!!store.skPenNoStroke;S.skColTarget='stroke';S.skTool=store.skTool||'pen';S.skSize=store.skSize==null?1:store.skSize;S.skColor=store.skColor||'';S.skPressT=store.skPressT&&typeof store.skPressT==='object'?store.skPressT:{pen:store.skPress!==false};S.skPenLast=store.skPenLast||'pen';S.skOnion=Math.max(1,Math.min(3,(typeof store.skOnion==='number'&&store.skOnion)||1));S.skOnionOn=typeof store.skOnionOn==='boolean'?store.skOnionOn:(store.skOnion!==0);S.skTint=store.skTint!==false;S.skBooks=Array.isArray(store.skBooks)?store.skBooks:[];S.skBook=store.skBook||null;S.skBox=store.skBox!==false;S.skKeymap=store.skKeymap&&typeof store.skKeymap==='object'?store.skKeymap:{};setTimeout(()=>{try{skKeysToHost();}catch(e){}},0);S.skTilt=store.skTilt!==false;S.skTiltAmt=typeof store.skTiltAmt==='number'?store.skTiltAmt:null;S.skLFloat=!!store.skLFloat;S.skLHide=!!store.skLHide;S.skLPos=store.skLPos||null;S.skEraseMode=store.skEraseMode||'line';S.skColorPrev=store.skColorPrev||'';S._skColCur=store.skColor||'';S.skW=store.skW&&typeof store.skW==='object'?store.skW:null;S.skSmooth=typeof store.skSmooth==='number'?store.skSmooth:null;S.skStrip=!!store.skStrip;S.skCustom=Array.isArray(store.skCustom)?store.skCustom.slice(0,4):[];S.skBoards=Array.isArray(store.skBoards)?store.skBoards:[];S.skBoardOpen=store.skBoardOpen||null;S.skFrMini=!!store.skFrMini;S.skBdMini=!!store.skBdMini;S.skRecent=Array.isArray(store.skRecent)?store.skRecent.slice(0,8):[];S.skPals=Array.isArray(store.skPals)?store.skPals:[];S.skPalFloat=!!store.skPalFloat;S.skPalShow=!!store.skPalShow;S.skCropShow=!!store.skCropShow;S.skPPos=store.skPPos||null;S.skPalSolos=Array.isArray(store.skPalSolos)?store.skPalSolos:[];S.skPressAmt=typeof store.skPressAmt==='number'?store.skPressAmt:null;S.skPressOp=store.skPressOp==='both'?'both':!!store.skPressOp;S.skFlPops=store.skFlPops||null;S.skFlHide=store.skFlHide||null;S.skSelPos=store.skSelPos||null;S.skBrOpAdded=!!store.skBrOpAdded;S.skBg=store.skBg||'blank';S.skFloat=!!store.skFloat;S.skVert=!!store.skVert;S.skMini=!!store.skMini;S.skBarPos=store.skBarPos||null;}
 /* remember the color you had before the last change, for X */
 function skPrefsTrack(){if(S.skColor!==S._skColCur){if(S._skColCur!==undefined&&S._skColCur)S.skColorPrev=S._skColCur;S._skColCur=S.skColor;const c=String(S.skColor||'').toUpperCase();if(/^#[0-9A-F]{6}$/.test(c))S.skRecent=[c].concat((S.skRecent||[]).filter(x=>x!==c)).slice(0,8);}}
-function skPrefsOut(){const pc=skPenCols();return {skFamRot:S.skFamRot||0,skFamPin:!!S.skFamPin,skPalShade:S.skPalShade||[],skBrushes:Array.isArray(S.skBrushes)?S.skBrushes:null,skBrRecent:S.skBrRecent||[],skBrOpen:!!S.skBrOpen,skBrPos:S.skBrPos||null,skHistOpen:!!S.skHistOpen,skHistPos:S.skHistPos||null,skBrLastT:S.skBrLastT||null,skOnionF1:!!S.skOnionF1,skTLScale:+S.skTLScale||1,skDark:!!S.skDark,skGrads:skGrads(),skGLast:S.skGLast||null,skGOpen:!!S.skGOpen,skGradFloat:S.skGradFloat||null,skWheelMode:S.skWheelMode||'wheel',skSecFl:S.skSecFl||{},skPanelSz:S.skPanelSz||{},skTLFloat:S.skTLFloat||null,skTimerFloat:!!S.skTimerFloat,skTimerPos:S.skTimerPos||null,skLag:S.skLag||null,skTLMode:S.skTLMode||null,skSndBig:!!S.skSndBig,skSndMute:!!S.skSndMute,skTLThumb:S.skTLThumb!==false,skFLayers:S.skFLayers!==false,skPFFloat:S.skPFFloat||null,skStacks:S.skStacks||[],skFStrip:S.skFStrip!==false,skColFloat:S.skColFloat||null,skColHide:!!S.skColHide,skPenFloat:S.skPenFloat||null,skPenHide:!!S.skPenHide,skSizeFloat:S.skSizeFloat||null,skGrpLast:S.skGrpLast||{},skPlayPos:S.skPlayPos||null,skUI:skUI(),skPenFill:pc.fill,skPenFillOn:!!S.skPenFillOn,skPenNoStroke:!!S.skPenNoStroke,skTool:S.skTool||'pen',skSize:S.skSize==null?1:S.skSize,skColor:S.skColTarget==='fill'?(S.skPenStrokeC||''):(S.skColor||''),skPress:skPressOf('pen'),skPressT:S.skPressT||{},skPenLast:S.skPenLast||'pen',skOnion:S.skOnion||1,skOnionOn:!!S.skOnionOn,skTint:S.skTint!==false,skBooks:S.skBooks||[],skBook:S.skBook||null,skBox:S.skBox!==false,skKeymap:S.skKeymap||{},skTilt:S.skTilt!==false,skTiltAmt:S.skTiltAmt==null?null:S.skTiltAmt,skLFloat:!!S.skLFloat,skLHide:!!S.skLHide,skLPos:S.skLPos||null,skEraseMode:S.skEraseMode||'line',skColorPrev:S.skColorPrev||'',skW:S.skW||null,skSmooth:S.skSmooth==null?null:S.skSmooth,skStrip:!!S.skStrip,skCustom:S.skCustom||[],skFrMini:!!S.skFrMini,skBdMini:!!S.skBdMini,skBoards:Array.isArray(S.skBoards)?S.skBoards:[],skBoardOpen:S.skBoardOpen||null,skRecent:S.skRecent||[],skPals:Array.isArray(S.skPals)?S.skPals:[],skPalFloat:!!S.skPalFloat,skPalShow:!!S.skPalShow,skCropShow:!!S.skCropShow,skPPos:S.skPPos||null,skPalSolos:S.skPalSolos||[],skPressAmt:S.skPressAmt==null?null:S.skPressAmt,skPressOp:S.skPressOp||false,skFlPops:S.skFlPops||null,skFlHide:S.skFlHide||null,skSelPos:S.skSelPos||null,skBrOpAdded:!!S.skBrOpAdded,skBg:S.skBg||'blank',skFloat:!!S.skFloat,skVert:!!S.skVert,skMini:!!S.skMini,skBarPos:S.skBarPos||null};}
+function skPrefsOut(){const pc=skPenCols();return {skFamRot:S.skFamRot||0,skFamPin:!!S.skFamPin,skPalShade:S.skPalShade||[],skBrushes:Array.isArray(S.skBrushes)?S.skBrushes:null,skBrRecent:S.skBrRecent||[],skBrOpen:!!S.skBrOpen,skBrPos:S.skBrPos||null,skHistOpen:!!S.skHistOpen,skHistPos:S.skHistPos||null,skBrLastT:S.skBrLastT||null,skOnionF1:!!S.skOnionF1,skTLScale:+S.skTLScale||1,skDark:!!S.skDark,skArt:S.skArt||null,skArtEd:S.skArtEd||null,skArtOpen:!!S.skArtOpen,skArtPos:S.skArtPos||null,skArtAdded:!!S.skArtAdded,skGrads:skGrads(),skGLast:S.skGLast||null,skGOpen:!!S.skGOpen,skGradFloat:S.skGradFloat||null,skWheelMode:S.skWheelMode||'wheel',skSecFl:S.skSecFl||{},skPanelSz:S.skPanelSz||{},skTLFloat:S.skTLFloat||null,skTimerFloat:!!S.skTimerFloat,skTimerPos:S.skTimerPos||null,skLag:S.skLag||null,skTLMode:S.skTLMode||null,skSndBig:!!S.skSndBig,skSndMute:!!S.skSndMute,skTLThumb:S.skTLThumb!==false,skFLayers:S.skFLayers!==false,skPFFloat:S.skPFFloat||null,skStacks:S.skStacks||[],skFStrip:S.skFStrip!==false,skColFloat:S.skColFloat||null,skColHide:!!S.skColHide,skPenFloat:S.skPenFloat||null,skPenHide:!!S.skPenHide,skSizeFloat:S.skSizeFloat||null,skGrpLast:S.skGrpLast||{},skPlayPos:S.skPlayPos||null,skUI:skUI(),skPenFill:pc.fill,skPenFillOn:!!S.skPenFillOn,skPenNoStroke:!!S.skPenNoStroke,skTool:S.skTool||'pen',skSize:S.skSize==null?1:S.skSize,skColor:S.skColTarget==='fill'?(S.skPenStrokeC||''):(S.skColor||''),skPress:skPressOf('pen'),skPressT:S.skPressT||{},skPenLast:S.skPenLast||'pen',skOnion:S.skOnion||1,skOnionOn:!!S.skOnionOn,skTint:S.skTint!==false,skBooks:S.skBooks||[],skBook:S.skBook||null,skBox:S.skBox!==false,skKeymap:S.skKeymap||{},skTilt:S.skTilt!==false,skTiltAmt:S.skTiltAmt==null?null:S.skTiltAmt,skLFloat:!!S.skLFloat,skLHide:!!S.skLHide,skLPos:S.skLPos||null,skEraseMode:S.skEraseMode||'line',skColorPrev:S.skColorPrev||'',skW:S.skW||null,skSmooth:S.skSmooth==null?null:S.skSmooth,skStrip:!!S.skStrip,skCustom:S.skCustom||[],skFrMini:!!S.skFrMini,skBdMini:!!S.skBdMini,skBoards:Array.isArray(S.skBoards)?S.skBoards:[],skBoardOpen:S.skBoardOpen||null,skRecent:S.skRecent||[],skPals:Array.isArray(S.skPals)?S.skPals:[],skPalFloat:!!S.skPalFloat,skPalShow:!!S.skPalShow,skCropShow:!!S.skCropShow,skPPos:S.skPPos||null,skPalSolos:S.skPalSolos||[],skPressAmt:S.skPressAmt==null?null:S.skPressAmt,skPressOp:S.skPressOp||false,skFlPops:S.skFlPops||null,skFlHide:S.skFlHide||null,skSelPos:S.skSelPos||null,skBrOpAdded:!!S.skBrOpAdded,skBg:S.skBg||'blank',skFloat:!!S.skFloat,skVert:!!S.skVert,skMini:!!S.skMini,skBarPos:S.skBarPos||null};}
 function skListen(db){
   db.collection('sketches').onSnapshot(s=>{S.skMain=new Map(s.docs.map(d=>[d.id,d.data()]));skSyncFromDb();},()=>{});
   db.collection('skparts').onSnapshot(s=>{S.skParts=new Map(s.docs.map(d=>[d.id,d.data()]));if(S.skMain)skSyncFromDb();},()=>{});
