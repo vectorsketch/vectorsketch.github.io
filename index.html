@@ -1312,6 +1312,9 @@ html.skdark .sknamecv .skname{color:#e8ecef}
 .skstage.drawtool .sklive{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2712%27%20height%3D%2712%27%3E%3Ccircle%20cx%3D%276%27%20cy%3D%276%27%20r%3D%272.2%27%20fill%3D%27%23222%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.2%27/%3E%3C/svg%3E") 6 6,auto}
 .skstage.drawtool.skpenin .sklive,.skstage.drawtool.skpenin .sklive *{cursor:none!important}
 
+/* the toolbar (and the menus that open from it) sits above floating and docked panels */
+.skbar.dock{z-index:115}.skbar.float{z-index:115}
+
 /* Vector Sketch (beta) extras */
 .vskbadge{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sheet,#fff);color:var(--ink,#23374A);box-shadow:0 2px 10px rgba(0,0,0,.12);font:600 12px/1 'Red Hat Display',system-ui,sans-serif}
 .vskbadge .vskb{padding:0 8px;opacity:.6;font-weight:800;letter-spacing:.02em}
@@ -1338,7 +1341,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.179";
+window.VSKVER="0.9.180";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1408,7 +1411,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261208131828',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261208134624',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -3846,6 +3849,15 @@ function skMakeFixed(w,h,back){const d=SKW.doc,V=SKW.view;if(!d.inf||!skSizeOK(w
   d.w=w;d.h=h;d.inf=false;SKW.moved=true;S.skSizeEdit=false;S.skPop=null;skSave();
   if(!back){skSetTool('board');flash('Canvas: '+w+' × '+h+'. Drag to place it, then pick a pen');}else{render();flash('Canvas: '+w+' × '+h);}}
 function skSizeOK(w,h){return w>=16&&h>=16&&w<=8000&&h<=8000;}
+/* make the page the size of a guide image (its own pixel size): the page moves onto the image, and the image and everything drawn
+   scale together so they stay lined up */
+function skCanvasFromGuide(g){const d=SKW&&SKW.doc;if(!d||!g)return;if(d.inf){flash('This drawing has no fixed page. Set a size in ⋯ › Canvas first.');return;}
+  let W=Math.round(g.iw||g.w),H=Math.round(g.ih||g.h);const k=Math.min(1,8000/W,8000/H);W=Math.max(16,Math.round(W*k));H=Math.max(16,Math.round(H*k));
+  const sx=W/g.w,sy=H/g.h,M=[sx,0,0,sy,g.x-sx*g.x,g.y-sy*g.y],before=skSnap();
+  d.strokes=d.strokes.map(st=>Object.assign({},st,skXf(st,M)));
+  for(const o of skGuides(d)){o.x=M[0]*o.x+M[4];o.y=M[3]*o.y+M[5];o.w*=sx;o.h*=sy;}
+  d.ox=Math.round(g.x);d.oy=Math.round(g.y);g.x=d.ox;g.y=d.oy;g.w=W;g.h=H;d.w=W;d.h=H;
+  SKW.undo.push({type:'snap',before,after:skSnap()});SKW.redo.length=0;SKW.sel=[];SKW.fitNext=true;skSave();render();flash('Canvas: '+W+' × '+H+' (from “'+g.name+'”)');}
 function skResize(w,h){const d=SKW.doc;if(d.inf||!skSizeOK(w,h))return;d.ox=Math.round((d.ox||0)+(d.w-w)/2);d.oy=Math.round((d.oy||0)+(d.h-h)/2);d.w=w;d.h=h;SKW.fitNext=true;skSave();render();flash('Canvas: '+w+' × '+h);}
 
 /* ---------- storyboards: a grid of panels on one canvas (doc.sb = {pw,ph,n,cols,texts,dur,nums,notes,frames}) ----------
@@ -4952,6 +4964,7 @@ function skGuideRows(){const d=SKW.doc,G=skGuides(d);
       h('button',{class:'sklb'+(g.hidden?' off':''),title:g.hidden?'Show this guide':'Hide this guide','aria-label':(g.hidden?'Show ':'Hide ')+g.name,onclick:()=>{g.hidden=!g.hidden;skSave();render();}},skIcoL(g.hidden?'eyeoff':'eye')),
       h('button',{class:'sklname',title:'Guide (not exported)'+(g.f?' · on one frame only':''),onclick:()=>{S.skGuideEd=on?null:g.id;render();}},skIcoL('image'),' '+g.name+(g.f&&skHasFrames(d)?' · f'+(d.frames.indexOf(g.f)+1):'')),
       h('button',{class:'sklb'+(g.locked?'':' off'),title:g.locked?'Unlock to move or scale it':'Lock it','aria-label':(g.locked?'Unlock ':'Lock ')+g.name,onclick:()=>{g.locked=!g.locked;if(!g.locked){S.skGuideEd=g.id;flash('Drag the guide to move it, drag a corner to scale it');}skSave();render();}},skIcoL(g.locked?'lock':'unlock')),
+      g.iw&&!d.inf?h('button',{class:'sklb',title:'Make the canvas this image’s size ('+g.iw+' × '+g.ih+')','aria-label':'Canvas size from '+g.name,onclick:()=>skCanvasFromGuide(g)},skIcoL('canvas')):null,
       h('button',{class:'sklb'+(arm?' skarm':''),title:arm?'Tap again to delete this guide':'Delete guide','aria-label':'Delete '+g.name,onclick:()=>skGuideDel(g.id)},skIcoL('clear')));
     if(!on)return rw;const lab=h('span',null,Math.round(op*100)+'%');
     return [rw,h('label',{class:'sklop',title:'Guide opacity'},skIcoL('opacity'),h('input',{type:'range',min:'5',max:'100',step:'5',value:String(Math.round(op*100)),'aria-label':'Guide opacity',
@@ -5790,6 +5803,7 @@ function skToolbar(){try{skSelColorSync();}catch(e){}const fl=!!S.skFloat,t=skTo
           S.skSizeEdit?(doc.inf?[doc.page?h('button',{class:'skrow',onclick:()=>skMakeFixed(doc.page.w,doc.page.h,true)},skIcoL('canvas'),'Back to '+doc.page.w+' × '+doc.page.h):null,
               skSizeForm((w,hh)=>skMakeFixed(w,hh),doc.page?doc.page.w:1920,doc.page?doc.page.h:1080,'Set size')]
             :[skSizeForm((w,hh)=>{S.skSizeEdit=false;S.skPop=null;skResize(w,hh);},doc.w,doc.h,'Apply'),
+              ...skGuides(doc).filter(g=>g.iw).map(g=>h('button',{class:'skrow',onclick:()=>{S.skSizeEdit=false;S.skPop=null;skCanvasFromGuide(g);}},skIcoL('image'),'Size of “'+g.name+'”',h('span',{class:'skrowv'},g.iw+' × '+g.ih))),
               h('button',{class:'skrow',onclick:skMakeInf},skIcoL('infinite'),'Make it infinite')]):null,
           h('div',{class:'skrow skrowseg'},'Background',h('span',{class:'skseg'},bgs.map(([v,l])=>h('button',{class:'skmtb'+((doc.bg||'blank')===v?' on':''),title:l,'aria-label':'Background: '+l,'aria-pressed':String((doc.bg||'blank')===v),
             onclick:()=>{doc.bg=v;S.skBg=v;saveUI();skSave();render();}},skIcoL('bg_'+v))))),
