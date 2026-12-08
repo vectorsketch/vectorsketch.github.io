@@ -1338,7 +1338,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.177";
+window.VSKVER="0.9.178";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1408,7 +1408,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261208130804',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261208131504',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -5703,7 +5703,8 @@ function skSecFloatViews(){return null;if(!SKW)return null;const FL=S.skSecFl||{
 function skSizeItems(){const raw=skSizeItems0(),pad=raw[0],fl=raw[1],flat=raw.slice(2).flat(Infinity).filter(Boolean),isC=(e,c)=>e&&e.classList&&e.classList.contains(c);
   const k=flat.findIndex(e=>isC(e,'skszrow')),tpr=k>0?flat.slice(0,k):[],rest=k>=0?flat.slice(k):flat,pi=rest.findIndex(e=>isC(e,'skmh')),sizeP=pi<0?rest:rest.slice(0,pi),penP=pi<0?[]:rest.slice(pi);
   for(const e of tpr.concat(penP))if(isC(e,'skmh')){e.classList.remove('skmh');e.classList.add('skgh');}
-  return [pad,fl].concat(skSecs('pen',[h('div',{class:'skgh'},'Size & smoothing'),...sizeP,...tpr,...penP]));}
+  /* the size pad lives in one place: once it floats in its own panel it leaves the pen settings, and comes back when that panel is closed */
+  return [S.skSizeFloat?null:pad,fl].concat(skSecs('pen',[h('div',{class:'skgh'},'Size & smoothing'),...sizeP,...tpr,...penP]));}
 function skSizeItems0(){const t=skTool(),dt=skDrawTool(),doc=SKW.doc;return [skSizePad(),h('div',{class:'skszfl'},S.skPenFloat?null:h('button',{class:'sksecfl skpopfl',title:'Float the pen settings in their own panel','aria-label':'Float the pen settings',onclick:()=>{S.skPop=null;S.skPenFloat={x:Math.max(8,innerWidth-640),y:90};S.skPenHide=false;saveUI();render();}},skIcoL('float')),
     h('button',{class:'tlink',title:'Keep just the size pad on screen in its own small panel','aria-pressed':String(!!S.skSizeFloat),onclick:()=>{S.skPop=null;S.skSizeFloat=S.skSizeFloat?null:{x:Math.max(8,innerWidth-260),y:Math.max(90,innerHeight-260)};saveUI();render();}},skIcoL('popout'),S.skSizeFloat?'Close size panel':'Size panel'))].concat((()=>{const w=skBaseW(dt);
         const tpr=skPenCtx()?(()=>{const L=skPenSel(),st=L[0],a=st?((st.tp&&st.tp[0])||0):(+S.skTaperS||0),b=st?((st.tp&&st.tp[1])||0):(+S.skTaperE||0),ink=st?!!st.ink:!!S.skInk;
