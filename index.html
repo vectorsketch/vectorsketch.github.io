@@ -1314,6 +1314,9 @@ html.skdark .sknamecv .skname{color:#e8ecef}
 
 /* the toolbar (and the menus that open from it) sits above floating and docked panels */
 .skbar.dock{z-index:115}.skbar.float{z-index:115}
+/* holding Z: the zoom cursor wins over every tool's own cursor (Alt shows zoom out) */
+body.zoomkey #app .skstage .sklive{cursor:zoom-in!important}
+body.zoomkey.zoomalt #app .skstage .sklive{cursor:zoom-out!important}
 
 /* Vector Sketch (beta) extras */
 .vskbadge{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sheet,#fff);color:var(--ink,#23374A);box-shadow:0 2px 10px rgba(0,0,0,.12);font:600 12px/1 'Red Hat Display',system-ui,sans-serif}
@@ -1341,7 +1344,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.180";
+window.VSKVER="0.9.181";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1411,7 +1414,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261208134624',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261208135220',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -2969,7 +2972,7 @@ function skEditor(){const doc=SKW.doc,inf=!!doc.inf,W=doc.w,H=doc.h,bgc=doc.bg==
         SKW.undo.push({type:'edit',items});SKW.redo.length=0;if(S.skGStop==null)S.skGStop=0;skSave();render();}return;}
     if(board){if(!e||e.pointerId===board.id){const b=board;board=null;if((doc.ox||0)!==b.ox||(doc.oy||0)!==b.oy){SKW.undo.push({type:'board',a:[b.ox,b.oy],b:[doc.ox||0,doc.oy||0]});SKW.redo.length=0;skSave();skBarSync();}}return;}
     if(gest){if(touches.size<2){gest=null;skViewSave();}return;}
-    if(zoomd){if(!e||e.pointerId===zoomd.id){zoomd=null;skViewSave();render();}return;}
+    if(zoomd){if(!e||e.pointerId===zoomd.id){if(e&&Math.hypot(e.clientX-zoomd.x0,e.clientY-zoomd.cy)<4){const t=Math.max(.1,Math.min(64,V.z*(e.altKey?.5:2)));zoomAt(t/V.z,zoomd.cx,zoomd.cy);}zoomd=null;skViewSave();render();}return;}
     if(sizing){if(!e||e.pointerId===sizing.id){sizing=null;saveUI();drawLive();}return;}
     if(rotd){if(!e||e.pointerId===rotd.id){rotd=null;skViewSave();}return;}
     if(pan){if(!e||e.pointerId===pan.id){pan=null;document.body.classList.remove('grabbing');skViewSave();}return;}
@@ -3011,7 +3014,8 @@ function skFitView(cw,ch){const V=SKW.view,d=SKW.doc,a=V.r||0,c=Math.abs(Math.co
 function skFlat(doc){const b=doc.inf?skBBox(doc,40):(doc.ox||doc.oy)?{x:doc.ox||0,y:doc.oy||0,w:doc.w,h:doc.h}:null;if(!doc.inf&&!b)return doc;if(!b)return Object.assign({},doc,{w:1400,h:1000});
   return Object.assign({},doc,{ox:0,oy:0,w:Math.ceil(b.w),h:Math.ceil(b.h),strokes:doc.strokes.map(st=>{const p=st.p.slice();for(let i=0;i<p.length;i+=3){p[i]=Math.round((p[i]-b.x)*10)/10;p[i+1]=Math.round((p[i+1]-b.y)*10)/10;}const o=Object.assign({},st,{p});if(st.r)o.r=st.r.map(r=>r.map((v,i)=>Math.round((v-(i%2?b.y:b.x))*10)/10));return o;})});}
 /* let go of a held tool key: go back to the tool you had (a quick tap just switches) */
-addEventListener('keyup',e=>{if(e.code==='KeyZ'&&S.skZoomKey){S.skZoomKey=false;document.body.classList.remove('zoomkey');}},true);
+addEventListener('keyup',e=>{if(e.code==='KeyZ'&&S.skZoomKey){S.skZoomKey=false;document.body.classList.remove('zoomkey','zoomalt');}if(e.key==='Alt')document.body.classList.remove('zoomalt');},true);
+addEventListener('keydown',e=>{if(e.key==='Alt'&&S.skZoomKey)document.body.classList.add('zoomalt');},true);
 addEventListener('keyup',e=>{const sp=S.skSpring;if(!sp||e.code!==sp.key)return;S.skSpring=null;if(!skActive())return;if(sp.used||Date.now()-sp.t>350)skSetTool(sp.from);},true);
 /* Space: hold and drag to move around; a quick tap (no drag) plays or stops the frames */
 let SKSPT=0,SKSPUSED=false;
@@ -3028,7 +3032,7 @@ function skApply(a,undo){const d=SKW.doc;
   else if(a.type==='adds'){if(undo){const x=new Set(a.sts);d.strokes=d.strokes.filter(st=>!x.has(st));}else d.strokes.push(...a.sts);}
   else if(a.type==='del'){if(undo){for(const it of a.items.slice().reverse())d.strokes.splice(it.i,0,it.st);}else for(const it of a.items){const i=d.strokes.indexOf(it.st);if(i>=0)d.strokes.splice(i,1);}}
   else if(a.type==='clear'){d.strokes=undo?a.all.slice():[];}
-  else if(a.type==='snap')skSnapSet(d,undo?a.before:a.after);
+  else if(a.type==='snap'){skSnapSet(d,undo?a.before:a.after);if(a.before.pg&&a.after.pg&&a.before.pg!==a.after.pg)skPageSet(d,undo?a.before.pg:a.after.pg);}
   else if(a.type==='board'){const q=undo?a.a:a.b;d.ox=q[0];d.oy=q[1];SKW.moved=true;}
   else if(a.type==='pal'){const pl=skPals().find(x=>x.id===a.id);if(pl){pl.colors=(undo?a.a:a.b).slice();skPalsSave();}try{render();}catch(e){}}
   else if(a.type==='bgc'){skBgSet(d,(undo?a.a:a.b)||null);try{render();}catch(e){}}
@@ -3798,7 +3802,8 @@ addEventListener('keydown',e=>{if(!skActive()||(e.target.closest&&e.target.close
   else if(k.startsWith('Arrow')&&skTool()==='pt'&&SKW.ped&&SKW.ped.sel.size){e.preventDefault();const n=e.shiftKey?10:1;skPtNudge(k==='ArrowLeft'?-n:k==='ArrowRight'?n:0,k==='ArrowUp'?-n:k==='ArrowDown'?n:0);}
   else if(k.startsWith('Arrow')&&skSel().length){e.preventDefault();const n=e.shiftKey?10:1;skNudge(k==='ArrowLeft'?-n:k==='ArrowRight'?n:0,k==='ArrowUp'?-n:k==='ArrowDown'?n:0);}});
 /* layer changes (add, delete, move, rename, opacity) undo as a snapshot of the layer list and strokes */
-const skSnap=()=>{const d=SKW.doc;return {layers:d.layers.map(l=>Object.assign({},l)),cur:d.cur,strokes:d.strokes.slice()};};
+const skSnap=()=>{const d=SKW.doc;return {layers:d.layers.map(l=>Object.assign({},l)),cur:d.cur,strokes:d.strokes.slice(),pg:JSON.stringify({w:d.w,h:d.h,ox:d.ox||0,oy:d.oy||0,inf:!!d.inf,g:skGuides(d).map(g=>[g.id,g.x,g.y,g.w,g.h])})};};
+function skPageSet(d,pg){try{const o=JSON.parse(pg);d.w=o.w;d.h=o.h;d.ox=o.ox;d.oy=o.oy;if(o.inf)d.inf=true;else delete d.inf;const m=new Map(o.g.map(x=>[x[0],x]));for(const g of skGuides(d)){const x=m.get(g.id);if(x){g.x=x[1];g.y=x[2];g.w=x[3];g.h=x[4];}}SKW.fitNext=true;}catch(e){}}
 /* ---------- Simplify: fewer points (like Illustrator's Object > Path > Simplify) ----------
    Works on the selection if there is one, otherwise the current layer. The slider previews live; Apply is one undo step. */
 const skSimpCount=st=>skIsFill(st)?(st.r||[]).reduce((a,r)=>a+r.length/2,0):st.p.length/3;
@@ -3858,7 +3863,7 @@ function skCanvasFromGuide(g){const d=SKW&&SKW.doc;if(!d||!g)return;if(d.inf){fl
   for(const o of skGuides(d)){o.x=M[0]*o.x+M[4];o.y=M[3]*o.y+M[5];o.w*=sx;o.h*=sy;}
   d.ox=Math.round(g.x);d.oy=Math.round(g.y);g.x=d.ox;g.y=d.oy;g.w=W;g.h=H;d.w=W;d.h=H;
   SKW.undo.push({type:'snap',before,after:skSnap()});SKW.redo.length=0;SKW.sel=[];SKW.fitNext=true;skSave();render();flash('Canvas: '+W+' × '+H+' (from “'+g.name+'”)');}
-function skResize(w,h){const d=SKW.doc;if(d.inf||!skSizeOK(w,h))return;d.ox=Math.round((d.ox||0)+(d.w-w)/2);d.oy=Math.round((d.oy||0)+(d.h-h)/2);d.w=w;d.h=h;SKW.fitNext=true;skSave();render();flash('Canvas: '+w+' × '+h);}
+function skResize(w,h){const d=SKW.doc;if(d.inf||!skSizeOK(w,h))return;const before=skSnap();d.ox=Math.round((d.ox||0)+(d.w-w)/2);d.oy=Math.round((d.oy||0)+(d.h-h)/2);d.w=w;d.h=h;SKW.undo.push({type:'snap',before,after:skSnap()});SKW.redo.length=0;SKW.fitNext=true;skSave();render();flash('Canvas: '+w+' × '+h);}
 
 /* ---------- storyboards: a grid of panels on one canvas (doc.sb = {pw,ph,n,cols,texts,dur,nums,notes,frames}) ----------
    each panel has a number and a notes strip under it; numbers, notes and frames can each be hidden */
