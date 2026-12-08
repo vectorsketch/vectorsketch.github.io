@@ -1280,6 +1280,11 @@ html.skdark .sknamecv .skname{color:#e8ecef}
 .skstdiv>span{width:36px;height:4px;border-radius:2px;background:var(--rule,#c9ced6);opacity:.9;transition:background .12s,width .12s}
 .skstdiv:hover>span,.skstdiv.on>span{background:#1E88E5;width:56px}
 
+/* floating toolbar: a bigger grip, and the empty space on the bar drags it too */
+.skbar.float{touch-action:none}
+.skbar.float .skgrip{padding:6px 8px;font-size:1.25rem}
+.skbar.float.skbardrag{transition:none!important;cursor:grabbing}
+
 /* Vector Sketch (beta) extras */
 .vskbadge{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sheet,#fff);color:var(--ink,#23374A);box-shadow:0 2px 10px rgba(0,0,0,.12);font:600 12px/1 'Red Hat Display',system-ui,sans-serif}
 .vskbadge .vskb{padding:0 8px;opacity:.6;font-weight:800;letter-spacing:.02em}
@@ -1306,7 +1311,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.174";
+window.VSKVER="0.9.175";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1376,7 +1381,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261208121651',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261208125840',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -2585,7 +2590,8 @@ function skEditor(){const doc=SKW.doc,inf=!!doc.inf,W=doc.w,H=doc.h,bgc=doc.bg==
       if(hv&&!cur){const a=toS(L[0],L[1]),o=toS(L[4],L[5]),e=toS(hv[0],hv[1]);ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.bezierCurveTo(o[0],o[1],e[0],e[1],e[0],e[1]);ctx.stroke();ctx.setLineDash([]);
         if(A.length>=2){const f=toS(A[0][0],A[0][1]);if(Math.hypot(f[0]-e[0],f[1]-e[1])<hs/2+6){ctx.beginPath();ctx.arc(f[0],f[1],hs,0,7);ctx.stroke();}}}}
     if(P)draw(P.v,P.sel,vecShowH(P));
-    if(cur&&cur.vp==='mq'){const a=cur.ss,b=cur.cs;ctx.setLineDash([5,4]);ctx.fillStyle='rgba(30,136,229,.06)';ctx.fillRect(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));ctx.strokeRect(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));ctx.setLineDash([]);}
+    if(cur&&cur.vp==='mq'&&cur.lasso){ctx.setLineDash([5,4]);ctx.fillStyle='rgba(30,136,229,.06)';ctx.beginPath();cur.pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.fill();ctx.stroke();ctx.setLineDash([]);}
+    else if(cur&&cur.vp==='mq'){const a=cur.ss,b=cur.cs;ctx.setLineDash([5,4]);ctx.fillStyle='rgba(30,136,229,.06)';ctx.fillRect(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));ctx.strokeRect(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));ctx.setLineDash([]);}
     ctx.restore();};
   const snap45=(ox,oy,x,y)=>{const dx=x-ox,dy=y-oy,a=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*(Math.PI/4),d=Math.hypot(dx,dy)*Math.cos(Math.atan2(dy,dx)-a);return [ox+Math.cos(a)*d,oy+Math.sin(a)*d];};
   const penDown=e=>{const r=live.getBoundingClientRect(),sx=e.clientX-r.left,sy=e.clientY-r.top;let [x,y]=pt(e),P=SKW.pen;const rad=hsz()/2+6,base0={id:e.pointerId,sx:e.clientX,sy:e.clientY,moved:false,touch:e.pointerType==='touch'};
@@ -2630,14 +2636,14 @@ function skEditor(){const doc=SKW.doc,inf=!!doc.inf,W=doc.w,H=doc.h,bgc=doc.bg==
     const hs=new Set(hits(x,y,st=>skSelable(doc,st))),order=skVisStrokes(doc);let hit=null;for(let i=order.length-1;i>=0;i--)if(hs.has(doc.strokes.indexOf(order[i]))){hit=order[i];break;}
     if(hit&&(!P||hit!==P.st)){if(skLid(doc,hit)!==doc.cur)doc.cur=skLid(doc,hit);if(skIsFill(hit)){const conv=skFillToShapes(hit);if(!conv){flash('This fill’s outline is too complex to edit point by point.');return;}hit=conv;}
       SKW.ped={st:hit,p:null,sel:new Set()};if(!skPed()){flash('That line is too short to edit.');return;}SKW.ptLast=Date.now();SKW.ptLastAt=[x,y];drawLive();return;}
-    if(P){cur=Object.assign(base0,{vp:'mq',ss:[sx,sy],cs:[sx,sy],add:e.shiftKey});drawLive();return;}
+    if(P){cur=Object.assign(base0,{vp:'mq',ss:[sx,sy],cs:[sx,sy],add:e.shiftKey,sub:e.altKey&&!e.shiftKey,lasso:!!S.skPtLasso,pts:[[sx,sy]]});drawLive();return;}
     SKW.ped=null;drawLive();};
   const vecMove=(c,e)=>{if(!c.moved&&Math.hypot(e.clientX-c.sx,e.clientY-c.sy)<3)return;c.moved=true;let [x,y]=pt(e);
     if(c.vp==='symc'){const d=doc;d.symc=[Math.round(x),Math.round(y)];if(!d.inf){const cx=(d.ox||0)+d.w/2,cy=(d.oy||0)+d.h/2;if(Math.hypot(x-cx,y-cy)*V.z<10)d.symc=null;}drawLive();return;}
     if(c.vp==='shape'){c.end=[x,y];c.shift=e.shiftKey;c.alt=e.altKey;c.tmp=shapeStroke(c);drawLive();return;}
     if(c.vp==='pen'){const P=SKW.pen;if(!P)return;const A=P.a[c.i];if(e.shiftKey)[x,y]=snap45(A[0],A[1],x,y);
       A[4]=x;A[5]=y;if(e.altKey)A[7]=1;else{A[2]=2*A[0]-x;A[3]=2*A[1]-y;A[7]=0;}drawLive();return;}
-    if(c.vp==='mq'){const r=live.getBoundingClientRect();c.cs=[e.clientX-r.left,e.clientY-r.top];drawLive();return;}
+    if(c.vp==='mq'){const r=live.getBoundingClientRect();c.cs=[e.clientX-r.left,e.clientY-r.top];if(c.lasso){const L=c.pts[c.pts.length-1];if(Math.hypot(c.cs[0]-L[0],c.cs[1]-L[1])>2)c.pts.push(c.cs.slice());}drawLive();return;}
     if(c.vp==='bend'){const st=c.bst,o=c.o,s=c.s,dx=x-c.e0[0],dy=y-c.e0[1],L=Math.min(c.tot*.6,Math.max(12,3*Math.hypot(dx,dy))),q=o.slice();
       for(let i=0;i<s.length;i++){if(s[i]>=L)continue;const t=1-s[i]/L,w=t*t*(3-2*t);q[i*3]+=dx*w;q[i*3+1]+=dy*w;}
       st.p=q;SKSM.delete(st);st.m=Date.now();paintTo(base,doc.strokes);drawLive();return;}
@@ -2661,7 +2667,9 @@ function skEditor(){const doc=SKW.doc,inf=!!doc.inf,W=doc.w,H=doc.h,bgc=doc.bg==
       else if(!c.moved){SKW.ped={st,p:null,sel:new Set()};skPed();}paintTo(base,doc.strokes);drawLive();return;}
     const P=skPed();
     if(c.vp==='mq'){if(P){const a=c.ss,b=c.cs,x0=Math.min(a[0],b[0]),x1=Math.max(a[0],b[0]),y0=Math.min(a[1],b[1]),y1=Math.max(a[1],b[1]);
-        if(x1-x0<3&&y1-y0<3){if(!c.add)SKW.ped=null;}else{const s2=c.add?new Set(P.sel):new Set();P.v.a.forEach((q,i)=>{const s3=toS(q[0],q[1]);if(s3[0]>=x0&&s3[0]<=x1&&s3[1]>=y0&&s3[1]<=y1)s2.add(i);});P.sel=s2;}}drawLive();return;}
+        const inPoly=(px,py,pl)=>{let o=false;for(let i=0,j=pl.length-1;i<pl.length;j=i++){const [xi,yi]=pl[i],[xj,yj]=pl[j];if((yi>py)!==(yj>py)&&px<(xj-xi)*(py-yi)/(yj-yi)+xi)o=!o;}return o;};
+        const bb=c.lasso?c.pts.reduce((m,q)=>[Math.min(m[0],q[0]),Math.max(m[1],q[0]),Math.min(m[2],q[1]),Math.max(m[3],q[1])],[1e9,-1e9,1e9,-1e9]):null;
+        if(bb?(bb[1]-bb[0]<3&&bb[3]-bb[2]<3):(x1-x0<3&&y1-y0<3)){if(!c.add&&!c.sub)SKW.ped=null;}else{const s2=c.add||c.sub?new Set(P.sel):new Set();P.v.a.forEach((q,i)=>{const s3=toS(q[0],q[1]),hit=c.lasso?c.pts.length>2&&inPoly(s3[0],s3[1],c.pts):(s3[0]>=x0&&s3[0]<=x1&&s3[1]>=y0&&s3[1]<=y1);if(hit){if(c.sub)s2.delete(i);else s2.add(i);}});P.sel=s2;}}drawLive();return;}
     if(P&&c.vp==='pull'&&!c.moved){skVecCorner(P.v,c.i);skPedApply(P);}
     if(P&&c.b)skPedPush(P,c.b);paintTo(base,doc.strokes);drawLive();};
   /* pan & zoom (infinite canvas only) */
@@ -2761,6 +2769,8 @@ function skEditor(){const doc=SKW.doc,inf=!!doc.inf,W=doc.w,H=doc.h,bgc=doc.bg==
       else cur={sel:skTool()==='ptr'?'rect':skTool(),id:e.pointerId,touch:e.pointerType==='touch',pts:[x,y],ss:[e.clientX-lr.left,e.clientY-lr.top],add:e.shiftKey,sub:e.altKey};
       drawLive();return;}
     if(skTool()==='fill'){S.inking=false;const [x,y]=pt(e),lr=live.getBoundingClientRect();
+      /* inside a hole of a shape the same color you're filling with (a blob brush shape, say): the hole closes and it becomes one solid shape. Alt+click always makes a separate fill. */
+      if(!e.altKey&&skFillHole(doc,x,y,skColor()))return;
       const cs=[fromS(0,0),fromS(lr.width,0),fromS(lr.width,lr.height),fromS(0,lr.height)],rx0=Math.min(...cs.map(q=>q[0])),ry0=Math.min(...cs.map(q=>q[1])),rx1=Math.max(...cs.map(q=>q[0])),ry1=Math.max(...cs.map(q=>q[1])),region=inf?{x:rx0,y:ry0,w:rx1-rx0,h:ry1-ry0}:(()=>{const OX=doc.ox||0,OY=doc.oy||0,a=Math.min(rx0,OX),b=Math.min(ry0,OY);return {x:a,y:b,w:Math.max(rx1,OX+W)-a,h:Math.max(ry1,OY+H)-b};})(),k=Math.min(inf?V.z:2,2600/Math.max(region.w,region.h));
       const res=skFillCompute(skVisStrokes(doc),region,k,x,y,false,6*k/V.z);/* gaps up to ~6 screen pixels count as closed */
       if(res.err){flash(res.err==='line'?'Tap inside a shape, not on a line.':res.err==='open'?'That area isn’t closed. Close the shape (or zoom out so all of it is on screen) and try again.':'Tap inside the drawing.');return;}
@@ -2905,7 +2915,7 @@ const skSelTool=()=>skTool()==='lasso'||skTool()==='rect'||skTool()==='ptr';
 const skPressOf=t=>{const v=S.skPressT&&S.skPressT[t];return v===undefined?true:v;};
 const skPressSet=(t,v)=>{S.skPressT=Object.assign({},S.skPressT,{[t]:!!v});};
 try{Object.defineProperty(S,'skPress',{configurable:true,enumerable:false,get:()=>skPressOf(skDrawTool()),set:v=>skPressSet(skDrawTool(),v!==false)});}catch(e){}
-function skSetTool(k){if(['pen','marker','hl','blob'].includes(k))S.skPenLast=k;if((S.skPickBg||S.skPickBrush)&&k!=='pick'){S.skPickBg=false;S.skPickBrush=false;S.skPickStop=null;}const t=skTool();if(k!==t)S.skLast=t;try{const sub=k==='shape'?'shape:'+(S.skShape||'rect'):k==='eraser'?'eraser:'+(S.skEraseMode==='part'?'part':'line'):k,g=SK_GROUPS.find(x=>x[2].includes(sub));if(g)S.skGrpLast=Object.assign({},S.skGrpLast||{},{[g[0]]:sub});}catch(e){}if(S.skColTarget==='fill'&&!['vpen','shape','ptr','pt','lasso','rect','hand','rotv','pick'].includes(k))skColTargetSet('stroke');if(SKW&&SKW.drawLive)setTimeout(()=>SKW&&SKW.drawLive&&SKW.drawLive(),0);if(SKW&&SKW.pen&&k!=='vpen')skPenFinish();if(SKW&&!['pt','padd','pdel','pconv','vpen'].includes(k))SKW.ped=null;if(k==='pick'&&t!=='pick')S.skPrevTool=t;S.skTool=k;if(k==='hl'&&(!S.skColor||S.skColor==='#23374A'||S.skColor==='#111111'))S.skColor='#FFC107';
+function skSetTool(k){if(k!=='pt')S.skPtLasso=false;if(['pen','marker','hl','blob'].includes(k))S.skPenLast=k;if((S.skPickBg||S.skPickBrush)&&k!=='pick'){S.skPickBg=false;S.skPickBrush=false;S.skPickStop=null;}const t=skTool();if(k!==t)S.skLast=t;try{const sub=k==='shape'?'shape:'+(S.skShape||'rect'):k==='eraser'?'eraser:'+(S.skEraseMode==='part'?'part':'line'):k,g=SK_GROUPS.find(x=>x[2].includes(sub));if(g)S.skGrpLast=Object.assign({},S.skGrpLast||{},{[g[0]]:sub});}catch(e){}if(S.skColTarget==='fill'&&!['vpen','shape','ptr','pt','lasso','rect','hand','rotv','pick'].includes(k))skColTargetSet('stroke');if(SKW&&SKW.drawLive)setTimeout(()=>SKW&&SKW.drawLive&&SKW.drawLive(),0);if(SKW&&SKW.pen&&k!=='vpen')skPenFinish();if(SKW&&!['pt','padd','pdel','pconv','vpen'].includes(k))SKW.ped=null;if(k==='pick'&&t!=='pick')S.skPrevTool=t;S.skTool=k;if(k==='hl'&&(!S.skColor||S.skColor==='#23374A'||S.skColor==='#111111'))S.skColor='#FFC107';
   if(SKW&&!['lasso','rect','ptr','hand','rotv','board','pt','pick','vpen','padd','pdel','pconv','grad'].includes(k))SKW.sel=[];saveUI();render();}
 /* selection reaches every layer that's showing and unlocked, not just the current one */
 function skSelable(d,st){if(st.lk||st.hid)return false;if(SKW&&SKW.iso&&d===SKW.doc&&!skInIso(st))return false;const id=skLid(d,st);if(SKW&&SKW.solo&&d===SKW.doc&&id!==SKW.solo)return false;const L=(d.layers||[]).find(l=>l.id===id);return !L||(!L.hidden&&!L.locked);}
@@ -3494,7 +3504,7 @@ const SK_FIXED=[['Tools',[['Pen side button','Erase while held'],['Hold a tool k
   ['Brush',[['Alt + right-drag','Size (drag left / right; pen button works)']]],
   ['Selection',[['Shift+Ctrl+A or Esc','Deselect'],['Shift+drag','Add to selection'],['Alt+drag','Take away from selection'],['Drag inside','Move (Shift: straight lines)'],['Alt+drag inside','Duplicate and move'],['Corner / side handles','Scale (Shift: keep proportions, Alt: from center)'],['Round handle','Rotate (Shift: 45° steps)'],['Arrows','Nudge (Shift: ×10)'],['Delete / Backspace','Delete'],['Long-press or right-click a line','Arrange, duplicate or delete it']]],
   ['Pen',[['Click / drag','Corner point / curve point (Shift: 45°, Alt: break the handle)'],['Click the first point','Close the shape'],['Enter, Esc or the last point','Finish the line'],['Backspace or Ctrl+Z while drawing','Take back the last point']]],
-  ['Direct selection',[['Drag a point, handle or curve','Reshape it (Shift: 45° / straight)'],['Alt+drag a handle','Break it into a corner'],['Alt+drag a point','Pull out its handles, even when they sit on the point (Alt+click: corner ↔ curve)'],['Drag any visible point','Works on every layer; hide or lock a layer, group or shape to keep it out'],['Double-click a line','Add a point'],['Drag an empty area','Select points in a box (Shift adds)'],['Delete','Remove the selected points'],['Arrows','Nudge the selected points']]],
+  ['Direct selection',[['Drag a point, handle or curve','Reshape it (Shift: 45° / straight)'],['Alt+drag a handle','Break it into a corner'],['Alt+drag a point','Pull out its handles, even when they sit on the point (Alt+click: corner ↔ curve)'],['Drag any visible point','Works on every layer; hide or lock a layer, group or shape to keep it out'],['L while editing points','Lasso the points instead of a rectangle (Shift adds, Alt takes away); L again for the rectangle'],['Double-click a line','Add a point'],['Drag an empty area','Select points in a box (Shift adds)'],['Delete','Remove the selected points'],['Arrows','Nudge the selected points']]],
   ['View',[['Two-finger tap','Undo'],['Three-finger tap','Redo'],['Ctrl+wheel','Zoom'],['Two-finger twist','Rotate view'],['Compass','Tap: nearest quarter turn · double-tap: 0°']]]];
 /* key names: written the way they're shown ("Ctrl+Shift+B"), turned into codes when matching */
 const SK_KN={'[':'BracketLeft',']':'BracketRight',',':'Comma','.':'Period','`':'Backquote','−':'Minus','-':'Minus','=':'Equal','/':'Slash',';':'Semicolon',"'":'Quote','\\':'Backslash'};
@@ -3631,6 +3641,7 @@ addEventListener('keydown',e=>{if(!skActive()||(e.target.closest&&e.target.close
   else if(lk==='o'&&e.shiftKey)tool('board');
   else if(lk==='p'&&e.shiftKey){if(!S.skPalFloat){S.skPalFloat=true;S.skPalShow=true;}else S.skPalShow=!S.skPalShow;saveUI();render();}
   else if(lk==='r')tool('rotv');else if(lk==='e'){if(e.shiftKey){e.preventDefault();S.skEraseMode=skErasePart()?'line':'part';saveUI();flash(skErasePart()?'Eraser: just where you rub':'Eraser: whole lines');render();}else tool('eraser');}else if(lk==='f'&&e.shiftKey)tool('sfill');else if(lk==='g')tool('grad');else if(lk==='f')tool('fill');else if(lk==='i')tool('pick');else if(lk==='h')tool('hand');
+  else if(lk==='l'&&!e.shiftKey&&skTool()==='pt'&&skPed()){e.preventDefault();if(e.repeat)return;S.skPtLasso=!S.skPtLasso;flash(S.skPtLasso?'Lasso the points (Shift adds, Alt takes away) · L for the rectangle':'Rectangle around the points');render();}
   else if(lk==='l')tool(e.shiftKey&&skTool()==='lasso'?'rect':'lasso');
   else if(lk==='v')tool('ptr');
   else if(lk==='m')tool(e.shiftKey&&skTool()==='rect'?'lasso':'rect');
@@ -5590,7 +5601,7 @@ function skToolbar(){try{skSelColorSync();}catch(e){}const fl=!!S.skFloat,t=skTo
   /* collapsed: a small circle showing the current tool in the current color; drag it anywhere, tap to open the toolbar there */
   if(fl&&S.skMini){const c=skColor(),ico=skIco(t);ico.style.color=c.toUpperCase()==='#FFFFFF'?'var(--ink)':c;
     return h('button',{class:'skmini',style:`left:${pos.x}px;top:${pos.y}px;--c:${c}`,title:'Show the toolbar (drag to move)','aria-label':'Show the toolbar',onpointerdown:skMiniDown},ico);}
-  return skBarRow(h('div',{class:'skbar'+(fl?' float':' dock')+(vert?' vert':''),style:fl?`left:${pos.x}px;top:${pos.y}px`:null},
+  return skBarRow(h('div',{class:'skbar'+(fl?' float':' dock')+(vert?' vert':''),style:fl?`left:${(S.skBarPos||pos).x}px;top:${(S.skBarPos||pos).y}px`:null,onpointerdown:fl?(e=>{if(e.target===e.currentTarget||(e.target.classList&&e.target.classList.contains('skbsep')))skBarDrag(e);}):null},
     fl?h('div',{class:'skgrip',title:'Drag to move the toolbar','aria-label':'Move toolbar',onpointerdown:skBarDrag},vert?'⠒':'⠿'):null,
     fl?null:h('div',{class:'skgrp sknav'},skBackBtn(),h('div',{class:'sknamecv'},skNameView(doc))),
     h('div',{class:'skgrp'},
@@ -6041,13 +6052,31 @@ let SKRZ=0,SKRZQ=false;addEventListener('resize',()=>{clearTimeout(SKRZ);SKRZ=se
 addEventListener('focusout',()=>{if(!SKRZQ)return;setTimeout(()=>{if(SKRZQ&&!skTyping()&&skActive()){SKRZQ=false;renderSoon();}},120);});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&skActive()&&S.skMenu){S.skMenu=false;render();}});
 /* drag the floating toolbar by its handle; the spot is remembered on this device */
-function skBarDrag(e){if(e.button>0)return;e.preventDefault();const bar=e.currentTarget.parentElement,r=bar.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top,g=e.currentTarget;g.setPointerCapture(e.pointerId);
-  const mv=ev=>{const x=Math.max(4,Math.min(innerWidth-bar.getBoundingClientRect().width-4,ev.clientX-ox)),y=Math.max(4,Math.min(innerHeight-bar.getBoundingClientRect().height-4,ev.clientY-oy));bar.style.left=x+'px';bar.style.top=y+'px';S.skBarPos={x:Math.round(x),y:Math.round(y)};};
-  const up=()=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);saveUI();};
-  g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);}
+/* drag the floating toolbar. It follows the pointer directly; the page can redraw mid-drag (the toolbar gets rebuilt), so moves are
+   heard on the window and always go to the toolbar that's on screen now */
+let SKBARDRAG=false;
+function skBarDrag(e){if(e.button>0)return;const t=e.target;if(t!==e.currentTarget&&t.closest&&t.closest('button,input,select,a,.skpop'))return;e.preventDefault();e.stopPropagation();
+  const bar0=e.currentTarget.classList.contains('skbar')?e.currentTarget:e.currentTarget.closest('.skbar'),r=bar0.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top,id=e.pointerId;SKBARDRAG=true;
+  const cur=()=>document.querySelector('.skeditor .skbar.float')||bar0;let raf=0,lx=e.clientX,ly=e.clientY;
+  const place=()=>{raf=0;const bar=cur(),br=bar.getBoundingClientRect(),x=Math.max(4,Math.min(innerWidth-br.width-4,lx-ox)),y=Math.max(4,Math.min(innerHeight-br.height-4,ly-oy));bar.style.left=x+'px';bar.style.top=y+'px';bar.style.right='auto';bar.style.bottom='auto';S.skBarPos={x:Math.round(x),y:Math.round(y)};};
+  const mv=ev=>{if(ev.pointerId!==id)return;ev.preventDefault();lx=ev.clientX;ly=ev.clientY;if(!raf)raf=requestAnimationFrame(place);};
+  const up=ev=>{if(ev.pointerId!==id)return;removeEventListener('pointermove',mv,true);removeEventListener('pointerup',up,true);removeEventListener('pointercancel',up,true);if(raf){cancelAnimationFrame(raf);place();}SKBARDRAG=false;cur().classList.remove('skbardrag');saveUI();};
+  cur().classList.add('skbardrag');addEventListener('pointermove',mv,true);addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);}
 
 /* ---------- fill (paint bucket): finds the closed area around the tap and saves it as a vector shape ---------- */
 /* region: the part of the drawing to search, in drawing units; k: pixels per unit. edgesClose: a fixed page's edges count as walls */
+/* the Fill tool on a hole in a same-color fill shape: take the hole out (and anything inside it), so the shape is solid out to its outer edge */
+function skFillHole(doc,x,y,col){const C=String(col||'').toUpperCase(),order=skVisStrokes(doc);
+  const inR=(r,px,py)=>{let o=false;for(let i=0,n=r.length/2,j=n-1;i<n;j=i++){const xi=r[i*2],yi=r[i*2+1],xj=r[j*2],yj=r[j*2+1];if((yi>py)!==(yj>py)&&px<(xj-xi)*(py-yi)/(yj-yi)+xi)o=!o;}return o;};
+  const area=r=>{let a=0;for(let i=0,n=r.length/2,j=n-1;i<n;j=i++)a+=r[j*2]*r[i*2+1]-r[i*2]*r[j*2+1];return Math.abs(a/2);};
+  for(let k=order.length-1;k>=0;k--){const st=order[k];if(!skIsFill(st)||!st.r||st.r.length<2||st.cg||!skSelable(doc,st))continue;
+    const C2=st.r.map((r,i)=>inR(r,x,y)?i:-1).filter(i=>i>=0);if(!C2.length)continue;
+    if(C2.length%2===1)return false;/* tapped on the shape itself */
+    if(String(st.c||'').toUpperCase()!==C)return false;/* a different color: a normal fill goes in the hole */
+    const hole=C2.sort((a,b)=>area(st.r[a])-area(st.r[b]))[0],H=st.r[hole];
+    const keep=st.r.filter((r,i)=>i!==hole&&!(area(r)<area(H)&&inR(H,r[0],r[1])));
+    skEditSel([st],()=>({r:keep}));flash('Filled the hole: one solid shape now (Alt+click for a separate fill)');return true;}
+  return false;}
 function skFillCompute(strokes,region,k,wx,wy,edgesClose,gap){
   const W=Math.max(2,Math.ceil(region.w*k)),H=Math.max(2,Math.ceil(region.h*k)),cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.setTransform(k,0,0,k,-region.x*k,-region.y*k);
