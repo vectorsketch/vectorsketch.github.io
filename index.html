@@ -1353,8 +1353,8 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.182";
-window.VSK_WHATSNEW=[{"v": "0.9.182", "items": ["The After Effects panel now updates itself: it loads the newest version each time it opens (offline, it uses the copy that came with the install).", "This card: after an update you'll see what changed. \u22ef \u203a What's new shows it again."]}, {"v": "0.9.181", "items": ["Hold Z and click to zoom in where the mouse is; Z + Alt+click zooms out; Z + drag still zooms smoothly.", "Undo now covers canvas size changes too."]}, {"v": "0.9.180", "items": ["Make the canvas the size of a placed image: the canvas button on the image's row in Layers, or \u22ef \u203a Canvas \u203a Size.", "Toolbar menus now open above docked panels."]}, {"v": "0.9.179", "items": ["Fixed the little bite at the end of thin pressure lines."]}, {"v": "0.9.178", "items": ["When the size pad floats in its own panel, it leaves the pen settings; close it to bring it back."]}, {"v": "0.9.177", "items": ["No cursor at the pen tip while drawing, just the line. A mouse shows a small dot."]}, {"v": "0.9.176", "items": ["Art brushes: Sumi, Ink pen, Dry brush, Cut paper and Marker, plus Brushes \u203a Brush maker\u2026 to make your own.", "Layers: Edge gives everything on a layer a torn, cut-paper edge. It all exports to After Effects as real shapes."]}, {"v": "0.9.175", "items": ["Editing points: press L to lasso them (Shift adds, Alt takes away).", "The floating toolbar follows your hand when you drag it.", "Fill inside a hole of a same-color shape closes the hole."]}];
+window.VSKVER="0.9.183";
+window.VSK_WHATSNEW=[{"v": "0.9.183", "items": ["Vector Sketch Cloud sign-in works inside the After Effects panel (it wrongly said there was no internet)."]}, {"v": "0.9.182", "items": ["The After Effects panel now updates itself: it loads the newest version each time it opens (offline, it uses the copy that came with the install).", "This card: after an update you'll see what changed. \u22ef \u203a What's new shows it again."]}, {"v": "0.9.181", "items": ["Hold Z and click to zoom in where the mouse is; Z + Alt+click zooms out; Z + drag still zooms smoothly.", "Undo now covers canvas size changes too."]}, {"v": "0.9.180", "items": ["Make the canvas the size of a placed image: the canvas button on the image's row in Layers, or \u22ef \u203a Canvas \u203a Size.", "Toolbar menus now open above docked panels."]}, {"v": "0.9.179", "items": ["Fixed the little bite at the end of thin pressure lines."]}, {"v": "0.9.178", "items": ["When the size pad floats in its own panel, it leaves the pen settings; close it to bring it back."]}, {"v": "0.9.177", "items": ["No cursor at the pen tip while drawing, just the line. A mouse shows a small dot."]}, {"v": "0.9.176", "items": ["Art brushes: Sumi, Ink pen, Dry brush, Cut paper and Marker, plus Brushes \u203a Brush maker\u2026 to make your own.", "Layers: Edge gives everything on a layer a torn, cut-paper edge. It all exports to After Effects as real shapes."]}, {"v": "0.9.175", "items": ["Editing points: press L to lasso them (Shift adds, Alt takes away).", "The floating toolbar follows your hand when you drag it.", "Fill inside a hole of a same-color shape closes the hole."]}];
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1424,7 +1424,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261208141616',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261208142453',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -1452,7 +1452,10 @@ window.VSK_SITE='https://vectorsketch.github.io/';
 (function(){
   var CFG=window.VSK_FB_CONFIG||window.FB_CONFIG;if(!CFG)return;
   var VER='10.12.2',SITE=window.VSK_SITE||'https://scottberglund.github.io/planner/',WEB=!!window.VSK,HERE=WEB?'this browser':'the panel';
-  var load=function(u){return new Promise(function(res,rej){var s=document.createElement('script');s.src=u;s.onload=res;s.onerror=function(){rej(new Error('offline'));};document.head.appendChild(s);});};
+  /* Firebase's files are loaded with Node's module/exports/require hidden: inside After Effects the page also has Node, and the files would
+     otherwise hand themselves to Node instead of the page (sync then never started, and it looked like being offline) */
+  var tag=function(u){return new Promise(function(res,rej){var s=document.createElement('script');s.src=u;s.onload=res;s.onerror=function(){rej(new Error('offline'));};document.head.appendChild(s);});};
+  var load=function(u){if(!window.AEP)return tag(u);return fetch(u).then(function(r){if(!r.ok)throw new Error('offline');return r.text();}).then(function(t){(new Function('module','exports','define','require',t+'\n//# sourceURL='+u)).call(window);},function(e){return tag(u);});};
   var CL={state:'off',email:'',err:''};window.AEPCLOUD=CL;
   var auth=null,fs=null,base=null,LDB=null,R={sk:new Map(),boards:null},offs=[],ready={sk:false,pt:false,set:false};
   var SY={};try{SY=JSON.parse(localStorage.getItem('aepSynced')||'{}')||{};}catch(e){}
@@ -1544,7 +1547,7 @@ window.VSK_SITE='https://vectorsketch.github.io/';
           b.onclick=function(){b.disabled=true;pull(r.id).then(function(){link(r.id,upd(r.m));b.remove();refreshCounts();say('Got “'+(r.m.name||'Untitled')+'”.');},function(){b.disabled=false;say('Still downloading. Try again in a moment.');});};list.appendChild(b);});
         box.appendChild(list);});});}
   /* ---- sign in: email link, opened in the browser, then pasted back here ---- */
-  function signIn(){if(!auth)return say('No internet connection, so sync can’t start. Reopen the panel when you’re online.');overlay(function(box,close){
+  function signIn(){if(!auth){if(!navigator.onLine||CL.err==='offline')return say('Sync can’t reach the cloud right now. Check the connection, then reopen the panel.');return say('Sync couldn’t start ('+CL.err+'). Reopen the panel; if it keeps happening, send this message with Feedback.');}overlay(function(box,close){
     box.appendChild(el('h2',null,'Sign in to Vector Sketch Cloud'));
     box.appendChild(el('p',null,'Your storyboards sync on their own once you’re in. Loose drawings go up or down when you click the cloud icons.'));
     var em=el('input',{type:'email',placeholder:'you@example.com'});em.value=localStorage.getItem('aepEmail')||'';box.appendChild(em);
@@ -1630,7 +1633,7 @@ window.VSK_SITE='https://vectorsketch.github.io/';
   var lu=window.claude&&window.claude.use;
   Promise.resolve(lu?lu('db'):null).then(function(db){LDB=db;if(!db)return;
     db.collection('sketches').onSnapshot(function(){refreshCounts();soon();});db.doc('settings/skboards').onSnapshot(function(){soon();});
-    return boot();}).catch(function(e){CL.state='out';CL.err='offline';menuSoon();});
+    return boot();}).catch(function(e){CL.state='out';CL.err=(e&&e.message)||'offline';try{console.log('Vector Sketch Cloud could not start:',e);}catch(_){}menuSoon();});
   menuSoon();
 })();
 
