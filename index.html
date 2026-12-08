@@ -1308,6 +1308,10 @@ html.skdark .sknamecv .skname{color:#e8ecef}
 /* layer edge */
 .skedge{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.skedge input{flex:1;min-width:60px}.skedgel{font-size:.75rem;opacity:.7}.skedge b{font-size:.75rem;font-weight:600;min-width:34px}
 
+/* drawing tools: a pen shows no cursor at all (just the line); a mouse gets a small plain dot instead of the inverted crosshair */
+.skstage.drawtool .sklive{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2712%27%20height%3D%2712%27%3E%3Ccircle%20cx%3D%276%27%20cy%3D%276%27%20r%3D%272.2%27%20fill%3D%27%23222%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.2%27/%3E%3C/svg%3E") 6 6,auto}
+.skstage.drawtool.skpenin .sklive,.skstage.drawtool.skpenin .sklive *{cursor:none!important}
+
 /* Vector Sketch (beta) extras */
 .vskbadge{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sheet,#fff);color:var(--ink,#23374A);box-shadow:0 2px 10px rgba(0,0,0,.12);font:600 12px/1 'Red Hat Display',system-ui,sans-serif}
 .vskbadge .vskb{padding:0 8px;opacity:.6;font-weight:800;letter-spacing:.02em}
@@ -1334,7 +1338,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.176";
+window.VSKVER="0.9.177";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1404,7 +1408,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261208130344',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261208130804',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -2383,6 +2387,10 @@ function skArtMakerView(){if(!S.skArtOpen||!SKW)return null;if(!S.skArtPos)S.skA
       h('button',{class:'btn sm'+(on?' on':''),title:on?'Draw plain lines again':'Draw with this brush (Pen and Marker)',onclick:()=>{if(on){S.skArt=null;flash('Plain lines');}else{S.skArt=Object.assign({},A);if(!['pen','marker'].includes(skTool()))skSetTool('pen');flash('Drawing with the art brush');}saveUI();render();}},on?'Stop using':'Use'),
       h('button',{class:'btn sm',title:'Save as a brush in your Brushes list',onclick:()=>{const L=skBrSaved(),pn=(SK_ART_PRESETS.find(([n,o])=>JSON.stringify(Object.assign({},SK_ART_DEF,o))===JSON.stringify(A))||[])[0];const b=Object.assign(skBrNow(),{t:'pen',ab:Object.assign({},A),id:'b'+skNewId(),n:pn||('Art brush '+(L.length+1))});skBrSave(L.concat([b]));S.skBrRen=b.id;S.skBrOpen=true;render();flash('Saved to Brushes');}},'Save as brush'))];
   return skFloatPanel('skartfloat','Brush maker',S.skArtPos,'artmk',body,[h('button',{class:'sklb',title:'Close the brush maker','aria-label':'Close the brush maker',onclick:()=>{S.skArtOpen=false;saveUI();render();}},skIcoL('x'))]);}
+/* drawing with a pen: no cursor at the tip (Windows draws its pen dot inverted), just the line. A mouse gets a small plain dot. */
+let SKPENIN=false;
+addEventListener('pointermove',e=>{const pen=e.pointerType==='pen'||e.pointerType==='touch';if(pen!==SKPENIN){SKPENIN=pen;document.querySelectorAll('#app .skstage').forEach(el=>el.classList.toggle('skpenin',pen));}},{capture:true,passive:true});
+addEventListener('pointerdown',e=>{const pen=e.pointerType==='pen'||e.pointerType==='touch';if(pen!==SKPENIN){SKPENIN=pen;document.querySelectorAll('#app .skstage').forEach(el=>el.classList.toggle('skpenin',pen));}},{capture:true,passive:true});
 function skPaintDoc(ctx,d,s){try{skPaintDoc0(ctx,d,s);}finally{SKEDGE=undefined;}}
 function skPaintDoc0(ctx,d,s){SKMCTX=skMaskMap(d.strokes);const iso=SKISOPAINT&&SKW&&SKW.iso&&d===SKW.doc,solo=SKISOPAINT&&SKW&&SKW.solo&&d===SKW.doc?SKW.solo:null;for(const g of skByLayer(d)){if(solo&&g.l.id!==solo)continue;SKEDGE=g.l.edge&&g.l.edge.r>0?g.l.edge:null;const op=g.l.op==null?1:g.l.op,bm=g.l.bm&&g.l.bm!=='normal'?g.l.bm:null;if(op<=0)continue;
   if(op>=.999&&!bm){for(const st of g.strokes){if(iso&&!skInIso(st)){ctx.save();ctx.globalAlpha*=.28;skPaint(ctx,st,s);ctx.restore();}else skPaint(ctx,st,s);}continue;}
@@ -2548,7 +2556,7 @@ function skWidth(e){const base=skBaseW();
   return base;}
 /* the editor: a fixed page fitted to the screen, or an infinite canvas you pan and zoom */
 function skEditor(){const doc=SKW.doc,inf=!!doc.inf,W=doc.w,H=doc.h,bgc=doc.bg==='grid'?' grid':doc.bg==='dots'?' dots':'';
-  const stage=h('div',{class:'skstage'+(inf?' inf':' pg'+(S.skTint===false?' notint':'')+(S.skBox===false?' nobox':''))+(skTool()==='hand'?' handtool':'')+(skTool()==='rotv'?' rotvtool':'')+(skTool()==='ptr'?' ptrtool':'')+(skTool()==='pt'?' pttool':'')+(skTool()==='vpen'?' vpentool':'')+(skTool()==='board'?' boardtool':'')});
+  const stage=h('div',{class:'skstage'+(inf?' inf':' pg'+(S.skTint===false?' notint':'')+(S.skBox===false?' nobox':''))+(skTool()==='hand'?' handtool':'')+(skTool()==='rotv'?' rotvtool':'')+(skTool()==='ptr'?' ptrtool':'')+(skTool()==='pt'?' pttool':'')+(skTool()==='vpen'?' vpentool':'')+(skTool()==='board'?' boardtool':'')+(['pen','marker','hl','blob'].includes(skTool())?' drawtool':'')+(SKPENIN?' skpenin':'')});
   const bgd=inf&&bgc?h('div',{class:'skbgd'+bgc}):null;
   /* a fixed page is a sheet on the desk you can zoom and move around, like the infinite canvas */
   const paper=inf?null:h('div',{class:'skpaper'+bgc+(doc.bgt?' sktrans':''),style:doc.bgc?`background-color:${doc.bgc}`:null});if(doc.bgt)stage.classList.add('sktransst');/* a background color fills the whole canvas area, not just the page; the page's border still shows */if(doc.bgc&&!S.skDark)stage.style.setProperty('background',doc.bgc,'important');
