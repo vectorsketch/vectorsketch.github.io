@@ -1338,7 +1338,7 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.178";
+window.VSKVER="0.9.179";
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1408,7 +1408,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261208131504',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261208131828',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -2515,7 +2515,7 @@ function skRibbon(ctx,p,s){const n=p.length/3;if(n<2)return;const X=i=>p[i*3]*s,
   const W=new Float32Array(n);for(let i=0;i<n;i++){let t=0,c=0;for(let j=-2;j<=2;j++){const k=i+j;if(k<0||k>=n)continue;const f=3-Math.abs(j);t+=p[k*3+2]*f;c+=f;}W[i]=Math.max(.25,t/c*s/2);}
   const L=[],R=[];for(let i=0;i<n;i++){const a=Math.max(0,i-1),b=Math.min(n-1,i+1);let tx=X(b)-X(a),ty=Y(b)-Y(a),d=Math.hypot(tx,ty);if(d<1e-6){tx=1;ty=0;d=1;}const nx=-ty/d,ny=tx/d;L.push([X(i)+nx*W[i],Y(i)+ny*W[i]]);R.push([X(i)-nx*W[i],Y(i)-ny*W[i]]);}
   const side=(A,first)=>{if(first)ctx.moveTo(A[0][0],A[0][1]);else ctx.lineTo(A[0][0],A[0][1]);for(let i=1;i<A.length-1;i++)ctx.quadraticCurveTo(A[i][0],A[i][1],(A[i][0]+A[i+1][0])/2,(A[i][1]+A[i+1][1])/2);ctx.lineTo(A[A.length-1][0],A[A.length-1][1]);};
-  const cap=(i,a0)=>{ctx.arc(X(i),Y(i),W[i],a0,a0+Math.PI,false);};
+  /* round ends bulge outward (they used to curve inward: the bite at the end of thin lines) */const cap=(i,a0)=>{ctx.arc(X(i),Y(i),W[i],a0,a0-Math.PI,true);};
   ctx.beginPath();side(L,true);{const e=n-1,a=Math.atan2(L[e][1]-Y(e),L[e][0]-X(e));cap(e,a);}side(R.slice().reverse(),false);{const a=Math.atan2(R[0][1]-Y(0),R[0][0]-X(0));cap(0,a);}ctx.closePath();
   const fs=ctx.fillStyle;ctx.fillStyle=ctx.strokeStyle;ctx.fill('nonzero');ctx.fillStyle=fs;}
 function skPaint0(ctx,st,s){if(skIsArt(st)){const R=skArtRings(st);ctx.save();ctx.fillStyle=skCol(ctx,st,s);ctx.globalAlpha*=st.t==='hl'?SK_HL_ALPHA:1;ctx.beginPath();for(const ring of R){if(ring.length<3)continue;ctx.moveTo(ring[0][0]*s,ring[0][1]*s);for(let i=1;i<ring.length;i++)ctx.lineTo(ring[i][0]*s,ring[i][1]*s);ctx.closePath();}ctx.fill('nonzero');ctx.restore();return;}
