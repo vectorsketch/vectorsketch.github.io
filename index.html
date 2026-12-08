@@ -1318,6 +1318,15 @@ html.skdark .sknamecv .skname{color:#e8ecef}
 body.zoomkey #app .skstage .sklive{cursor:zoom-in!important}
 body.zoomkey.zoomalt #app .skstage .sklive{cursor:zoom-out!important}
 
+/* What's new card */
+.skwn{position:fixed;right:16px;bottom:16px;z-index:150;width:min(340px,calc(100vw - 32px));max-height:min(70vh,520px);display:flex;flex-direction:column;background:var(--sheet,#fff);color:var(--ink,#222);border:1px solid var(--rule,#ddd);border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.22)}
+.skwnh{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 6px 14px}.skwnh b{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.skwnb{overflow:auto;padding:0 14px 6px}.skwnb ul{margin:4px 0 10px;padding-left:18px}.skwnb li{margin:3px 0;font-size:.86rem;line-height:1.35}
+.skwnf{display:flex;justify-content:flex-end;padding:8px 12px 12px}
+/* the live panel's "update the installed part" bar */
+.vskupd{position:fixed;left:8px;right:8px;bottom:8px;z-index:160;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:#23374A;color:#fff;font:600 12px system-ui,sans-serif}
+.vskupd span{flex:1}.vskupd button{border:0;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer;background:#fff;color:#23374A}.vskupd button:last-child{background:transparent;color:#fff;font-size:16px;padding:2px 6px}
+
 /* Vector Sketch (beta) extras */
 .vskbadge{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sheet,#fff);color:var(--ink,#23374A);box-shadow:0 2px 10px rgba(0,0,0,.12);font:600 12px/1 'Red Hat Display',system-ui,sans-serif}
 .vskbadge .vskb{padding:0 8px;opacity:.6;font-weight:800;letter-spacing:.02em}
@@ -1344,7 +1353,8 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.181";
+window.VSKVER="0.9.182";
+window.VSK_WHATSNEW=[{"v": "0.9.182", "items": ["The After Effects panel now updates itself: it loads the newest version each time it opens (offline, it uses the copy that came with the install).", "This card: after an update you'll see what changed. \u22ef \u203a What's new shows it again."]}, {"v": "0.9.181", "items": ["Hold Z and click to zoom in where the mouse is; Z + Alt+click zooms out; Z + drag still zooms smoothly.", "Undo now covers canvas size changes too."]}, {"v": "0.9.180", "items": ["Make the canvas the size of a placed image: the canvas button on the image's row in Layers, or \u22ef \u203a Canvas \u203a Size.", "Toolbar menus now open above docked panels."]}, {"v": "0.9.179", "items": ["Fixed the little bite at the end of thin pressure lines."]}, {"v": "0.9.178", "items": ["When the size pad floats in its own panel, it leaves the pen settings; close it to bring it back."]}, {"v": "0.9.177", "items": ["No cursor at the pen tip while drawing, just the line. A mouse shows a small dot."]}, {"v": "0.9.176", "items": ["Art brushes: Sumi, Ink pen, Dry brush, Cut paper and Marker, plus Brushes \u203a Brush maker\u2026 to make your own.", "Layers: Edge gives everything on a layer a torn, cut-paper edge. It all exports to After Effects as real shapes."]}, {"v": "0.9.175", "items": ["Editing points: press L to lasso them (Shift adds, Alt takes away).", "The floating toolbar follows your hand when you drag it.", "Fill inside a hole of a same-color shape closes the hole."]}];
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1414,7 +1424,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261208135220',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261208141616',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -3533,6 +3543,18 @@ addEventListener('pointerdown',e=>{const sw=e.target.closest&&e.target.closest('
 function skGradFloat(on){S.skGradFloat=on?(S.skGradFloat||{x:Math.max(8,innerWidth-680),y:110}):null;S.skPop=null;saveUI();render();}
 function skGradFloatView(){if(!SKW||!S.skGradFloat)return null;
   return skFloatPanel('skcolfloat skgradfloat','Gradient',S.skGradFloat,'grad',[skGradPanel()],[skDockBtn('Dock in the color menu',()=>skGradFloat(false))]);}
+/* ---------- What's new: after an update, a short card says what changed (once per version); ⋯ › What's new shows it again ---------- */
+const skVerN=v=>String(v||'0').split('.').map(x=>+x||0).reduce((a,x)=>a*1000+x,0);
+function skWhatsNewList(all){const W=Array.isArray(window.VSK_WHATSNEW)?window.VSK_WHATSNEW:[];if(all)return W.slice(0,6);let seen=null;try{seen=localStorage.getItem('vsk-seen-ver');}catch(e){}
+  const cur=window.AEPVER||window.VSKVER||'';if(!seen)return W.filter(x=>skVerN(x.v)<=skVerN(cur)).slice(0,1);
+  return W.filter(x=>skVerN(x.v)>skVerN(seen)&&skVerN(x.v)<=skVerN(cur)).slice(0,6);}
+/* it sits on its own on top of the page (gallery or drawing), so redraws don't touch it */
+function skWhatsNewMount(L){const old=document.querySelector('.skwn');if(old)old.remove();if(!L||!L.length)return;
+  const done=()=>{el.remove();try{localStorage.setItem('vsk-seen-ver',window.AEPVER||window.VSKVER||'');}catch(e){}};
+  const el=h('div',{class:'skwn',role:'dialog','aria-label':'What’s new'},h('div',{class:'skwnh'},h('b',null,'What’s new'),h('button',{class:'sklb',title:'Close','aria-label':'Close',onclick:done},skIcoL('x'))),
+    h('div',{class:'skwnb'},L.map(x=>[h('div',{class:'skgh'},x.v),h('ul',null,x.items.map(t=>h('li',null,t)))])),h('div',{class:'skwnf'},h('button',{class:'btn sm',onclick:done},'Got it')));
+  document.body.appendChild(el);}
+if(Array.isArray(window.VSK_WHATSNEW))setTimeout(()=>{try{skWhatsNewMount(skWhatsNewList(false));}catch(e){}},1500);
 /* a gradient stop's own color popover: tap a stop (on the bar, or its dot on the canvas with G) to open it right there:
    wheel, hex, eyedropper and this drawing's palette colors. It changes only that stop; tap anywhere else to close it. */
 function skGStopSet(i,c){S.skGStop=i;skGEdit(gg=>{if(gg.s[i])gg.s[i][1]=c;});}
@@ -4544,8 +4566,8 @@ function skBoardSheet(B,P,sc){const L=skSBLayout(B.pw,B.ph,P.length,B.cols||3),f
 async function skBoardExport(B,f){const P=skBoardPanels(B).filter(p=>{const d=S.sketches.get(p.sk);return d&&!d._partial;});if(!P.length){flash('This storyboard has no panels yet.');return;}
   const base=(B.name||'Storyboard').replace(/[\\/:*?"<>|]+/g,'').trim()||'Storyboard';S.skBusy=true;flash('Exporting…');await new Promise(r=>setTimeout(r,30));
   try{let data,fn;
-    if(f==='aerun'){const pau={};for(const p of skBoardPanels(B)){const dd=S.sketches.get(p.sk);if(!dd)continue;if(skAudLen(dd.aud)>0){const f=await skAudFileFor(dd.aud);if(f&&f.err)flash('Panel '+(B.panels.indexOf(p)+1)+': '+f.err);else if(f){const pth=window.AEPSTORE&&AEPSTORE.writeBin?AEPSTORE.writeBin('audio/'+p.sk+'.'+f.ext,f.data):null;if(pth)pau[p.sk]={path:pth,off:dd.aud.off||0};else flash('Couldn’t pass panel '+(B.panels.indexOf(p)+1)+'’s sound to After Effects.');}}else pau[p.sk]=null;}
-      let au=null;if(B.audio){au=undefined;try{const w=await skAudioWav(await SKA.get(B.audio));const pth=window.AEPSTORE&&AEPSTORE.writeBin?AEPSTORE.writeBin('audio/'+B.id+'.wav',new Uint8Array(await w.arrayBuffer())):null;if(pth)au={path:pth,off:B.audio.off||0};}catch(e){}if(au===undefined)flash('Couldn’t pass the scratch track to After Effects; building without it.');}
+    if(f==='aerun'){const pau={};for(const p of skBoardPanels(B)){const dd=S.sketches.get(p.sk);if(!dd)continue;if(skAudLen(dd.aud)>0){const f=await skAudFileFor(dd.aud);if(f&&f.err)flash('Panel '+(B.panels.indexOf(p)+1)+': '+f.err);else if(f){const pth=window.AEPSTORE&&AEPSTORE.writeBin?await AEPSTORE.writeBin('audio/'+p.sk+'.'+f.ext,f.data):null;if(pth)pau[p.sk]={path:pth,off:dd.aud.off||0};else flash('Couldn’t pass panel '+(B.panels.indexOf(p)+1)+'’s sound to After Effects.');}}else pau[p.sk]=null;}
+      let au=null;if(B.audio){au=undefined;try{const w=await skAudioWav(await SKA.get(B.audio));const pth=window.AEPSTORE&&AEPSTORE.writeBin?await AEPSTORE.writeBin('audio/'+B.id+'.wav',new Uint8Array(await w.arrayBuffer())):null;if(pth)au={path:pth,off:B.audio.off||0};}catch(e){}if(au===undefined)flash('Couldn’t pass the scratch track to After Effects; building without it.');}
       const r=await window.aeRun(skBoardAEScript(B,null,au,pau));flash(r&&/error|stopped/i.test(r)?'After Effects said: '+r:'Animatic built in After Effects');return;}
     if(f==='file'){data=await skHandoffFile(skBoardPanels(B).map(p=>p.sk),B);fn=base+'.storyboard.json';}
     else if(f==='ae'){const js=base+' (AE animatic).jsx',wf=base+' scratch track.wav';let wav=null;if(B.audio){try{wav=new Uint8Array(await (await skAudioWav(await SKA.get(B.audio))).arrayBuffer());}catch(e){}}
@@ -5798,6 +5820,7 @@ function skToolbar(){try{skSelColorSync();}catch(e){}const fl=!!S.skFloat,t=skTo
         skSecs('dm',[
         h('div',{class:'skgh'},'Drawing'),
         SKW&&SKW.id?skPlaceRows(SKW.id):null,
+        Array.isArray(window.VSK_WHATSNEW)?h('button',{class:'skrow',onclick:()=>{S.skPop=null;render();skWhatsNewMount(skWhatsNewList(true));}},skIcoL('note'),'What’s new'):null,
         SKW&&SKW.id&&skLinked(SKW.id)&&skPlaces(SKW.id).boards.length?h('button',{class:'skrow',title:S.skFromBoard?'This storyboard panel gets its own copy; the drawing stays as it is elsewhere':'The storyboards get their own copy; this drawing stays as it is',onclick:async()=>{S.skPop=null;const id=SKW.id,B=S.skFromBoard&&skBoardGet(S.skFromBoard),i=B?(B.panels||[]).findIndex(p=>p&&p.sk===id):-1;const nid=await skUnlink(id,B&&i>=0?{B,i}:null);if(nid&&B&&i>=0){skSaveNow();skOpen(nid);}}},skIcoL('chainx'),'Unlink'):null,
         window.aeRun?h('button',{class:'skrow',title:'Copy the shape layers selected in the comp into this drawing as new layers (paths at the current frame)',onclick:()=>{S.skPop=null;render();skAEImport();}},skIcoL('import'),'Bring in shape layers from AE'):null,
         skHasFrames(doc)?null:h('button',{class:'skrow',title:'Turn this sketch into frames for rough animation',onclick:()=>{S.skPop=null;skFramesOn();flash('Frames on: add frames from the strip at the bottom left');}},skIcoL('frames'),'Animation frames'),
@@ -6613,7 +6636,7 @@ async function skExport(fmt,mode){if(!SKW)return;skSaveNow();
     else if(fmt==='svg'){data=skSVG(doc,mode);fn=base+(mode==='outline'?' (outlined)':'')+'.svg';}
     else if(fmt==='comp'||fmt==='newcomp'){let au=null;const m=SKW.doc.aud;
       if(m&&skAudLen(m)>0&&mode!=='replay'){const f=await skAudFileFor(m);if(f&&f.err)flash(f.err);
-        else if(f){const pth=window.AEPSTORE&&AEPSTORE.writeBin?AEPSTORE.writeBin('audio/'+SKW.id+'.'+f.ext,f.data):null;if(pth)au={path:pth,off:m.off||0,dur:skAudLen(m)};else flash('Couldn’t pass the sound to After Effects; sending the drawing without it.');if(f.uncut)flash('The sound went over uncut (this computer couldn’t apply the trims).');}}
+        else if(f){const pth=window.AEPSTORE&&AEPSTORE.writeBin?await AEPSTORE.writeBin('audio/'+SKW.id+'.'+f.ext,f.data):null;if(pth)au={path:pth,off:m.off||0,dur:skAudLen(m)};else flash('Couldn’t pass the sound to After Effects; sending the drawing without it.');if(f.uncut)flash('The sound went over uncut (this computer couldn’t apply the trims).');}}
       const r=await window.aeRun(skAEScript(doc,mode,fmt==='comp',au));flash(r&&/error/i.test(r)?'After Effects said: '+r:fmt==='comp'?'Sent to the comp':'New comp made: '+(doc.name||'Sketch'));return;}
     else if(fmt==='ae'){const tag=mode==='outline'?' (AE outlined)':mode==='replay'?' (AE replay)':' (AE strokes)',js=base+tag+'.jsx';
       let au=null,af=null;const m=SKW.doc.aud;if(m&&skAudLen(m)>0&&mode!=='replay'){const f=await skAudFileFor(m);if(f&&f.err)flash(f.err);else if(f){af={name:base+' sound.'+f.ext,data:f.data};au={file:af.name,off:m.off||0,dur:skAudLen(m)};}}
