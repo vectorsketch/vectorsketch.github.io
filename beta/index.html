@@ -77,19 +77,20 @@ footer{margin-top:56px;color:var(--soft);font-size:14px;border-top:1px solid var
 <h2>2. Things to try</h2>
 <p class="small" style="margin-top:-4px">Tick them off as you go (they're saved on this device). Anything that feels clunky is worth telling me about.</p>
 <ul class="check" id="todo">
-  <li><label><input type="checkbox" data-k="draw"><div><b>Draw with pressure</b><span>Try the brush, marker and highlighter. Pressure can change size, opacity or both (in the brush settings).</span></div></label></li>
+  <li><label><input type="checkbox" data-k="draw"><div><b>Draw with pressure</b><span>Try the brush, marker and highlighter. Pressure can change size, opacity or both (in the brush settings). Then try the art brushes (sumi, ink and more), or make your own in <b>Brushes ▸ Brush maker…</b>.</span></div></label></li>
   <li><label><input type="checkbox" data-k="blob"><div><b>Blob brush and fill</b><span>Paint solid shapes, then fill closed areas with the bucket.</span></div></label></li>
-  <li><label><input type="checkbox" data-k="pen"><div><b>Pen tool and point editing</b><span>Draw a path with points and curves, then reshape it with Direct Selection.</span></div></label></li>
+  <li><label><input type="checkbox" data-k="pen"><div><b>Pen tool and point editing</b><span>Draw a path with points and curves, then reshape it with Direct Selection. You can grab points on any visible layer, and press <kbd>L</kbd> to lasso several at once.</span></div></label></li>
   <li><label><input type="checkbox" data-k="layers"><div><b>Layers</b><span>Add, hide, solo and reorder layers. Give one a label color.</span></div></label></li>
   <li><label><input type="checkbox" data-k="color"><div><b>Color</b><span>Pick from the wheel and Families, build a palette, open its shades, and try a gradient (drag its handles right on the shape).</span></div></label></li>
   <li><label><input type="checkbox" data-k="panels"><div><b>Move the panels around</b><span>Float, dock and stack panels. Click a docked panel's title to fold it.</span></div></label></li>
-  <li><label><input type="checkbox" data-k="board"><div><b>Make a storyboard</b><span>+ ▸ Storyboard. Draw a few panels, add timing, play it.</span></div></label></li>
+  <li><label><input type="checkbox" data-k="board"><div><b>Make a storyboard</b><span>+ ▸ Storyboard. Pick a template (animation, social sizes like Reel and Story, or Custom), draw a few panels, fill in the text under them, set timing in seconds, and play it.</span></div></label></li>
+  <li><label><input type="checkbox" data-k="ref"><div><b>Trace or match a reference</b><span>Place an image with the picture icon in Layers (or drag a file onto the canvas). Tap its name to change its opacity, and use the size button on its row to make the canvas match it.</span></div></label></li>
   <li><label><input type="checkbox" data-k="ae"><div><b>Send it to After Effects</b><span>Export ▸ Send to After Effects. In the panel it goes straight in; in the browser it downloads a script you run in AE (File ▸ Scripts ▸ Run Script File).</span></div></label></li>
   <li><label><input type="checkbox" data-k="export"><div><b>Export a PDF or SVG</b><span>Check it opens and looks right in Illustrator or a browser.</span></div></label></li>
   <li><label><input type="checkbox" data-k="sync"><div><b>Sync between browser and After Effects</b><span>Sign in to Vector Sketch Cloud in both (section 3), make a storyboard in one and watch it show up in the other.</span></div></label></li>
   <li><label><input type="checkbox" data-k="undo"><div><b>Undo and History</b><span><kbd>Ctrl</kbd>+<kbd>Z</kbd>, or open the History panel and jump back a few steps.</span></div></label></li>
 </ul>
-<p class="small">All keyboard shortcuts are listed, and can be changed, under <b>••• ▸ Keyboard shortcuts</b>. Hold <kbd>Space</kbd> to pan.</p>
+<p class="small">All keyboard shortcuts are listed, and can be changed, under <b>••• ▸ Keyboard shortcuts</b>. Hold <kbd>Space</kbd> to pan. Hold <kbd>Z</kbd> and click to zoom in, <kbd>Z</kbd>+<kbd>Alt</kbd>+click to zoom out. The button at the bottom left goes full screen, and <b>••• ▸ What's new</b> shows what changed in each update.</p>
 
 <h2>3. Connect the browser and After Effects</h2>
 <p>Optional. Sign in to <b>Vector Sketch Cloud</b> with the same email in both places, and your work moves between them. Each person's drawings are private to their own sign-in.</p>
@@ -119,6 +120,7 @@ footer{margin-top:56px;color:var(--soft);font-size:14px;border-top:1px solid var
 <h2>Known rough edges</h2>
 <ul>
   <li>The opacity pressure brush looks right on screen, but its fade doesn't carry into After Effects, SVG or PDF yet.</li>
+  <li>Art brushes come into After Effects as finished shapes, so their style can't be changed there. Change the brush in Vector Sketch and send it again.</li>
   <li>The After Effects panel is built and tested on Windows. Mac should work; please tell me if it doesn't.</li>
   <li>Cloud sync is brand new. Keep backing up, and tell me if anything goes missing or comes back old.</li>
 </ul>
