@@ -1338,14 +1338,25 @@ body.zoomkey.zoomalt #app .skstage .sklive{cursor:zoom-out!important}
 .sbnote .sbfr{float:right;font-style:normal;font-weight:700;opacity:.8}
 .sbnote span{white-space:pre-line}
 
-.skbdcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:2px 0 6px}
-.skbdcard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 5px;border:1px solid var(--rule,#ccc);border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:.74rem;line-height:1.15;cursor:pointer;text-align:center}
-.skbdcard .skbdprev{width:100%;height:58px}
-.skbdcard.on{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
-.skbdcard:hover{border-color:var(--ink)}
+.skbdtcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:2px 0 6px}
+.skbdtcard{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 5px;border:1px solid var(--rule,#ccc);border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:.74rem;line-height:1.15;cursor:pointer;text-align:center}
+.skbdtcard .skbdprev{width:100%;height:58px}
+.skbdtcard.on{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.skbdtcard:hover{border-color:var(--ink)}
 .skbdset{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
 .skbdopts{flex:1 1 200px;display:flex;flex-direction:column;gap:.4rem;min-width:0}
 .skbdbig{flex:0 0 132px}.skbdbig .skbdprev{width:132px;height:auto;max-height:170px;display:block}
+
+.skbdpg .skbd6in{padding:4cqw}
+.skbdph{display:flex;align-items:center;gap:4cqw;margin:0 0 3cqw;padding-bottom:2cqw;border-bottom:max(1px,.4cqw) solid currentColor}
+.skbdphb{display:block;height:2.6cqw;width:40%;background:currentColor;border-radius:1px}.skbdphr{display:block;height:1cqw;flex:1;background:currentColor;opacity:.5}
+.skbdpgg{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:calc(9cqw / var(--cols,3)) calc(9cqw / var(--cols,3))}
+.skbdpc{display:block;min-width:0}
+.skbdpg .skbdcell{border-radius:calc(9px / var(--cols,3) + 1px)}
+.skbdlns{display:flex;flex-direction:column;gap:calc(4cqw / var(--cols,3));margin-top:calc(5cqw / var(--cols,3))}
+.skbdln{display:block;height:max(1px,calc(3cqw / var(--cols,3)));background:currentColor;opacity:.18;border-radius:1px}
+.skbdlns.has .skbdln{opacity:.55}.skbdln:first-child{height:max(1.5px,calc(5cqw / var(--cols,3)))}
+.skdelb.skarm{color:#c0392b}
 
 /* Vector Sketch (beta) extras */
 .vskbadge{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--sheet,#fff);color:var(--ink,#23374A);box-shadow:0 2px 10px rgba(0,0,0,.12);font:600 12px/1 'Red Hat Display',system-ui,sans-serif}
@@ -1373,8 +1384,8 @@ html body #app .bigrow h1.wkh1{font-size:min(8.4vw,110px)!important;white-space:
 <div id="app"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
-window.VSKVER="0.9.187";
-window.VSK_WHATSNEW=[{"v": "0.9.187", "items": ["New storyboards show a small preview of each layout", "Pick Custom to set your own rows, columns, fields, header and frames", "Rows and columns can be changed before you create a board", "Changing the grid no longer drops panels that only have text"]}, {"v": "0.9.186", "items": ["Storyboard templates: Animation board, Thumbnails, Beat board, Vertical (9:16), Pitch and Shooting board. Pick one when you make a storyboard, or switch in \u22ef \u203a Template (drawings and notes stay).", "Fields under each panel (Action, Dialogue / VO, Sound / SFX\u2026): tap a panel's notes to fill them in. They become the notes layer in After Effects.", "Durations are in frames now, and each panel can have its own shot number (it names the comp in After Effects).", "Save your own layout with \u22ef \u203a Template \u203a Save as template\u2026"]}, {"v": "0.9.185", "items": ["New drawings always start on a blank page. A grid or dots background stays with the drawing you chose it for."]}, {"v": "0.9.184", "items": ["Art brushes lay down like real ink: what you've drawn stays put as the line gets longer. Only the very tip tapers as you lift.", "The brush list is tidier on small screens: its actions sit in a column at the bottom."]}, {"v": "0.9.183", "items": ["Vector Sketch Cloud sign-in works inside the After Effects panel (it wrongly said there was no internet)."]}, {"v": "0.9.182", "items": ["The After Effects panel now updates itself: it loads the newest version each time it opens (offline, it uses the copy that came with the install).", "This card: after an update you'll see what changed. \u22ef \u203a What's new shows it again."]}, {"v": "0.9.181", "items": ["Hold Z and click to zoom in where the mouse is; Z + Alt+click zooms out; Z + drag still zooms smoothly.", "Undo now covers canvas size changes too."]}, {"v": "0.9.180", "items": ["Make the canvas the size of a placed image: the canvas button on the image's row in Layers, or \u22ef \u203a Canvas \u203a Size.", "Toolbar menus now open above docked panels."]}, {"v": "0.9.179", "items": ["Fixed the little bite at the end of thin pressure lines."]}, {"v": "0.9.178", "items": ["When the size pad floats in its own panel, it leaves the pen settings; close it to bring it back."]}, {"v": "0.9.177", "items": ["No cursor at the pen tip while drawing, just the line. A mouse shows a small dot."]}, {"v": "0.9.176", "items": ["Art brushes: Sumi, Ink pen, Dry brush, Cut paper and Marker, plus Brushes \u203a Brush maker\u2026 to make your own.", "Layers: Edge gives everything on a layer a torn, cut-paper edge. It all exports to After Effects as real shapes."]}, {"v": "0.9.175", "items": ["Editing points: press L to lasso them (Shift adds, Alt takes away).", "The floating toolbar follows your hand when you drag it.", "Fill inside a hole of a same-color shape closes the hole."]}];
+window.VSKVER="0.9.188";
+window.VSK_WHATSNEW=[{"v": "0.9.188", "items": ["Storyboard cards now show the board's real layout: its grid, header and text lines", "Delete a storyboard right from its card (tap twice; drawings stay)"]}, {"v": "0.9.187", "items": ["New storyboards show a small preview of each layout", "Pick Custom to set your own rows, columns, fields, header and frames", "Rows and columns can be changed before you create a board", "Changing the grid no longer drops panels that only have text"]}, {"v": "0.9.186", "items": ["Storyboard templates: Animation board, Thumbnails, Beat board, Vertical (9:16), Pitch and Shooting board. Pick one when you make a storyboard, or switch in \u22ef \u203a Template (drawings and notes stay).", "Fields under each panel (Action, Dialogue / VO, Sound / SFX\u2026): tap a panel's notes to fill them in. They become the notes layer in After Effects.", "Durations are in frames now, and each panel can have its own shot number (it names the comp in After Effects).", "Save your own layout with \u22ef \u203a Template \u203a Save as template\u2026"]}, {"v": "0.9.185", "items": ["New drawings always start on a blank page. A grid or dots background stays with the drawing you chose it for."]}, {"v": "0.9.184", "items": ["Art brushes lay down like real ink: what you've drawn stays put as the line gets longer. Only the very tip tapers as you lift.", "The brush list is tidier on small screens: its actions sit in a column at the bottom."]}, {"v": "0.9.183", "items": ["Vector Sketch Cloud sign-in works inside the After Effects panel (it wrongly said there was no internet)."]}, {"v": "0.9.182", "items": ["The After Effects panel now updates itself: it loads the newest version each time it opens (offline, it uses the copy that came with the install).", "This card: after an update you'll see what changed. \u22ef \u203a What's new shows it again."]}, {"v": "0.9.181", "items": ["Hold Z and click to zoom in where the mouse is; Z + Alt+click zooms out; Z + drag still zooms smoothly.", "Undo now covers canvas size changes too."]}, {"v": "0.9.180", "items": ["Make the canvas the size of a placed image: the canvas button on the image's row in Layers, or \u22ef \u203a Canvas \u203a Size.", "Toolbar menus now open above docked panels."]}, {"v": "0.9.179", "items": ["Fixed the little bite at the end of thin pressure lines."]}, {"v": "0.9.178", "items": ["When the size pad floats in its own panel, it leaves the pen settings; close it to bring it back."]}, {"v": "0.9.177", "items": ["No cursor at the pen tip while drawing, just the line. A mouse shows a small dot."]}, {"v": "0.9.176", "items": ["Art brushes: Sumi, Ink pen, Dry brush, Cut paper and Marker, plus Brushes \u203a Brush maker\u2026 to make your own.", "Layers: Edge gives everything on a layer a torn, cut-paper edge. It all exports to After Effects as real shapes."]}, {"v": "0.9.175", "items": ["Editing points: press L to lasso them (Shift adds, Alt takes away).", "The floating toolbar follows your hand when you drag it.", "Fill inside a hole of a same-color shape closes the hole."]}];
 /* Vector Sketch (beta): settings for the tester build. Change FEEDBACK_EMAIL to wherever tester reports should go. */
 window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
 
@@ -1444,7 +1455,7 @@ window.VSK_CONFIG={FEEDBACK_EMAIL:'scott@berglundstudio.com'};
    Every few minutes, and whenever the page comes back into view, it reads version.txt; when that changes it reloads,
    but only while you're not typing, drawing or in the middle of something (nothing is lost: everything is saved as you go). */
 (function(){
-  var MINE='20261208203807',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
+  var MINE='20261208222435',newer=false,want='',last=Date.now();window.PLANNER_BUILD=MINE;
   /* tidy the address after an update reload */
   if(/[?&]v=\d+/.test(location.search)&&!/oobCode|panel=1/.test(location.search))history.replaceState(null,'',location.pathname);
   ['pointerdown','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,function(){last=Date.now();},{capture:true,passive:true});});
@@ -4129,7 +4140,7 @@ function skBoardNew(name,pw,ph){const sp=skBdSpec(),t={id:sp.tpl,n:sp.n,rows:sp.
   if(sp.tpl!=='custom')S.skBoardNewTpl=sp.tpl;S.skBdSpec=null;S.skBdNewName='';S.skBoards=skBoards().concat([B]);skBoardsSave();S.skBoardNew=false;S.skBoardOpen=B.id;SKBV=null;saveUI();render();}
 function skBoardNewForm(){const nm=h('input',{class:'skszin skbdname',placeholder:'Storyboard name',maxlength:'40','aria-label':'Storyboard name',value:S.skBdNewName||'',onkeydown:e=>e.stopPropagation(),oninput:e=>{S.skBdNewName=e.target.value;}});
   const sp=skBdSpec(),cust=sp.tpl==='custom';
-  const card=(id,n,spec,tip)=>h('button',{class:'skbdcard'+(sp.tpl===id?' on':''),'aria-pressed':String(sp.tpl===id),title:tip,onclick:()=>{if(id==='custom')skBdToCustom(sp);else S.skBdSpec=skBdSpecFrom(skBdTpls().find(x=>x.id===id),sp);render();}},skBdPrev(spec),h('span',null,n));
+  const card=(id,n,spec,tip)=>h('button',{class:'skbdtcard'+(sp.tpl===id?' on':''),'aria-pressed':String(sp.tpl===id),title:tip,onclick:()=>{if(id==='custom')skBdToCustom(sp);else S.skBdSpec=skBdSpecFrom(skBdTpls().find(x=>x.id===id),sp);render();}},skBdPrev(spec),h('span',null,n));
   const cards=skBdTpls().map(t=>card(t.id,t.n,skBdSpecFrom(t,sp),t.rows+' × '+t.cols+(t.fields.length?' · '+t.fields.map(k=>SK_BDF[k]).join(', '):' · no fields')));
   cards.push(card('custom','Custom',cust?sp:Object.assign({},sp,{tpl:'custom'}),'Set your own grid and fields'));
   const num=(k,lab)=>h('label',{class:'sksbf'},lab,h('input',{type:'number',class:'skszin',min:'1',max:'8',value:String(sp[k]),'aria-label':lab,onkeydown:e=>e.stopPropagation(),onchange:e=>{const v=Math.max(1,Math.min(8,Math.round(+e.target.value)||1));if(v===sp[k])return;sp[k]=v;skBdToCustom(sp);render();}}));
@@ -4143,7 +4154,7 @@ function skBoardNewForm(){const nm=h('input',{class:'skszin skbdname',placeholde
   /* the preview follows the panel size as it is typed or picked */
   const upd=()=>setTimeout(()=>{const [wi,hi]=sz.querySelectorAll('input');const w=+wi.value,hh=+hi.value;if(w>=16&&hh>=16&&(w!==sp.pw||hh!==sp.ph)){sp.pw=w;sp.ph=hh;big.replaceChildren(skBdPrev(sp,'big'));}},0);
   sz.addEventListener('input',upd);sz.addEventListener('click',upd);
-  return h('div',{class:'skbdnew'},nm,h('div',{class:'skbdl'},'Template'),h('div',{class:'skbdcards'},cards),
+  return h('div',{class:'skbdnew'},nm,h('div',{class:'skbdl'},'Template'),h('div',{class:'skbdtcards'},cards),
     h('div',{class:'skbdset'},opts,big),
     h('div',{class:'skbdl'},'Frame rate'),h('div',{class:'sksbnew',style:'margin:0'},h('label',{class:'sksbf'},'Master',h('select',{class:'skszin','aria-label':'Master frame rate',onchange:e=>{S.skBoardNewFps=+e.target.value;}},[8,12,15,24,25,30].map(v=>h('option',{value:String(v),selected:v===(S.skBoardNewFps||sp.fps||24)?'':null},v+' fps'))))),h('div',{class:'skbdl'},'Panel size'),sz,
     h('button',{class:'tlink',onclick:()=>{S.skBoardNew=false;S.skBdSpec=null;S.skBdNewName='';render();}},'Cancel'));}
@@ -4160,13 +4171,23 @@ function skBoardSheet6(B,W,title,plain){const ps=skBoardPanels(B).slice(0,6),L=s
   const st=`--ar:${B.pw}/${B.ph};--arn:${B.pw/B.ph};--fw:${L.fw>0?Math.max(.8,L.fw/4):0}px;background:${L.bg};color:${L.tc}`;
   return h('span',{class:'skbd6'+(title||plain?'':' notitle'),style:st},h('span',{class:'skbd6in'},title?h('span',{class:'skbd6t'},title):null,
     h('span',{class:'skbd6g'},[0,1,2,3,4,5].map(i=>{const p=ps[i],d=p&&S.sketches.get(p.sk),ok=d&&!d._partial;return h('span',{class:'skbdcell',style:`border-color:${L.fc};background:${ok?'#fff':L.ec}`},ok?skPanelCv(d,B,W||140):null);}))));}
+/* the gallery card: page 1 of the board as it really looks: its grid, header, frame line, colors, and a line per field under each panel */
+function skBoardPage1(B,W){const L=skBdLook(B),n=B.rows*B.cols,ps=B.panels.slice(0,n),F=skBdFields(B),nl=L.nt>0?Math.min(3,Math.max(1,F?F.length:1)):0;
+  const st=`--ar:${B.pw}/${B.ph};--fw:${L.fw>0?Math.max(.8,L.fw/4):0}px;--cols:${B.cols};background:${L.bg};color:${L.tc}`;
+  return h('span',{class:'skbd6 skbdpg',style:st},h('span',{class:'skbd6in'},
+    B.header?h('span',{class:'skbdph'},h('span',{class:'skbdphb'}),h('span',{class:'skbdphr'})):null,
+    h('span',{class:'skbdpgg'},ps.map(p=>{const d=p&&p.sk&&S.sketches.get(p.sk),ok=d&&!d._partial,txt=skPanelUsed(p)&&(p.note||(p.f&&Object.values(p.f).some(Boolean)));
+      return h('span',{class:'skbdpc'},h('span',{class:'skbdcell',style:`border-color:${L.fc};background:${ok?'#fff':L.ec}`},ok?skPanelCv(d,B,Math.max(60,Math.round((W||300)/B.cols))):null),
+        nl?h('span',{class:'skbdlns'+(txt?' has':'')},Array.from({length:nl},(_,j)=>h('span',{class:'skbdln',style:'width:'+(j===0?60:j%2?92:78)+'%'}))):null);}))));}
+function skBoardDelete(B){S.skBoards=skBoards().filter(x=>x!==B);skAudioDrop(B.audio);if(S.skBoardOpen===B.id)S.skBoardOpen=null;S.confirm=null;skBoardsSave();render();flash('Storyboard deleted. Its drawings are untouched.');}
 function skBoardCard(B){skBoardNorm(B);const isCov=skBoardCoverId()===B.id,open=()=>{S.skBoardOpen=B.id;S.skBook='__boards';SKBV=null;saveUI();render();window.scrollTo(0,0);};
-  return h('div',{class:'skcard skbdcard'},h('div',{class:'skbdgrid',role:'button',tabindex:'0','aria-label':'Open storyboard '+B.name,onclick:open,onkeydown:e=>{if(e.key==='Enter'&&e.target===e.currentTarget)open();}},skBoardSheet6(B,160)),
+  return h('div',{class:'skcard skbdcard'},h('div',{class:'skbdgrid',role:'button',tabindex:'0','aria-label':'Open storyboard '+B.name,onclick:open,onkeydown:e=>{if(e.key==='Enter'&&e.target===e.currentTarget)open();}},skBoardPage1(B,320)),
     skInlineName('bd:'+B.id,B.name,v=>{B.name=v;skBoardsSave();}),h('div',{class:'skd'},skBoardPanels(B).length+' of '+B.panels.length+' panels · '+B.pages+(B.pages===1?' page':' pages')),
     h('div',{class:'skcardb'},
       h('button',{class:'tlink skcovb'+(isCov?' on':''),title:isCov?'This storyboard is on top of the Storyboards folder':'Put this storyboard on top of the Storyboards folder','aria-pressed':String(isCov),disabled:isCov,
         onclick:()=>{skBoards().forEach(b=>{if(b.cover)delete b.cover;});B.cover=true;skBoardsSave();render();flash('“'+B.name+'” is on top of the Storyboards folder');}},isCov?'★ Cover':'☆ Make cover'),
-      h('button',{class:'tlink',title:'Make a copy of this storyboard with its own copies of every drawing',disabled:!!S.skBoardDup,onclick:()=>skBoardDup(B)},S.skBoardDup===B.id?'Duplicating…':'Duplicate')));}
+      h('button',{class:'tlink',title:'Make a copy of this storyboard with its own copies of every drawing',disabled:!!S.skBoardDup,onclick:()=>skBoardDup(B)},S.skBoardDup===B.id?'Duplicating…':'Duplicate'),
+      h('button',{class:'tlink skdelb'+(S.confirm==='bddel:'+B.id?' skarm':''),title:'Delete this storyboard (its drawings stay in your gallery)',onclick:()=>{if(S.confirm!=='bddel:'+B.id)return armConfirm('bddel:'+B.id);skBoardDelete(B);}},S.confirm==='bddel:'+B.id?'Tap again to delete':'Delete')));}
 const skBoardCoverId=()=>{const L=skBoards(),c=L.find(b=>b.cover);return c?c.id:(L.length?L[L.length-1].id:null);};
 /* the folder: the cover board as the top page of a small stack, titled STORYBOARDS */
 function skBoardFolderArt(){const L=skBoards(),cid=skBoardCoverId(),B=L.find(b=>b.id===cid);if(B)skBoardNorm(B);
